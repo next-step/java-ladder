@@ -7,3 +7,9 @@
 
 ## 온라인 코드 리뷰 과정
 * [텍스트와 이미지로 살펴보는 온라인 코드 리뷰 과정](https://github.com/nextstep-step/nextstep-docs/tree/master/codereview)
+
+## 기능 목록과 설계
+- 요구사항: [docs/requirement.md](docs/requirement.md)
+- 객체 그래프: [docs/design.md](docs/design.md)
+- 기능 목록(TODO): [docs/todo.md](docs/todo.md)
+- 코딩 규칙: [docs/coding-rule.md](docs/coding-rule.md)
