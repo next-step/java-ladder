@@ -6,10 +6,12 @@ import java.util.Objects;
 
 public class Line {
 
+    private static final int LAST_PILLAR = 1;
+
     private final List<Boolean> points;
 
-    public Line(int countOfPerson, LineStrategy lineStrategy) {
-        this(createPoints(countOfPerson, lineStrategy));
+    public Line(int width, LineStrategy lineStrategy) {
+        this(createPoints(width, lineStrategy));
     }
 
     public Line(List<Boolean> points) {
@@ -36,9 +38,9 @@ public class Line {
         }
     }
 
-    private static List<Boolean> createPoints(int countOfPerson, LineStrategy lineStrategy) {
+    private static List<Boolean> createPoints(int width, LineStrategy lineStrategy) {
         List<Boolean> points = new ArrayList<>();
-        for (int index = 0; index < countOfPerson - 1; index++) {
+        for (int index = 0; index < width - LAST_PILLAR; index++) {
             points.add(nextPoint(points, lineStrategy));
         }
         return points;
@@ -56,7 +58,7 @@ public class Line {
     }
 
     public int width() {
-        return points.size() + 1;
+        return points.size() + LAST_PILLAR;
     }
 
     public List<Boolean> toPoints() {

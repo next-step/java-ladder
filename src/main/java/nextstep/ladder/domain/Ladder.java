@@ -10,8 +10,8 @@ public class Ladder {
 
     private final List<Line> lines;
 
-    public Ladder(int countOfPerson, Height height, LineStrategy lineStrategy) {
-        this(createLines(countOfPerson, height, lineStrategy));
+    public Ladder(int width, Height height, LineStrategy lineStrategy) {
+        this(createLines(width, height, lineStrategy));
     }
 
     public Ladder(List<Line> lines) {
@@ -36,9 +36,9 @@ public class Ladder {
         }
     }
 
-    private static List<Line> createLines(int countOfPerson, Height height, LineStrategy lineStrategy) {
+    private static List<Line> createLines(int width, Height height, LineStrategy lineStrategy) {
         return IntStream.range(0, height.count())
-                .mapToObj(index -> new Line(countOfPerson, lineStrategy))
+                .mapToObj(index -> new Line(width, lineStrategy))
                 .toList();
     }
 
