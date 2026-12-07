@@ -27,4 +27,11 @@ public class LineTest {
 
 		assertThat(line.getPoints()).containsExactly(false, false, false);
 	}
+
+	@Test
+	void 생성_전략이_항상_true여도_겹치지_않게_생성한다() {
+		Line line = Line.create(4, () -> true);
+
+		assertThat(line.getPoints()).containsExactly(true, false, true);
+	}
 }

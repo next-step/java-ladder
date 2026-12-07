@@ -16,7 +16,7 @@ public class Line {
 	}
 
 	public static Line create(int countOfPerson, LineStrategy strategy) {
-		return new Line(Stream.generate(strategy::draw)
+		return new Line(Stream.iterate(strategy.draw(), previous -> !previous && strategy.draw())
 			.limit(countOfPerson - 1)
 			.toList());
 	}
