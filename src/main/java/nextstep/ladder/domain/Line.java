@@ -13,8 +13,15 @@ public class Line {
     }
 
     public Line(List<Boolean> points) {
+        validateNotEmpty(points);
         validateOverlap(points);
         this.points = List.copyOf(points);
+    }
+
+    private void validateNotEmpty(List<Boolean> points) {
+        if (points.isEmpty()) {
+            throw new RuntimeException("한 줄에는 가로 칸이 하나 이상 있어야 합니다.");
+        }
     }
 
     private void validateOverlap(List<Boolean> points) {

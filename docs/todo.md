@@ -30,6 +30,7 @@
 - [x] 전략이 가로 라인을 놓으라고 해도 바로 왼쪽에 라인이 있으면 비운다. (4명, 항상 true 전략 → true,false,true)
 - [x] 줄을 가로 라인 여부 목록으로 바꾼다. (true,false,true → [true, false, true])
 - [x] 줄의 폭(기둥 수)을 알려 준다. (true,false,true → 4)
+- [x] 가로 칸이 하나도 없으면(기둥 1개 이하) 예외 ([] → 실패) (직접 정한 부분)
 
 ## Ladder
 - [x] 참여자 수와 높이로 높이만큼 줄을 가진 사다리를 만든다. (4명, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)

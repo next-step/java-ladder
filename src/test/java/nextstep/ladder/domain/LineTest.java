@@ -56,4 +56,11 @@ public class LineTest {
 
         assertThat(line.width()).isEqualTo(4);
     }
+
+    @DisplayName("가로 칸이 하나도 없으면(기둥 1개 이하) 예외 ([] → 실패) (직접 정한 부분)")
+    @Test
+    public void test_7() {
+        assertThatThrownBy(() -> new Line(List.of()))
+                .isInstanceOf(RuntimeException.class);
+    }
 }
