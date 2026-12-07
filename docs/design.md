@@ -22,10 +22,10 @@
 | 1 | `"pobi,honux,crong,jk"` | 이름 목록을 만들어 | `Names` | `new Names("pobi,honux,crong,jk")` | 쉼표 분리, 공백 제거, 2명 이상, 중복 없음 |
 | 2 | `Names` | 이름 하나를 만들어 | `Name` | `new Name("pobi")` | 1~5글자 |
 | 3 | `"5"` | 높이를 만들어 | `Height` | `new Height(5)` | 1 이상 |
-| 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineGenerator)` | — |
-| 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineGenerator)` | 높이만큼 줄 |
-| 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineGenerator)` | 칸 수 = 참여자 수 - 1, 라인 겹침 금지 |
-| 7 | `Line` | 이 칸에 가로 라인을 놓을까? | `LineGenerator` | `lineGenerator.generate()` | 왼쪽 칸에 라인이 있으면 묻지 않고 비움 |
+| 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
+| 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
+| 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 칸 수 = 참여자 수 - 1, 라인 겹침 금지 |
+| 7 | `Line` | 이 칸에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.generate()` | 왼쪽 칸에 라인이 있으면 묻지 않고 비움 |
 
 ### 두 방향이 만나는 곳
 `LadderGame`. 입력 쪽에서는 사다리를 조립하는 시작점이고, 출력 쪽에서는 그릴 자료를 내주는 끝점이다. Application은 이 객체 하나에만 메시지를 보낸다.
@@ -33,9 +33,9 @@
 ### 인터페이스 (DIP)
 | 역할 | 인터페이스 | 실행에서 | 테스트에서 |
 |---|---|---|---|
-| 가로 라인을 놓을지 답한다 | `LineGenerator` | `RandomLineGenerator` (Application이 넣어 줌) | `() -> true`, `() -> false` 람다 |
+| 가로 라인을 놓을지 답한다 | `LineStrategy` | `RandomLineStrategy` (Application이 넣어 줌) | `() -> true`, `() -> false` 람다 |
 
-도메인(`Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineGenerator`는 모른다.
+도메인(`Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineStrategy`는 모른다.
 
 ## 다이어그램
 
@@ -47,8 +47,8 @@ classDiagram
     Names --> Name
     Ladder --> Line
     Ladder ..> Height
-    Line ..> LineGenerator
-    LineGenerator <|.. RandomLineGenerator
+    Line ..> LineStrategy
+    LineStrategy <|.. RandomLineStrategy
     class Name {
         -String name
         +equals(Object) boolean
@@ -63,16 +63,17 @@ classDiagram
         -int height
         +count() int
     }
-    class LineGenerator {
+    class LineStrategy {
         <<interface>>
         +generate() boolean
     }
-    class RandomLineGenerator {
+    class RandomLineStrategy {
         +generate() boolean
     }
     class Line {
         -List~Boolean~ points
         +toPoints() List~Boolean~
+        +equals(Object) boolean
     }
     class Ladder {
         -List~Line~ lines
@@ -94,12 +95,12 @@ classDiagram
 1. Name — 참여자 이름 하나, 1~5글자 (의존 없음)
 2. Names — 쉼표로 구분한 참여자 목록, 일급 컬렉션. 2명 이상, 중복 없음 (Name)
 3. Height — 사다리 높이, 1 이상 (의존 없음)
-4. Line — 사다리 한 줄. 칸마다 가로 라인 여부를 갖고, 이웃한 라인이 겹치지 않게 한다 (LineGenerator)
-   - LineGenerator — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
-5. Ladder — 높이만큼의 Line 목록 (Line, Height, LineGenerator)
+4. Line — 사다리 한 줄. 칸마다 가로 라인 여부를 갖고, 이웃한 라인이 겹치지 않게 한다 (LineStrategy)
+   - LineStrategy — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
+5. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
 6. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderResult를 만든다 (Names, Ladder)
    - LadderResult — 출력용 자료 구조(record). 함수 없음.
-7. UI / Application — InputView, ResultView, RandomLineGenerator, LadderApplication
+7. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
 
 ## 확인 필요
 - [x] Q1. 이름 앞뒤 공백("pobi, honux")은? — 답: 공백을 제거하고 검증 (사용자 2026-12-06)
@@ -111,3 +112,4 @@ classDiagram
 - [x] Q7. 칸의 가로 라인 여부 표현은? — 답: `Boolean` 그대로 (사용자 2026-12-06)
 - [x] Q8. 이름·사다리를 묶는 루트 객체 `LadderGame`을 둘까? — 답: 둔다. Application이 LadderGame 하나에만 메시지를 보냄 (사용자 2026-12-06)
 - [x] Q9. Ladder가 높이만큼 Line을 만들 때 Height의 숫자는? — 답: `Names.size()`처럼 `Height.count()`로 높이 수를 알려 주고, Ladder가 그만큼 Line을 만듦 (사용자 2026-12-07)
+- [x] Q10. coding-rule의 "-er/-or로 끝나는 이름은 가능한 피한다"에 `LineGenerator`가 걸린다. 이름을 바꿀까? — 답: `LineStrategy`(실행용은 `RandomLineStrategy`)로 바꿈 (사용자 2026-12-07)

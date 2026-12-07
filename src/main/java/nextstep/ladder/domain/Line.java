@@ -1,0 +1,70 @@
+package nextstep.ladder.domain;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class Line {
+
+    private final List<Boolean> points;
+
+    public Line(int countOfPerson, LineStrategy lineStrategy) {
+        this(createPoints(countOfPerson, lineStrategy));
+    }
+
+    public Line(List<Boolean> points) {
+        validateOverlap(points);
+        this.points = List.copyOf(points);
+    }
+
+    private static List<Boolean> createPoints(int countOfPerson, LineStrategy lineStrategy) {
+        List<Boolean> points = new ArrayList<>();
+        for (int index = 0; index < countOfPerson - 1; index++) {
+            points.add(nextPoint(points, lineStrategy));
+        }
+        return points;
+    }
+
+    private static boolean nextPoint(List<Boolean> points, LineStrategy lineStrategy) {
+        if (hasLeftPoint(points)) {
+            return false;
+        }
+        return lineStrategy.generate();
+    }
+
+    private static boolean hasLeftPoint(List<Boolean> points) {
+        return !points.isEmpty() && points.get(points.size() - 1);
+    }
+
+    private void validateOverlap(List<Boolean> points) {
+        for (int index = 1; index < points.size(); index++) {
+            validateNotOverlapped(points, index);
+        }
+    }
+
+    private void validateNotOverlapped(List<Boolean> points, int index) {
+        if (points.get(index - 1) && points.get(index)) {
+            throw new RuntimeException("가로 라인은 이웃한 칸끼리 겹칠 수 없습니다.");
+        }
+    }
+
+    public List<Boolean> toPoints() {
+        return points;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Line otherLine)) {
+            return false;
+        }
+        return points.equals(otherLine.points);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(points);
+    }
+}
