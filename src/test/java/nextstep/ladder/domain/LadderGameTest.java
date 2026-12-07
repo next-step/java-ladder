@@ -45,7 +45,7 @@ public class LadderGameTest {
     @Test
     public void test_4() {
         Names names = new Names("pobi,honux,jk");
-        Ladder ladder = new Ladder(List.of(new Line(List.of(true))));
+        Ladder ladder = new Ladder(List.of(new Line(true)));
 
         assertThatThrownBy(() -> new LadderGame(names, ladder))
                 .isInstanceOf(RuntimeException.class);

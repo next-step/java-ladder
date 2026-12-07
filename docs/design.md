@@ -156,4 +156,4 @@ classDiagram
 - [x] Q12. `Line`을 가로 칸 없이(기둥 1개 이하) 만들 수 있다. 막을까? — 답: 막는다. `Line` 주 생성자에서 빈 목록을 예외로 막음. 사다리 쪽 생성자 파라미터는 `countOfPerson` 대신 `width`(기둥 수)로 부름 (사용자 2026-12-07)
 - [x] Q13. 칸마다 `Boolean`을 기둥 단위 `Point(left, right)`로 포장할까? — 답: 포장한다. `Point`는 양쪽 동시 라인을 막고, `Line`은 `List<Point>` 일급 컬렉션으로 이웃 맞물림과 양 끝을 검증. 2단계 이동 규칙(`move`)을 `Point`에 둘 자리를 미리 만든다. Q7의 `Boolean`은 출력 자료(`LadderResult`)에만 남음 (사용자 2026-12-07)
 - [ ] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 가정: 이번에는 그대로 두고, `Point` 작업이 끝난 뒤 따로 정한다
-- [ ] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 가정: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다
+- [x] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 답: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다 (사용자 2026-12-07)

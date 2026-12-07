@@ -16,7 +16,7 @@ public class LadderTest {
     public void test_1() {
         Ladder ladder = new Ladder(4, new Height(5), () -> false);
 
-        Line emptyLine = new Line(List.of(false, false, false));
+        Line emptyLine = new Line(false, false, false);
         assertThat(ladder).isEqualTo(new Ladder(Collections.nCopies(5, emptyLine)));
     }
 
@@ -38,7 +38,7 @@ public class LadderTest {
     @DisplayName("줄마다 폭이 다르면 예외 ([true] 와 [true, false] → 실패) (직접 정한 부분)")
     @Test
     public void test_4() {
-        List<Line> lines = List.of(new Line(List.of(true)), new Line(List.of(true, false)));
+        List<Line> lines = List.of(new Line(true), new Line(true, false));
 
         assertThatThrownBy(() -> new Ladder(lines))
                 .isInstanceOf(RuntimeException.class);

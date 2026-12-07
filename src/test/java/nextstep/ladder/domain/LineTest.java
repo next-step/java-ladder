@@ -14,14 +14,14 @@ public class LineTest {
     @DisplayName("가로 라인 여부 목록으로 한 줄을 만들 수 있다. (true,false,true → 성공)")
     @Test
     public void test_1() {
-        assertThatCode(() -> new Line(List.of(true, false, true)))
+        assertThatCode(() -> new Line(true, false, true))
                 .doesNotThrowAnyException();
     }
 
     @DisplayName("가로 라인이 이웃해서 겹치면 예외 (true,true,false → 실패)")
     @Test
     public void test_2() {
-        assertThatThrownBy(() -> new Line(List.of(true, true, false)))
+        assertThatThrownBy(() -> new Line(true, true, false))
                 .isInstanceOf(RuntimeException.class);
     }
 
@@ -30,7 +30,7 @@ public class LineTest {
     public void test_3() {
         Line line = new Line(4, () -> false);
 
-        assertThat(line).isEqualTo(new Line(List.of(false, false, false)));
+        assertThat(line).isEqualTo(new Line(false, false, false));
     }
 
     @DisplayName("전략이 가로 라인을 놓으라고 해도 바로 왼쪽에 라인이 있으면 비운다. (4명, 항상 true 전략 → true,false,true)")
@@ -38,13 +38,13 @@ public class LineTest {
     public void test_4() {
         Line line = new Line(4, () -> true);
 
-        assertThat(line).isEqualTo(new Line(List.of(true, false, true)));
+        assertThat(line).isEqualTo(new Line(true, false, true));
     }
 
     @DisplayName("줄을 가로 라인 여부 목록으로 바꾼다. (true,false,true → [true, false, true])")
     @Test
     public void test_5() {
-        Line line = new Line(List.of(true, false, true));
+        Line line = new Line(true, false, true);
 
         assertThat(line.toPoints()).containsExactly(true, false, true);
     }
@@ -52,7 +52,7 @@ public class LineTest {
     @DisplayName("줄의 폭(기둥 수)을 알려 준다. (true,false,true → 4)")
     @Test
     public void test_6() {
-        Line line = new Line(List.of(true, false, true));
+        Line line = new Line(true, false, true);
 
         assertThat(line.width()).isEqualTo(4);
     }
@@ -62,5 +62,46 @@ public class LineTest {
     public void test_7() {
         assertThatThrownBy(() -> new Line(List.of()))
                 .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("기둥 목록으로 한 줄을 만든다. (P(F,T), P(T,F) → 성공)")
+    @Test
+    public void test_8() {
+        List<Point> points = List.of(new Point(false, true), new Point(true, false));
+
+        assertThatCode(() -> new Line(points))
+                .doesNotThrowAnyException();
+    }
+
+    @DisplayName("이웃한 기둥끼리 맞물리지 않으면 예외 (P(F,T), P(F,F) → 실패)")
+    @Test
+    public void test_9() {
+        List<Point> points = List.of(new Point(false, true), new Point(false, false));
+
+        assertThatThrownBy(() -> new Line(points))
+                .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("첫 기둥에 왼쪽 라인이 있거나 마지막 기둥에 오른쪽 라인이 있으면 예외 (P(T,F), P(F,F) → 실패 / P(F,F), P(F,T) → 실패)")
+    @Test
+    public void test_10() {
+        List<Point> leftEdge = List.of(new Point(true, false), new Point(false, false));
+        List<Point> rightEdge = List.of(new Point(false, false), new Point(false, true));
+
+        assertThatThrownBy(() -> new Line(leftEdge))
+                .isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> new Line(rightEdge))
+                .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("생성 전략으로 만든 줄도 기둥 목록으로 같다. (4명, 항상 true 전략 → P(F,T), P(T,F), P(F,T), P(T,F))")
+    @Test
+    public void test_11() {
+        Line line = new Line(4, () -> true);
+
+        List<Point> points = List.of(
+                new Point(false, true), new Point(true, false),
+                new Point(false, true), new Point(true, false));
+        assertThat(line).isEqualTo(new Line(points));
     }
 }

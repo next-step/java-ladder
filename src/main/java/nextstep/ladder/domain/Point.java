@@ -1,5 +1,7 @@
 package nextstep.ladder.domain;
 
+import java.util.Objects;
+
 public class Point {
 
     private final boolean left;
@@ -27,5 +29,21 @@ public class Point {
 
     public boolean matchesNext(Point next) {
         return right == next.left;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Point otherPoint)) {
+            return false;
+        }
+        return left == otherPoint.left && right == otherPoint.right;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(left, right);
     }
 }
