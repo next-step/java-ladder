@@ -20,4 +20,11 @@ public class LineTest {
 
 		assertThat(line.getPoints()).containsExactly(true, false, true);
 	}
+
+	@Test
+	void 참여자_수보다_1개_적은_위치로_한_줄을_생성한다() {
+		Line line = Line.create(4, () -> false);
+
+		assertThat(line.getPoints()).containsExactly(false, false, false);
+	}
 }

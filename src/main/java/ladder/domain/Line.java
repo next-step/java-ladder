@@ -2,6 +2,7 @@ package ladder.domain;
 
 import java.util.List;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class Line {
 
@@ -12,6 +13,12 @@ public class Line {
 			throw new IllegalArgumentException("가로 라인은 겹칠 수 없습니다.");
 		}
 		this.points = List.copyOf(points);
+	}
+
+	public static Line create(int countOfPerson, LineStrategy strategy) {
+		return new Line(Stream.generate(strategy::draw)
+			.limit(countOfPerson - 1)
+			.toList());
 	}
 
 	public List<Boolean> getPoints() {
