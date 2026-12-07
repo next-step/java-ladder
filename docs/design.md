@@ -51,6 +51,7 @@ classDiagram
     LineGenerator <|.. RandomLineGenerator
     class Name {
         -String name
+        +toString() String
     }
     class Names {
         -List~Name~ names
