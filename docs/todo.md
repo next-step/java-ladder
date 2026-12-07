@@ -29,16 +29,21 @@
 - [x] 참여자 수와 생성 전략으로 참여자 수 - 1 칸의 줄을 만든다. (4명, 항상 false 전략 → false,false,false)
 - [x] 전략이 가로 라인을 놓으라고 해도 바로 왼쪽에 라인이 있으면 비운다. (4명, 항상 true 전략 → true,false,true)
 - [x] 줄을 가로 라인 여부 목록으로 바꾼다. (true,false,true → [true, false, true])
+- [x] 줄의 폭(기둥 수)을 알려 준다. (true,false,true → 4)
 
 ## Ladder
 - [x] 참여자 수와 높이로 높이만큼 줄을 가진 사다리를 만든다. (4명, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)
 - [x] 사다리를 줄마다 가로 라인 여부 목록으로 바꾼다. (2명, 높이 2, 항상 true 전략 → [[true], [true]])
+- [x] 줄이 하나도 없으면 예외 ([] → 실패) (직접 정한 부분)
+- [x] 줄마다 폭이 다르면 예외 ([true] 와 [true, false] → 실패) (직접 정한 부분)
+- [x] 사다리 폭(기둥 수)을 알려 준다. (4명, 높이 2 → 4)
 
 ## LadderGame
 > 참여자와 사다리를 묶는 루트 객체. Application은 이 객체에만 메시지를 보낸다. 출력용 LadderResult(record)도 이 묶음에서 만든다
 - [x] 출력 자료에 참여자 이름 목록이 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → names ["pobi", "jk"])
 - [x] 출력 자료에 사다리의 가로 라인 여부가 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → lines [[true], [true]])
 - [x] 사다리 폭은 참여자 수를 따른다. (pobi,honux,jk, 높이 1, 항상 false 전략 → lines [[false, false]])
+- [x] 이름 수와 사다리 폭이 다르면 예외 (pobi,honux,jk 와 폭 2 사다리 → 실패) (직접 정한 부분)
 
 ## UI / Application
 - [ ] 참여할 사람 이름을 쉼표로 구분해 입력받는다. (실행 확인)

@@ -93,11 +93,13 @@ classDiagram
     }
     class Line {
         -List~Boolean~ points
+        +width() int
         +toPoints() List~Boolean~
         +equals(Object) boolean
     }
     class Ladder {
         -List~Line~ lines
+        +width() int
         +toPoints() List~List~Boolean~~
         +equals(Object) boolean
     }
@@ -135,3 +137,4 @@ classDiagram
 - [x] Q8. 이름·사다리를 묶는 루트 객체 `LadderGame`을 둘까? — 답: 둔다. Application이 LadderGame 하나에만 메시지를 보냄 (사용자 2026-12-06)
 - [x] Q9. Ladder가 높이만큼 Line을 만들 때 Height의 숫자는? — 답: `Names.size()`처럼 `Height.count()`로 높이 수를 알려 주고, Ladder가 그만큼 Line을 만듦 (사용자 2026-12-07)
 - [x] Q10. coding-rule의 "-er/-or로 끝나는 이름은 가능한 피한다"에 `LineGenerator`가 걸린다. 이름을 바꿀까? — 답: `LineStrategy`(실행용은 `RandomLineStrategy`)로 바꿈 (사용자 2026-12-07)
+- [x] Q11. 주 생성자로 폭이 안 맞는 사다리·게임을 만들 수 있다. 막을까? — 답: 막는다. `Line`·`Ladder`가 폭(기둥 수)을 알려 주고, `Ladder`는 빈 사다리와 줄마다 다른 폭을, `LadderGame`은 이름 수와 사다리 폭이 다른 것을 주 생성자에서 예외로 막음 (사용자 2026-12-07)

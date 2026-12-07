@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class LadderGameTest {
 
@@ -38,5 +39,15 @@ public class LadderGameTest {
         LadderResult result = ladderGame.result();
 
         assertThat(result.lines()).containsExactly(List.of(false, false));
+    }
+
+    @DisplayName("이름 수와 사다리 폭이 다르면 예외 (pobi,honux,jk 와 폭 2 사다리 → 실패) (직접 정한 부분)")
+    @Test
+    public void test_4() {
+        Names names = new Names("pobi,honux,jk");
+        Ladder ladder = new Ladder(List.of(new Line(List.of(true))));
+
+        assertThatThrownBy(() -> new LadderGame(names, ladder))
+                .isInstanceOf(RuntimeException.class);
     }
 }

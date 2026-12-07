@@ -48,4 +48,12 @@ public class LineTest {
 
         assertThat(line.toPoints()).containsExactly(true, false, true);
     }
+
+    @DisplayName("줄의 폭(기둥 수)을 알려 준다. (true,false,true → 4)")
+    @Test
+    public void test_6() {
+        Line line = new Line(List.of(true, false, true));
+
+        assertThat(line.width()).isEqualTo(4);
+    }
 }

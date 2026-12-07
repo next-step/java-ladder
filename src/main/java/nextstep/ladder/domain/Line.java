@@ -48,6 +48,10 @@ public class Line {
         }
     }
 
+    public int width() {
+        return points.size() + 1;
+    }
+
     public List<Boolean> toPoints() {
         return points;
     }

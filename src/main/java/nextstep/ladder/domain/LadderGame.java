@@ -12,8 +12,15 @@ public class LadderGame {
     }
 
     public LadderGame(Names names, Ladder ladder) {
+        validateWidth(names, ladder);
         this.names = names;
         this.ladder = ladder;
+    }
+
+    private void validateWidth(Names names, Ladder ladder) {
+        if (names.size() != ladder.width()) {
+            throw new RuntimeException("참여자 수와 사다리 폭이 같아야 합니다.");
+        }
     }
 
     public LadderResult result() {
