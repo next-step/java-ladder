@@ -17,6 +17,18 @@ public class Line {
         this.points = List.copyOf(points);
     }
 
+    private void validateOverlap(List<Boolean> points) {
+        for (int index = 1; index < points.size(); index++) {
+            validateNotOverlapped(points, index);
+        }
+    }
+
+    private void validateNotOverlapped(List<Boolean> points, int index) {
+        if (points.get(index - 1) && points.get(index)) {
+            throw new RuntimeException("가로 라인은 이웃한 칸끼리 겹칠 수 없습니다.");
+        }
+    }
+
     private static List<Boolean> createPoints(int countOfPerson, LineStrategy lineStrategy) {
         List<Boolean> points = new ArrayList<>();
         for (int index = 0; index < countOfPerson - 1; index++) {
@@ -34,18 +46,6 @@ public class Line {
 
     private static boolean hasLeftPoint(List<Boolean> points) {
         return !points.isEmpty() && points.getLast();
-    }
-
-    private void validateOverlap(List<Boolean> points) {
-        for (int index = 1; index < points.size(); index++) {
-            validateNotOverlapped(points, index);
-        }
-    }
-
-    private void validateNotOverlapped(List<Boolean> points, int index) {
-        if (points.get(index - 1) && points.get(index)) {
-            throw new RuntimeException("가로 라인은 이웃한 칸끼리 겹칠 수 없습니다.");
-        }
     }
 
     public int width() {
