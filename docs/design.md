@@ -12,10 +12,11 @@
 | 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.result()` → `LadderResult` | 이름과 사다리를 둘 다 가진 유일한 객체 |
 | 3 | `LadderGame` | 이름들을 문자열로 바꿔 줘 | `Names` | `names.toStrings()` | 게터 대신 스스로 바꿔서 줌(디미터) |
 | 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toPoints()` | 위와 같음 |
-| 5 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toPoints()` | 칸 정보는 Line만 가짐 |
+| 5 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toPoints()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
+| 6 | `Line` | 오른쪽에 가로 라인이 있니? | `Point` | `point.hasRight()` | 라인 정보는 기둥이 가짐 |
 
 ### In → Out (입력값에서 출발)
-입력값이 어떤 객체를 거쳐 사다리가 되는지 따라간다. → 검증·조립 책임을 가진 객체(`Name`, `Names`, `Height`, `Line`)가 나온다.
+입력값이 어떤 객체를 거쳐 사다리가 되는지 따라간다. → 검증·조립 책임을 가진 객체(`Name`, `Names`, `Height`, `Point`, `Line`)가 나온다.
 
 | 순서 | 입력 / 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 지키는 규칙 |
 |---|---|---|---|---|---|
@@ -24,8 +25,10 @@
 | 3 | `"5"` | 높이를 만들어 | `Height` | `new Height(5)` | 1 이상 |
 | 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
 | 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
-| 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 칸 수 = 참여자 수 - 1, 라인 겹침 금지 |
-| 7 | `Line` | 이 칸에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 왼쪽 칸에 라인이 있으면 묻지 않고 비움 |
+| 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 기둥 수 = 폭, 2개 이상. 첫 기둥은 왼쪽, 마지막 기둥은 오른쪽 라인 없음. 이웃 기둥끼리 맞물림 |
+| 7 | `Line` | 이 기둥 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 왼쪽에 라인이 있는 기둥은 묻지 않고 비움 |
+| 8 | `Line` | 기둥 하나 만들어 | `Point` | `new Point(left, right)` | 왼쪽·오른쪽 라인이 동시에 있으면 안 됨 |
+| 9 | `Line` | 다음 기둥과 맞물리니? | `Point` | `point.matchesNext(next)` | 내 오른쪽 라인 여부 = 다음 기둥 왼쪽 라인 여부 |
 
 ### 두 방향이 만나는 곳
 `LadderGame`. 입력 쪽에서는 사다리를 조립하는 시작점이고, 출력 쪽에서는 그릴 자료를 내주는 끝점이다. Application은 이 객체 하나에만 메시지를 보낸다.
@@ -42,7 +45,7 @@
 
 ```
 pobi  honux crong   jk
-    |-----|     |-----|     Line 1 → [true,  false, true ]
+    |-----|     |-----|     Line 1 → [true,  false, true ]   ← 출력 자료 (칸마다)
     |     |-----|     |     Line 2 → [false, true,  false]
     |-----|     |     |     Line 3 → [true,  false, false]
     |     |-----|     |     Line 4 → [false, true,  false]
@@ -53,10 +56,12 @@ pobi  honux crong   jk
 |---|---|---|
 | `Names` | 참여자 `Name` 목록 | 4개 (pobi, honux, crong, jk) |
 | `Ladder` | 높이만큼의 `Line` 목록 | 5개 (`Height.count()`) |
-| `Line` | 기둥 사이 칸마다 가로 라인 여부 `Boolean` 목록 | 각 3개 (참여자 수 - 1) |
+| `Line` | 기둥마다 `Point` 목록 | 각 4개 (참여자 수) |
+| `Point` | 왼쪽·오른쪽 가로 라인 여부 | Line 1 → `P(F,T) P(T,F) P(F,T) P(T,F)` |
 
-- `Line`에는 `true, true`가 연달아 나올 수 없다(`|-----|-----|`). 가운데 기둥에서 어느 쪽으로 갈지 정할 수 없기 때문이다.
-- `ladder.toPoints()`는 위 오른쪽 열을 그대로 `List<List<Boolean>>`로 꺼낸다.
+- 한 `Point`에 왼쪽·오른쪽 라인이 동시에 있을 수 없다(`|-----|-----|`의 가운데 기둥). 어느 쪽으로 갈지 정할 수 없기 때문이다.
+- 다리 하나는 앞 기둥의 오른쪽과 뒤 기둥의 왼쪽에 두 번 기록된다. 그래서 `Line`이 이웃 기둥끼리 맞물리는지 검증한다.
+- `line.toPoints()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다. 출력 자료 모양은 바뀌지 않는다.
 
 ## 다이어그램
 
@@ -67,6 +72,7 @@ classDiagram
     LadderGame ..> LadderResult : 만든다
     Names --> Name
     Ladder --> Line
+    Line --> Point
     Ladder ..> Height
     Line ..> LineStrategy
     LineStrategy <|.. RandomLineStrategy
@@ -91,8 +97,16 @@ classDiagram
     class RandomLineStrategy {
         +canDraw() boolean
     }
+    class Point {
+        -boolean left
+        -boolean right
+        +hasLeft() boolean
+        +hasRight() boolean
+        +matchesNext(Point) boolean
+        +equals(Object) boolean
+    }
     class Line {
-        -List~Boolean~ points
+        -List~Point~ points
         +width() int
         +toPoints() List~Boolean~
         +equals(Object) boolean
@@ -119,12 +133,13 @@ classDiagram
 1. Name — 참여자 이름 하나, 1~5글자 (의존 없음)
 2. Names — 쉼표로 구분한 참여자 목록, 일급 컬렉션. 2명 이상, 중복 없음 (Name)
 3. Height — 사다리 높이, 1 이상 (의존 없음)
-4. Line — 사다리 한 줄. 칸마다 가로 라인 여부를 갖고, 이웃한 라인이 겹치지 않게 한다 (LineStrategy)
+4. Point — 기둥 하나. 왼쪽·오른쪽 가로 라인 여부를 갖고, 양쪽 동시 라인을 막는다 (의존 없음)
+5. Line — 사다리 한 줄. 기둥(Point) 목록 일급 컬렉션. 이웃 기둥끼리 맞물리게 한다 (Point, LineStrategy)
    - LineStrategy — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
-5. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
-6. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderResult를 만든다 (Names, Ladder)
+6. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
+7. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderResult를 만든다 (Names, Ladder)
    - LadderResult — 출력용 자료 구조(record). 함수 없음. 도메인 객체와 구분해 `nextstep.ladder.dto` 패키지에 둔다.
-7. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
+8. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
 
 ## 확인 필요
 - [x] Q1. 이름 앞뒤 공백("pobi, honux")은? — 답: 공백을 제거하고 검증 (사용자 2026-12-06)
@@ -139,3 +154,6 @@ classDiagram
 - [x] Q10. coding-rule의 "-er/-or로 끝나는 이름은 가능한 피한다"에 `LineGenerator`가 걸린다. 이름을 바꿀까? — 답: `LineStrategy`(실행용은 `RandomLineStrategy`)로 바꿈 (사용자 2026-12-07)
 - [x] Q11. 주 생성자로 폭이 안 맞는 사다리·게임을 만들 수 있다. 막을까? — 답: 막는다. `Line`·`Ladder`가 폭(기둥 수)을 알려 주고, `Ladder`는 빈 사다리와 줄마다 다른 폭을, `LadderGame`은 이름 수와 사다리 폭이 다른 것을 주 생성자에서 예외로 막음 (사용자 2026-12-07)
 - [x] Q12. `Line`을 가로 칸 없이(기둥 1개 이하) 만들 수 있다. 막을까? — 답: 막는다. `Line` 주 생성자에서 빈 목록을 예외로 막음. 사다리 쪽 생성자 파라미터는 `countOfPerson` 대신 `width`(기둥 수)로 부름 (사용자 2026-12-07)
+- [x] Q13. 칸마다 `Boolean`을 기둥 단위 `Point(left, right)`로 포장할까? — 답: 포장한다. `Point`는 양쪽 동시 라인을 막고, `Line`은 `List<Point>` 일급 컬렉션으로 이웃 맞물림과 양 끝을 검증. 2단계 이동 규칙(`move`)을 `Point`에 둘 자리를 미리 만든다. Q7의 `Boolean`은 출력 자료(`LadderResult`)에만 남음 (사용자 2026-12-07)
+- [ ] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 가정: 이번에는 그대로 두고, `Point` 작업이 끝난 뒤 따로 정한다
+- [ ] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 가정: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다
