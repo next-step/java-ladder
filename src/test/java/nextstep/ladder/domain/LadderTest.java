@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class LadderTest {
 
-    @DisplayName("참여자 수와 높이로 높이만큼 줄을 가진 사다리를 만든다. (4명, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)")
+    @DisplayName("폭과 높이로 높이만큼 줄을 가진 사다리를 만든다. (폭 4, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)")
     @Test
     public void test_1() {
         Ladder ladder = new Ladder(4, new Height(5), () -> false);
@@ -20,7 +20,7 @@ public class LadderTest {
         assertThat(ladder).isEqualTo(new Ladder(Collections.nCopies(5, emptyLine)));
     }
 
-    @DisplayName("사다리를 줄마다 가로 라인 여부 목록으로 바꾼다. (2명, 높이 2, 항상 true 전략 → [[true], [true]])")
+    @DisplayName("사다리를 줄마다 가로 라인 여부 목록으로 바꾼다. (폭 2, 높이 2, 항상 true 전략 → [[true], [true]])")
     @Test
     public void test_2() {
         Ladder ladder = new Ladder(2, new Height(2), () -> true);
@@ -44,7 +44,7 @@ public class LadderTest {
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("사다리 폭(기둥 수)을 알려 준다. (4명, 높이 2 → 4)")
+    @DisplayName("사다리 폭(기둥 수)을 알려 준다. (폭 4, 높이 2 → 4)")
     @Test
     public void test_5() {
         Ladder ladder = new Ladder(4, new Height(2), () -> false);

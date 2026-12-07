@@ -25,7 +25,7 @@ public class LineTest {
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("참여자 수와 생성 전략으로 참여자 수 - 1 칸의 줄을 만든다. (4명, 항상 false 전략 → false,false,false)")
+    @DisplayName("폭과 생성 전략으로 폭 - 1 칸의 줄을 만든다. (폭 4, 항상 false 전략 → false,false,false)")
     @Test
     public void test_3() {
         Line line = new Line(4, () -> false);
@@ -33,7 +33,7 @@ public class LineTest {
         assertThat(line).isEqualTo(new Line(false, false, false));
     }
 
-    @DisplayName("전략이 가로 라인을 놓으라고 해도 바로 왼쪽에 라인이 있으면 비운다. (4명, 항상 true 전략 → true,false,true)")
+    @DisplayName("전략이 가로 라인을 놓으라고 해도 바로 왼쪽에 라인이 있으면 비운다. (폭 4, 항상 true 전략 → true,false,true)")
     @Test
     public void test_4() {
         Line line = new Line(4, () -> true);
@@ -94,7 +94,7 @@ public class LineTest {
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("생성 전략으로 만든 줄도 기둥 목록으로 같다. (4명, 항상 true 전략 → P(F,T), P(T,F), P(F,T), P(T,F))")
+    @DisplayName("생성 전략으로 만든 줄도 기둥 목록으로 같다. (폭 4, 항상 true 전략 → P(F,T), P(T,F), P(F,T), P(T,F))")
     @Test
     public void test_11() {
         Line line = new Line(4, () -> true);
