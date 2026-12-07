@@ -28,6 +28,8 @@
 - [x] 양쪽에 가로 라인이 모두 있으면 예외 (true,true → 실패)
 - [x] 왼쪽·오른쪽 가로 라인 여부를 알려 준다. (false,true → 왼쪽 없음, 오른쪽 있음)
 - [x] 다음 기둥과 맞물리는지 알려 준다. (false,true 와 true,false → 맞물림 / false,true 와 false,false → 안 맞물림)
+- [x] 다음 기둥을 만든다. 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 되고, 오른쪽 라인이 있으면 전략에 묻지 않고 비운다. (false,true + 항상 true 전략 → true,false / false,false + 항상 true 전략 → false,true)
+- [x] 마지막 기둥을 만든다. 오른쪽 라인은 없다. (false,true → true,false / false,false → false,false)
 
 ## Line
 > 사다리 한 줄. 기둥(Point) 목록 일급 컬렉션. 가로 라인을 놓을지 정하는 LineStrategy 인터페이스도 이 묶음에서 만든다

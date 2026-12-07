@@ -43,4 +43,18 @@ public class PointTest {
         assertThat(point.matchesNext(new Point(true, false))).isTrue();
         assertThat(point.matchesNext(new Point(false, false))).isFalse();
     }
+
+    @DisplayName("다음 기둥을 만든다. 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 되고, 오른쪽 라인이 있으면 전략에 묻지 않고 비운다. (false,true + 항상 true 전략 → true,false / false,false + 항상 true 전략 → false,true)")
+    @Test
+    public void test_5() {
+        assertThat(new Point(false, true).next(() -> true)).isEqualTo(new Point(true, false));
+        assertThat(new Point(false, false).next(() -> true)).isEqualTo(new Point(false, true));
+    }
+
+    @DisplayName("마지막 기둥을 만든다. 오른쪽 라인은 없다. (false,true → true,false / false,false → false,false)")
+    @Test
+    public void test_6() {
+        assertThat(new Point(false, true).last()).isEqualTo(new Point(true, false));
+        assertThat(new Point(false, false).last()).isEqualTo(new Point(false, false));
+    }
 }

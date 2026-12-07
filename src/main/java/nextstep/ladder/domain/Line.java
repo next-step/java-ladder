@@ -59,28 +59,24 @@ public class Line {
         for (int index = 0; index < width - LAST_PILLAR; index++) {
             points.add(nextPoint(points, lineStrategy));
         }
-        points.add(new Point(hasLeft(points), false));
+        points.add(lastPoint(points));
         return points;
     }
 
     private static Point nextPoint(List<Point> points, LineStrategy lineStrategy) {
-        boolean left = hasLeft(points);
-        return new Point(left, canDrawRight(left, lineStrategy));
-    }
-
-    private static boolean canDrawRight(boolean left, LineStrategy lineStrategy) {
-        if (left) {
-            return false;
-        }
-        return lineStrategy.canDraw();
-    }
-
-    private static boolean hasLeft(List<Point> points) {
         if (points.isEmpty()) {
-            return false;
+            return new Point(false, lineStrategy.canDraw());
         }
         Point previous = points.getLast();
-        return previous.hasRight();
+        return previous.next(lineStrategy);
+    }
+
+    private static Point lastPoint(List<Point> points) {
+        if (points.isEmpty()) {
+            return new Point(false, false);
+        }
+        Point previous = points.getLast();
+        return previous.last();
     }
 
     private static List<Point> createPoints(Boolean[] bridges) {

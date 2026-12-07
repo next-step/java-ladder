@@ -26,7 +26,8 @@
 | 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
 | 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
 | 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 기둥 수 = 폭, 2개 이상. 첫 기둥은 왼쪽, 마지막 기둥은 오른쪽 라인 없음. 이웃 기둥끼리 맞물림 |
-| 7 | `Line` | 이 기둥 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 왼쪽에 라인이 있는 기둥은 묻지 않고 비움 |
+| 7 | `Line` | 다음 기둥 만들어 | `Point` | `previous.next(lineStrategy)`, 마지막은 `previous.last()` | 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 됨. 첫 기둥만 `Line`이 `new Point(false, lineStrategy.canDraw())`로 만듦 |
+| 7-1 | `Point` | 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 오른쪽 라인이 생길 기둥의 왼쪽에 라인이 있으면 묻지 않고 비움 |
 | 8 | `Line` | 기둥 하나 만들어 | `Point` | `new Point(left, right)` | 왼쪽·오른쪽 라인이 동시에 있으면 안 됨 |
 | 9 | `Line` | 다음 기둥과 맞물리니? | `Point` | `point.matchesNext(next)` | 내 오른쪽 라인 여부 = 다음 기둥 왼쪽 라인 여부 |
 
@@ -76,6 +77,7 @@ classDiagram
     Line --> Point
     Ladder ..> Height
     Line ..> LineStrategy
+    Point ..> LineStrategy
     LineStrategy <|.. RandomLineStrategy
     class Name {
         -String name
@@ -104,6 +106,8 @@ classDiagram
         +hasLeft() boolean
         +hasRight() boolean
         +matchesNext(Point) boolean
+        +next(LineStrategy) Point
+        +last() Point
         +equals(Object) boolean
     }
     class Line {
@@ -138,7 +142,7 @@ classDiagram
 1. Name — 참여자 이름 하나, 1~5글자 (의존 없음)
 2. Names — 쉼표로 구분한 참여자 목록, 일급 컬렉션. 2명 이상, 중복 없음 (Name)
 3. Height — 사다리 높이, 1 이상 (의존 없음)
-4. Point — 기둥 하나. 왼쪽·오른쪽 가로 라인 여부를 갖고, 양쪽 동시 라인을 막는다 (의존 없음)
+4. Point — 기둥 하나. 왼쪽·오른쪽 가로 라인 여부를 갖고, 양쪽 동시 라인을 막는다. 다음 기둥과 마지막 기둥을 만든다 (LineStrategy)
 5. Line — 사다리 한 줄. 기둥(Point) 목록 일급 컬렉션. 이웃 기둥끼리 맞물리게 한다 (Point, LineStrategy)
    - LineStrategy — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
 6. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
@@ -164,3 +168,4 @@ classDiagram
 - [x] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 답: `toBridges()`로 바꾼다. 칸마다 가로 라인(다리) 여부를 돌려준다는 뜻 (사용자 2026-12-07)
 - [x] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 답: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다 (사용자 2026-12-07)
 - [x] Q16. `LadderResult`의 `List<List<Boolean>>`가 읽기 어렵다. 어떻게 할까? — 답: 줄 하나를 출력용 record `LineResult(List<Boolean> bridges)`로 감싼다. 도메인 `Point`는 DTO에 넣지 않는다(View가 도메인을 모르게). `Ladder`는 DTO를 모르고, `LadderGame`이 변환한다 (사용자 2026-12-07)
+- [x] Q17. 전략으로 줄을 만들 때 "앞 기둥 오른쪽 = 다음 기둥 왼쪽" 계산을 누가 할까? — 답: `Point`가 `next(lineStrategy)`, `last()` 인스턴스 메서드로 다음 기둥을 만든다. `Line`은 첫 기둥만 만들고 이어 붙인다. 2단계 `move()`도 `Point`에 둔다 (사용자 2026-12-07)

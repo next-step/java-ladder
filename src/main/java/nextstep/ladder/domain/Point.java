@@ -31,6 +31,21 @@ public class Point {
         return right == next.left;
     }
 
+    public Point next(LineStrategy lineStrategy) {
+        return new Point(right, canDrawNext(lineStrategy));
+    }
+
+    private boolean canDrawNext(LineStrategy lineStrategy) {
+        if (right) {
+            return false;
+        }
+        return lineStrategy.canDraw();
+    }
+
+    public Point last() {
+        return new Point(right, false);
+    }
+
     @Override
     public boolean equals(Object other) {
         if (this == other) {
