@@ -4,16 +4,17 @@
 메시지는 "누가 누구에게 무엇을 해 달라고 하는지"이고, 코드에서는 메서드 호출이 된다. 객체보다 메시지를 먼저 찾는다.
 
 ### Out → In (출력 화면에서 거꾸로)
-화면을 그리려면 누가 무엇을 줘야 하는지 거슬러 올라간다. → 출력에 꼭 필요한 객체(`LadderGame`, `LadderResult`)가 나온다.
+화면을 그리려면 누가 무엇을 줘야 하는지 거슬러 올라간다. → 출력에 꼭 필요한 객체(`LadderGame`, `LadderResult`, `LineResult`)가 나온다.
 
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
 |---|---|---|---|---|---|
 | 1 | Application → ResultView | 이 자료로 화면을 그려 줘 | `ResultView` | `ResultView.print(result)` | View는 DTO만 안다 |
 | 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.result()` → `LadderResult` | 이름과 사다리를 둘 다 가진 유일한 객체 |
 | 3 | `LadderGame` | 이름들을 문자열로 바꿔 줘 | `Names` | `names.toStrings()` | 게터 대신 스스로 바꿔서 줌(디미터) |
-| 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 위와 같음 |
-| 5 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toBridges()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
-| 6 | `Line` | 오른쪽에 가로 라인이 있니? | `Point` | `point.hasRight()` | 라인 정보는 기둥이 가짐 |
+| 4 | `LadderGame` | 줄 하나를 출력 자료로 담아 줘 | `LineResult` | `new LineResult(bridges)` | 줄마다 감싸 `List<List<Boolean>>`를 읽기 쉽게 함(Q16). `Ladder`는 DTO를 모름 |
+| 5 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 3번과 같음 |
+| 6 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toBridges()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
+| 7 | `Line` | 오른쪽에 가로 라인이 있니? | `Point` | `point.hasRight()` | 라인 정보는 기둥이 가짐 |
 
 ### In → Out (입력값에서 출발)
 입력값이 어떤 객체를 거쳐 사다리가 되는지 따라간다. → 검증·조립 책임을 가진 객체(`Name`, `Names`, `Height`, `Point`, `Line`)가 나온다.
@@ -26,10 +27,11 @@
 | 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
 | 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
 | 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 기둥 수 = 폭, 2개 이상. 첫 기둥은 왼쪽, 마지막 기둥은 오른쪽 라인 없음. 이웃 기둥끼리 맞물림 |
-| 7 | `Line` | 다음 기둥 만들어 | `Point` | `previous.next(lineStrategy)`, 마지막은 `previous.last()` | 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 됨. 첫 기둥만 `Line`이 `new Point(false, lineStrategy.canDraw())`로 만듦 |
-| 7-1 | `Point` | 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 오른쪽 라인이 생길 기둥의 왼쪽에 라인이 있으면 묻지 않고 비움 |
-| 8 | `Line` | 기둥 하나 만들어 | `Point` | `new Point(left, right)` | 왼쪽·오른쪽 라인이 동시에 있으면 안 됨 |
-| 9 | `Line` | 다음 기둥과 맞물리니? | `Point` | `point.matchesNext(next)` | 내 오른쪽 라인 여부 = 다음 기둥 왼쪽 라인 여부 |
+| 7 | `Line` | 첫 기둥 만들어 | `Point` | `new Point(false, lineStrategy.canDraw())` | 첫 기둥은 왼쪽 라인 없음. 왼쪽·오른쪽 라인이 동시에 있으면 안 됨 |
+| 8 | `Line` | 다음 기둥 만들어 | `Point` | `previous.next(lineStrategy)` | 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 됨 |
+| 9 | `Point` | 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 내 오른쪽에 라인이 있으면 묻지 않고 비움 |
+| 10 | `Line` | 마지막 기둥 만들어 | `Point` | `previous.last()` | 마지막 기둥은 오른쪽 라인 없음 |
+| 11 | `Line` | (검증) 다음 기둥과 맞물리니? | `Point` | `point.matchesNext(next)` | 기둥 목록을 직접 받을 때(`new Line(points)`) 내 오른쪽 라인 여부 = 다음 기둥 왼쪽 라인 여부 |
 
 ### 두 방향이 만나는 곳
 `LadderGame`. 입력 쪽에서는 사다리를 조립하는 시작점이고, 출력 쪽에서는 그릴 자료를 내주는 끝점이다. Application은 이 객체 하나에만 메시지를 보낸다.
@@ -39,14 +41,14 @@
 |---|---|---|---|
 | 가로 라인을 놓을지 답한다 | `LineStrategy` | `RandomLineStrategy` (Application이 넣어 줌) | `() -> true`, `() -> false` 람다 |
 
-도메인(`Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineStrategy`는 모른다.
+도메인(`Point`, `Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineStrategy`는 모른다.
 
 ## 자료 모양 (출력 ↔ 객체)
 요구사항 실행 결과(4명, 높이 5)가 객체에 어떻게 담기는지 보여 준다.
 
 ```
 pobi  honux crong   jk
-    |-----|     |-----|     Line 1 → [true,  false, true ]   ← 출력 자료 (칸마다)
+    |-----|     |-----|     Line 1 → [true,  false, true ]   ← 출력 자료 LineResult.bridges (칸마다)
     |     |-----|     |     Line 2 → [false, true,  false]
     |-----|     |     |     Line 3 → [true,  false, false]
     |     |-----|     |     Line 4 → [false, true,  false]
@@ -57,12 +59,13 @@ pobi  honux crong   jk
 |---|---|---|
 | `Names` | 참여자 `Name` 목록 | 4개 (pobi, honux, crong, jk) |
 | `Ladder` | 높이만큼의 `Line` 목록 | 5개 (`Height.count()`) |
-| `Line` | 기둥마다 `Point` 목록 | 각 4개 (참여자 수) |
+| `Line` | 기둥마다 `Point` 목록 | 각 4개 (폭) |
 | `Point` | 왼쪽·오른쪽 가로 라인 여부 | Line 1 → `P(F,T) P(T,F) P(F,T) P(T,F)` |
 
 - 한 `Point`에 왼쪽·오른쪽 라인이 동시에 있을 수 없다(`|-----|-----|`의 가운데 기둥). 어느 쪽으로 갈지 정할 수 없기 때문이다.
 - 다리 하나는 앞 기둥의 오른쪽과 뒤 기둥의 왼쪽에 두 번 기록된다. 그래서 `Line`이 이웃 기둥끼리 맞물리는지 검증한다.
-- `line.toBridges()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다. 출력 자료 모양은 바뀌지 않는다.
+- `line.toBridges()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다.
+- `LadderGame`이 줄마다 이 목록을 `LineResult(bridges)`로 감싸 `LadderResult.lines`에 담는다. View는 `Point`를 모르고 칸 목록만 본다.
 
 ## 다이어그램
 
@@ -71,11 +74,13 @@ classDiagram
     LadderGame --> Names
     LadderGame --> Ladder
     LadderGame ..> LadderResult : 만든다
+    LadderGame ..> LineResult : 만든다
     LadderResult --> LineResult
     Names --> Name
     Ladder --> Line
     Line --> Point
     Ladder ..> Height
+    Ladder ..> LineStrategy
     Line ..> LineStrategy
     Point ..> LineStrategy
     LineStrategy <|.. RandomLineStrategy
