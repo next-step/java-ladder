@@ -50,4 +50,12 @@ public class NamesTest {
 
         assertThat(names.toStrings()).containsExactly("pobi", "honux");
     }
+
+    @DisplayName("쉼표 사이나 끝에 빈 이름이 있으면 예외 (pobi,,jk → 실패 / pobi,jk, → 실패) (직접 정한 부분)")
+    @ParameterizedTest
+    @ValueSource(strings = {"pobi,,jk", "pobi,jk,"})
+    public void test_6(String names) {
+        assertThatThrownBy(() -> new Names(names))
+                .isInstanceOf(RuntimeException.class);
+    }
 }

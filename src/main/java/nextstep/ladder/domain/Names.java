@@ -7,6 +7,7 @@ import java.util.List;
 public class Names {
 
     private static final String DELIMITER = ",";
+    private static final int KEEP_TRAILING_EMPTY = -1;
     private static final int MIN_COUNT = 2;
 
     private final List<Name> names;
@@ -34,7 +35,7 @@ public class Names {
     }
 
     private static List<Name> toNames(String names) {
-        return Arrays.stream(names.split(DELIMITER))
+        return Arrays.stream(names.split(DELIMITER, KEEP_TRAILING_EMPTY))
                 .map(Name::new)
                 .toList();
     }
