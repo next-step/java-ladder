@@ -13,4 +13,12 @@ public class NamesTest {
 		assertThat(names.getValues()).extracting(Name::getValue)
 			.containsExactly("pobi", "honux", "crong", "jk");
 	}
+
+	@Test
+	void 이름_앞뒤_공백은_제거한다() {
+		Names names = new Names("pobi, jk");
+
+		assertThat(names.getValues()).extracting(Name::getValue)
+			.containsExactly("pobi", "jk");
+	}
 }

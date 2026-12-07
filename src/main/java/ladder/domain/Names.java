@@ -11,6 +11,7 @@ public class Names {
 
 	public Names(String names) {
 		this(Arrays.stream(names.split(DELIMITER))
+			.map(String::trim)
 			.map(Name::new)
 			.toList());
 	}
