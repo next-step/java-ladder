@@ -21,6 +21,10 @@ public class ResultView {
 		ladder.getLines().forEach(ResultView::printLine);
 	}
 
+	public static void printError(String message) {
+		System.out.println("[ERROR] " + message);
+	}
+
 	private static void printNames(Names names) {
 		System.out.println(names.getValues().stream()
 			.map(name -> String.format(NAME_FORMAT, name.getValue()))
