@@ -20,6 +20,10 @@ public class Names {
 		this.values = List.copyOf(values);
 	}
 
+	public int size() {
+		return values.size();
+	}
+
 	public List<Name> getValues() {
 		return values;
 	}

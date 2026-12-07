@@ -10,6 +10,7 @@
 
 - [x] 쉼표로 구분된 문자열로 참여자들을 만든다 ("pobi,honux,crong,jk" -> 4명, 순서 유지)
 - [x] 이름 앞뒤 공백은 제거한다 ("pobi, jk" -> pobi, jk)
+- [x] 참여자 수를 반환한다 ("pobi,honux,crong,jk" -> 4)
 
 ## Line — 사다리 한 줄 (가로 라인 위치들)
 

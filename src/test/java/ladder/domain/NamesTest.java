@@ -21,4 +21,9 @@ public class NamesTest {
 		assertThat(names.getValues()).extracting(Name::getValue)
 			.containsExactly("pobi", "jk");
 	}
+
+	@Test
+	void 참여자_수를_반환한다() {
+		assertThat(new Names("pobi,honux,crong,jk").size()).isEqualTo(4);
+	}
 }
