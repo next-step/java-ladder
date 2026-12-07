@@ -1,7 +1,7 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.LadderResult;
-import nextstep.ladder.dto.LineResult;
+import nextstep.ladder.dto.LadderShape;
+import nextstep.ladder.dto.LineShape;
 
 import java.util.List;
 
@@ -26,14 +26,14 @@ public class LadderGame {
         }
     }
 
-    public LadderResult result() {
-        return new LadderResult(names.toStrings(), toLineResults());
+    public LadderShape shape() {
+        return new LadderShape(names.toStrings(), toLineShapes());
     }
 
-    private List<LineResult> toLineResults() {
+    private List<LineShape> toLineShapes() {
         return ladder.toBridges()
                 .stream()
-                .map(LineResult::new)
+                .map(LineShape::new)
                 .toList();
     }
 }
