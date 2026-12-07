@@ -11,8 +11,8 @@
 | 1 | Application → ResultView | 이 자료로 화면을 그려 줘 | `ResultView` | `ResultView.print(result)` | View는 DTO만 안다 |
 | 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.result()` → `LadderResult` | 이름과 사다리를 둘 다 가진 유일한 객체 |
 | 3 | `LadderGame` | 이름들을 문자열로 바꿔 줘 | `Names` | `names.toStrings()` | 게터 대신 스스로 바꿔서 줌(디미터) |
-| 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toPoints()` | 위와 같음 |
-| 5 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toPoints()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
+| 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 위와 같음 |
+| 5 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toBridges()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
 | 6 | `Line` | 오른쪽에 가로 라인이 있니? | `Point` | `point.hasRight()` | 라인 정보는 기둥이 가짐 |
 
 ### In → Out (입력값에서 출발)
@@ -61,7 +61,7 @@ pobi  honux crong   jk
 
 - 한 `Point`에 왼쪽·오른쪽 라인이 동시에 있을 수 없다(`|-----|-----|`의 가운데 기둥). 어느 쪽으로 갈지 정할 수 없기 때문이다.
 - 다리 하나는 앞 기둥의 오른쪽과 뒤 기둥의 왼쪽에 두 번 기록된다. 그래서 `Line`이 이웃 기둥끼리 맞물리는지 검증한다.
-- `line.toPoints()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다. 출력 자료 모양은 바뀌지 않는다.
+- `line.toBridges()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다. 출력 자료 모양은 바뀌지 않는다.
 
 ## 다이어그램
 
@@ -108,13 +108,13 @@ classDiagram
     class Line {
         -List~Point~ points
         +width() int
-        +toPoints() List~Boolean~
+        +toBridges() List~Boolean~
         +equals(Object) boolean
     }
     class Ladder {
         -List~Line~ lines
         +width() int
-        +toPoints() List~List~Boolean~~
+        +toBridges() List~List~Boolean~~
         +equals(Object) boolean
     }
     class LadderGame {
@@ -155,5 +155,5 @@ classDiagram
 - [x] Q11. 주 생성자로 폭이 안 맞는 사다리·게임을 만들 수 있다. 막을까? — 답: 막는다. `Line`·`Ladder`가 폭(기둥 수)을 알려 주고, `Ladder`는 빈 사다리와 줄마다 다른 폭을, `LadderGame`은 이름 수와 사다리 폭이 다른 것을 주 생성자에서 예외로 막음 (사용자 2026-12-07)
 - [x] Q12. `Line`을 가로 칸 없이(기둥 1개 이하) 만들 수 있다. 막을까? — 답: 막는다. `Line` 주 생성자에서 빈 목록을 예외로 막음. 사다리 쪽 생성자 파라미터는 `countOfPerson` 대신 `width`(기둥 수)로 부름 (사용자 2026-12-07)
 - [x] Q13. 칸마다 `Boolean`을 기둥 단위 `Point(left, right)`로 포장할까? — 답: 포장한다. `Point`는 양쪽 동시 라인을 막고, `Line`은 `List<Point>` 일급 컬렉션으로 이웃 맞물림과 양 끝을 검증. 2단계 이동 규칙(`move`)을 `Point`에 둘 자리를 미리 만든다. Q7의 `Boolean`은 출력 자료(`LadderResult`)에만 남음 (사용자 2026-12-07)
-- [ ] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 가정: 이번에는 그대로 두고, `Point` 작업이 끝난 뒤 따로 정한다
+- [x] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 답: `toBridges()`로 바꾼다. 칸마다 가로 라인(다리) 여부를 돌려준다는 뜻 (사용자 2026-12-07)
 - [x] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 답: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다 (사용자 2026-12-07)

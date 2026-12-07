@@ -99,7 +99,7 @@ public class Line {
         return points.size();
     }
 
-    public List<Boolean> toPoints() {
+    public List<Boolean> toBridges() {
         return points.subList(0, width() - LAST_PILLAR)
                 .stream()
                 .map(Point::hasRight)

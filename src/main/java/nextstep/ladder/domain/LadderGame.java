@@ -24,6 +24,6 @@ public class LadderGame {
     }
 
     public LadderResult result() {
-        return new LadderResult(names.toStrings(), ladder.toPoints());
+        return new LadderResult(names.toStrings(), ladder.toBridges());
     }
 }

@@ -47,9 +47,9 @@ public class Ladder {
         return firstLine.width();
     }
 
-    public List<List<Boolean>> toPoints() {
+    public List<List<Boolean>> toBridges() {
         return lines.stream()
-                .map(Line::toPoints)
+                .map(Line::toBridges)
                 .toList();
     }
 

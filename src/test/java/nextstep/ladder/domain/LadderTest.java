@@ -25,7 +25,7 @@ public class LadderTest {
     public void test_2() {
         Ladder ladder = new Ladder(2, new Height(2), () -> true);
 
-        assertThat(ladder.toPoints()).containsExactly(List.of(true), List.of(true));
+        assertThat(ladder.toBridges()).containsExactly(List.of(true), List.of(true));
     }
 
     @DisplayName("줄이 하나도 없으면 예외 ([] → 실패) (직접 정한 부분)")
