@@ -29,11 +29,11 @@ public class Line {
         if (hasLeftPoint(points)) {
             return false;
         }
-        return lineStrategy.generate();
+        return lineStrategy.canDraw();
     }
 
     private static boolean hasLeftPoint(List<Boolean> points) {
-        return !points.isEmpty() && points.get(points.size() - 1);
+        return !points.isEmpty() && points.getLast();
     }
 
     private void validateOverlap(List<Boolean> points) {

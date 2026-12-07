@@ -25,7 +25,7 @@
 | 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
 | 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
 | 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 칸 수 = 참여자 수 - 1, 라인 겹침 금지 |
-| 7 | `Line` | 이 칸에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.generate()` | 왼쪽 칸에 라인이 있으면 묻지 않고 비움 |
+| 7 | `Line` | 이 칸에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 왼쪽 칸에 라인이 있으면 묻지 않고 비움 |
 
 ### 두 방향이 만나는 곳
 `LadderGame`. 입력 쪽에서는 사다리를 조립하는 시작점이고, 출력 쪽에서는 그릴 자료를 내주는 끝점이다. Application은 이 객체 하나에만 메시지를 보낸다.
@@ -65,10 +65,10 @@ classDiagram
     }
     class LineStrategy {
         <<interface>>
-        +generate() boolean
+        +canDraw() boolean
     }
     class RandomLineStrategy {
-        +generate() boolean
+        +canDraw() boolean
     }
     class Line {
         -List~Boolean~ points
