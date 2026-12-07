@@ -17,8 +17,8 @@
 - [x] 높이가 1 미만이면 예외가 발생한다
 
 ## LineGenerator
-- [ ] 가로 라인 배치 여부를 결정하는 인터페이스를 정의한다
-- [ ] 무작위로 결정하는 RandomLineGenerator를 구현한다
+- [x] 가로 라인 배치 여부를 결정하는 인터페이스를 정의한다
+- [x] 무작위로 결정하는 RandomLineGenerator를 구현한다
 
 ## Line
 - [ ] LineGenerator와 협력해 참여자 수에 맞는 지점(참여자 수 - 1개)을 가진 한 층을 생성한다
