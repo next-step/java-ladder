@@ -8,7 +8,7 @@
 
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
 |---|---|---|---|---|---|
-| 1 | Application → ResultView | 이 자료로 화면을 그려 줘 | `ResultView` | `ResultView.print(shape)` | View는 DTO만 안다 |
+| 1 | Application → ResultView | 이 자료로 화면을 그려 줘 | `ResultView` | `ResultView.viewLadder(shape)` | View는 DTO만 안다 |
 | 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.shape()` → `LadderShape` | 이름과 사다리를 둘 다 가진 유일한 객체 |
 | 3 | `LadderGame` | 이름들을 문자열로 바꿔 줘 | `Names` | `names.toStrings()` | 게터 대신 스스로 바꿔서 줌(디미터) |
 | 4 | `LadderGame` | 줄 하나를 출력 자료로 담아 줘 | `LineShape` | `new LineShape(bridges)` | 줄마다 감싸 `List<List<Boolean>>`를 읽기 쉽게 함(Q16). `Ladder`는 DTO를 모름 |
@@ -154,7 +154,7 @@ classDiagram
 7. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderShape를 만든다 (Names, Ladder)
    - LadderShape — 출력용 자료 구조(record). 함수 없음. 도메인 객체와 구분해 `nextstep.ladder.dto` 패키지에 둔다.
    - LineShape — 줄 하나의 칸마다 가로 라인 여부를 담는 출력용 record. LadderGame이 `ladder.toBridges()`를 줄마다 감싸서 만든다.
-8. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
+8. UI / Application — `nextstep.ladder.view`의 InputView·ResultView, `domain`의 RandomLineStrategy, `nextstep.ladder`의 LadderApplication. 잘못된 입력은 Application이 잡아 `[ERROR] 메시지`를 출력하고 그 입력만 다시 받는다
 
 ## 확인 필요
 - [x] Q1. 이름 앞뒤 공백("pobi, honux")은? — 답: 공백을 제거하고 검증 (사용자 2026-12-06)
@@ -175,3 +175,4 @@ classDiagram
 - [x] Q16. `LadderShape`의 `List<List<Boolean>>`가 읽기 어렵다. 어떻게 할까? — 답: 줄 하나를 출력용 record `LineShape(List<Boolean> bridges)`로 감싼다. 도메인 `Point`는 DTO에 넣지 않는다(View가 도메인을 모르게). `Ladder`는 DTO를 모르고, `LadderGame`이 변환한다 (사용자 2026-12-07)
 - [x] Q17. 전략으로 줄을 만들 때 "앞 기둥 오른쪽 = 다음 기둥 왼쪽" 계산을 누가 할까? — 답: `Point`가 `next(lineStrategy)`, `last()` 인스턴스 메서드로 다음 기둥을 만든다. `Line`은 첫 기둥만 만들고 이어 붙인다. 2단계 `move()`도 `Point`에 둔다 (사용자 2026-12-07)
 - [x] Q18. 2단계에서 "실행 결과"(누가 무엇에 당첨됐나)가 생기면 사다리 그림 자료 이름 `LadderResult`·`LineResult`·`result()`와 부딪힌다. 바꿀까? — 답: 그림 자료는 `LadderShape`·`LineShape`·`ladderGame.shape()`로 바꾸고, "result"는 2단계 실행 결과에 남겨 둔다 (사용자 2026-12-07)
+- [x] Q19. 이름을 모두 6칸 오른쪽 정렬하면 이름 끝이 기둥보다 한 칸 오른쪽에 온다(사다리 줄 앞은 요구사항 예시대로 4칸). 어떻게 맞출까? — 답: 줄 앞 4칸은 그대로 두고 첫 이름만 5칸(4칸 + 기둥 1칸), 나머지는 6칸으로 오른쪽 정렬해 이름 끝을 기둥에 맞춘다 (` pobi honux crong    jk`) (사용자 2026-12-07)
