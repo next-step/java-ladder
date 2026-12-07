@@ -51,6 +51,7 @@ classDiagram
     LineGenerator <|.. RandomLineGenerator
     class Name {
         -String name
+        +equals(Object) boolean
         +toString() String
     }
     class Names {

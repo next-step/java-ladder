@@ -1,0 +1,53 @@
+package nextstep.ladder.domain;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+public class NamesTest {
+
+    @DisplayName("쉼표로 구분한 문자열로 참여자 목록을 만든다. (pobi,honux,crong,jk → 4명)")
+    @Test
+    public void test_1() {
+        Names names = new Names("pobi,honux,crong,jk");
+
+        assertThat(names.size()).isEqualTo(4);
+    }
+
+    @DisplayName("참여자가 2명보다 적으면 예외 (pobi → 실패 / pobi,jk → 성공) (직접 정한 부분)")
+    @Test
+    public void test_2() {
+        assertThatThrownBy(() -> new Names("pobi"))
+                .isInstanceOf(RuntimeException.class);
+        assertThatCode(() -> new Names("pobi,jk"))
+                .doesNotThrowAnyException();
+    }
+
+    @DisplayName("같은 이름이 있으면 예외 (pobi,pobi → 실패 / \"pobi, pobi\" → 실패) (직접 정한 부분)")
+    @ParameterizedTest
+    @ValueSource(strings = {"pobi,pobi", "pobi, pobi"})
+    public void test_3(String names) {
+        assertThatThrownBy(() -> new Names(names))
+                .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("5글자를 넘는 이름이 있으면 예외 (pobi,abcdef → 실패) (Name이 검증)")
+    @Test
+    public void test_4() {
+        assertThatThrownBy(() -> new Names("pobi,abcdef"))
+                .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("참여자 이름들을 문자열 목록으로 바꾼다. (pobi,honux → [\"pobi\", \"honux\"])")
+    @Test
+    public void test_5() {
+        Names names = new Names("pobi,honux");
+
+        assertThat(names.toStrings()).containsExactly("pobi", "honux");
+    }
+}
