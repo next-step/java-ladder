@@ -156,23 +156,30 @@ classDiagram
    - LineShape — 줄 하나의 칸마다 가로 라인 여부를 담는 출력용 record. LadderGame이 `ladder.toBridges()`를 줄마다 감싸서 만든다.
 8. UI / Application — `nextstep.ladder.view`의 InputView·ResultView, `domain`의 RandomLineStrategy, `nextstep.ladder`의 LadderApplication. 잘못된 입력은 Application이 잡아 `[ERROR] 메시지`를 출력하고 그 입력만 다시 받는다
 
-## 확인 필요
-- [x] Q1. 이름 앞뒤 공백("pobi, honux")은? — 답: 공백을 제거하고 검증 (사용자 2026-12-06)
-- [x] Q2. 참여자 최소 인원은? — 답: 2명 이상, 1명이면 예외 (사용자 2026-12-06)
-- [x] Q3. 같은 이름이 두 번 들어오면? — 답: 예외 (사용자 2026-12-06)
-- [x] Q4. 이름 출력 정렬은? — 답: 6칸 오른쪽 정렬로 이름 끝을 기둥에 맞춤 (사용자 2026-12-06)
-- [x] Q5. 사다리 높이 0 이하는? — 답: 예외, 최소 1 (사용자 2026-12-06)
-- [x] Q6. View에 넘길 자료는? — 답: LadderGame이 DTO `LadderShape`(record) 하나로 넘김 (사용자 2026-12-06)
-- [x] Q7. 칸의 가로 라인 여부 표현은? — 답: `Boolean` 그대로 (사용자 2026-12-06)
-- [x] Q8. 이름·사다리를 묶는 루트 객체 `LadderGame`을 둘까? — 답: 둔다. Application이 LadderGame 하나에만 메시지를 보냄 (사용자 2026-12-06)
-- [x] Q9. Ladder가 높이만큼 Line을 만들 때 Height의 숫자는? — 답: `Names.size()`처럼 `Height.count()`로 높이 수를 알려 주고, Ladder가 그만큼 Line을 만듦 (사용자 2026-12-07)
-- [x] Q10. coding-rule의 "-er/-or로 끝나는 이름은 가능한 피한다"에 `LineGenerator`가 걸린다. 이름을 바꿀까? — 답: `LineStrategy`(실행용은 `RandomLineStrategy`)로 바꿈 (사용자 2026-12-07)
-- [x] Q11. 주 생성자로 폭이 안 맞는 사다리·게임을 만들 수 있다. 막을까? — 답: 막는다. `Line`·`Ladder`가 폭(기둥 수)을 알려 주고, `Ladder`는 빈 사다리와 줄마다 다른 폭을, `LadderGame`은 이름 수와 사다리 폭이 다른 것을 주 생성자에서 예외로 막음 (사용자 2026-12-07)
-- [x] Q12. `Line`을 가로 칸 없이(기둥 1개 이하) 만들 수 있다. 막을까? — 답: 막는다. `Line` 주 생성자에서 빈 목록을 예외로 막음. 사다리 쪽 생성자 파라미터는 `countOfPerson` 대신 `width`(기둥 수)로 부름 (사용자 2026-12-07)
-- [x] Q13. 칸마다 `Boolean`을 기둥 단위 `Point(left, right)`로 포장할까? — 답: 포장한다. `Point`는 양쪽 동시 라인을 막고, `Line`은 `List<Point>` 일급 컬렉션으로 이웃 맞물림과 양 끝을 검증. 2단계 이동 규칙(`move`)을 `Point`에 둘 자리를 미리 만든다. Q7의 `Boolean`은 출력 자료(`LadderShape`)에만 남음 (사용자 2026-12-07)
-- [x] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 답: `toBridges()`로 바꾼다. 칸마다 가로 라인(다리) 여부를 돌려준다는 뜻 (사용자 2026-12-07)
-- [x] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 답: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다 (사용자 2026-12-07)
-- [x] Q16. `LadderShape`의 `List<List<Boolean>>`가 읽기 어렵다. 어떻게 할까? — 답: 줄 하나를 출력용 record `LineShape(List<Boolean> bridges)`로 감싼다. 도메인 `Point`는 DTO에 넣지 않는다(View가 도메인을 모르게). `Ladder`는 DTO를 모르고, `LadderGame`이 변환한다 (사용자 2026-12-07)
-- [x] Q17. 전략으로 줄을 만들 때 "앞 기둥 오른쪽 = 다음 기둥 왼쪽" 계산을 누가 할까? — 답: `Point`가 `next(lineStrategy)`, `last()` 인스턴스 메서드로 다음 기둥을 만든다. `Line`은 첫 기둥만 만들고 이어 붙인다. 2단계 `move()`도 `Point`에 둔다 (사용자 2026-12-07)
-- [x] Q18. 2단계에서 "실행 결과"(누가 무엇에 당첨됐나)가 생기면 사다리 그림 자료 이름 `LadderResult`·`LineResult`·`result()`와 부딪힌다. 바꿀까? — 답: 그림 자료는 `LadderShape`·`LineShape`·`ladderGame.shape()`로 바꾸고, "result"는 2단계 실행 결과에 남겨 둔다 (사용자 2026-12-07)
-- [x] Q19. 이름을 모두 6칸 오른쪽 정렬하면 이름 끝이 기둥보다 한 칸 오른쪽에 온다(사다리 줄 앞은 요구사항 예시대로 4칸). 어떻게 맞출까? — 답: 줄 앞 4칸은 그대로 두고 첫 이름만 5칸(4칸 + 기둥 1칸), 나머지는 6칸으로 오른쪽 정렬해 이름 끝을 기둥에 맞춘다 (` pobi honux crong    jk`) (사용자 2026-12-07)
+## 설계 결정
+입력·출력 규칙은 `docs/requirement.md`의 "직접 정한 요구사항"에 있고, 여기서는 "(requirement)"로만 가리킨다. 바뀐 결정은 취소선과 `→ Qn`으로 남긴다.
+
+| Q | 질문 | 결정 |
+|---|---|---|
+| Q1 | 이름 앞뒤 공백? | 제거 후 검증 (requirement) |
+| Q2 | 최소 인원? | 2명 (requirement) |
+| Q3 | 같은 이름? | 예외 (requirement) |
+| Q4 | 이름 정렬? | 6칸 오른쪽 정렬 (requirement) → 첫 이름은 Q19 |
+| Q5 | 높이 0 이하? | 예외, 최소 1 (requirement) |
+| Q6 | View에 넘길 자료? | `LadderGame`이 DTO `LadderShape`(record) 하나로 넘김 |
+| Q7 | 칸 표현? | ~~`Boolean` 그대로~~ → Q13 |
+| Q8 | 이름·사다리를 묶는 루트 객체? | `LadderGame`. Application은 이것에만 메시지를 보냄 |
+| Q9 | Ladder가 쓸 높이 수? | `Height.count()` |
+| Q10 | `LineGenerator`가 -er 규칙에 걸림 | `LineStrategy`, 실행용 `RandomLineStrategy` |
+| Q11 | 폭이 안 맞는 사다리·게임? | 막음. `Ladder`는 빈 사다리·줄마다 다른 폭, `LadderGame`은 이름 수 ≠ 폭을 예외 |
+| Q12 | 기둥 1개 이하인 줄? | 막음. 사다리 쪽 파라미터는 `width`(기둥 수)로 부름 |
+| Q13 | `Boolean` 포장? | 기둥 단위 `Point(left, right)`. `Line`은 `List<Point>` 일급 컬렉션. 2단계 `move()` 자리 |
+| Q14 | `toPoints()`가 `Boolean`을 돌려줌 | `toBridges()` |
+| Q15 | `Line(List<Point>)`와 `Line(List<Boolean>)` 타입 소거 충돌 | 테스트용 부 생성자를 `Line(Boolean... bridges)`로 |
+| Q16 | `List<List<Boolean>>`가 읽기 어려움 | 출력용 record `LineShape(bridges)`로 감쌈. DTO에 `Point`는 넣지 않음 |
+| Q17 | "앞 기둥 오른쪽 = 다음 기둥 왼쪽"은 누가? | `Point.next(lineStrategy)`, `last()`. `Line`은 첫 기둥만 만듦 |
+| Q18 | 그림 자료 이름이 2단계 "실행 결과"와 겹침 | `LadderResult`·`LineResult`·`result()` → `LadderShape`·`LineShape`·`shape()` |
+| Q19 | 6칸 정렬이면 이름 끝이 기둥보다 한 칸 오른쪽 | 줄 앞 4칸 유지, 첫 이름만 5칸 (requirement) |
+
+## 열린 질문
+- 없음
