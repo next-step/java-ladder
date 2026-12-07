@@ -23,7 +23,7 @@
 
 #### Line — 사다리 한 줄 (가로 라인 위치들)
 
-- [ ] 가로 라인이 이웃해 겹치면 예외를 발생한다 (true, true, false -> 예외)
+- [x] 가로 라인이 이웃해 겹치면 예외를 발생한다 (true, true, false -> 예외)
 - [ ] 겹치지 않는 가로 라인으로 한 줄을 만든다 (true, false, true -> 그대로)
 - [ ] 참여자 수보다 1개 적은 위치로 한 줄을 생성한다 (4명, 항상 false 전략 -> false, false, false)
 - [ ] 생성 전략이 항상 true여도 겹치지 않게 생성한다 (4명, 항상 true 전략 -> true, false, true)
