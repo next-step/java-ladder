@@ -37,6 +37,27 @@
 
 도메인(`Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineStrategy`는 모른다.
 
+## 자료 모양 (출력 ↔ 객체)
+요구사항 실행 결과(4명, 높이 5)가 객체에 어떻게 담기는지 보여 준다.
+
+```
+pobi  honux crong   jk
+    |-----|     |-----|     Line 1 → [true,  false, true ]
+    |     |-----|     |     Line 2 → [false, true,  false]
+    |-----|     |     |     Line 3 → [true,  false, false]
+    |     |-----|     |     Line 4 → [false, true,  false]
+    |-----|     |-----|     Line 5 → [true,  false, true ]
+```
+
+| 객체 | 가진 것 | 이 예시에서 |
+|---|---|---|
+| `Names` | 참여자 `Name` 목록 | 4개 (pobi, honux, crong, jk) |
+| `Ladder` | 높이만큼의 `Line` 목록 | 5개 (`Height.count()`) |
+| `Line` | 기둥 사이 칸마다 가로 라인 여부 `Boolean` 목록 | 각 3개 (참여자 수 - 1) |
+
+- `Line`에는 `true, true`가 연달아 나올 수 없다(`|-----|-----|`). 가운데 기둥에서 어느 쪽으로 갈지 정할 수 없기 때문이다.
+- `ladder.toPoints()`는 위 오른쪽 열을 그대로 `List<List<Boolean>>`로 꺼낸다.
+
 ## 다이어그램
 
 ```mermaid
