@@ -52,7 +52,7 @@
 - [x] 사다리 폭(기둥 수)을 알려 준다. (4명, 높이 2 → 4)
 
 ## LadderGame
-> 참여자와 사다리를 묶는 루트 객체. Application은 이 객체에만 메시지를 보낸다. 출력용 LadderResult(record)도 이 묶음에서 만든다
+> 참여자와 사다리를 묶는 루트 객체. Application은 이 객체에만 메시지를 보낸다. 출력용 LadderResult와 줄 하나를 담는 LineResult(record)도 이 묶음에서 만든다 (Q16)
 - [x] 출력 자료에 참여자 이름 목록이 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → names ["pobi", "jk"])
 - [x] 출력 자료에 사다리의 가로 라인 여부가 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → lines [[true], [true]])
 - [x] 사다리 폭은 참여자 수를 따른다. (pobi,honux,jk, 높이 1, 항상 false 전략 → lines [[false, false]])

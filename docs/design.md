@@ -70,6 +70,7 @@ classDiagram
     LadderGame --> Names
     LadderGame --> Ladder
     LadderGame ..> LadderResult : 만든다
+    LadderResult --> LineResult
     Names --> Name
     Ladder --> Line
     Line --> Point
@@ -125,7 +126,11 @@ classDiagram
     class LadderResult {
         <<record>>
         +names List~String~
-        +lines List~List~Boolean~~
+        +lines List~LineResult~
+    }
+    class LineResult {
+        <<record>>
+        +bridges List~Boolean~
     }
 ```
 
@@ -139,6 +144,7 @@ classDiagram
 6. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
 7. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderResult를 만든다 (Names, Ladder)
    - LadderResult — 출력용 자료 구조(record). 함수 없음. 도메인 객체와 구분해 `nextstep.ladder.dto` 패키지에 둔다.
+   - LineResult — 줄 하나의 칸마다 가로 라인 여부를 담는 출력용 record. LadderGame이 `ladder.toBridges()`를 줄마다 감싸서 만든다.
 8. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
 
 ## 확인 필요
@@ -157,3 +163,4 @@ classDiagram
 - [x] Q13. 칸마다 `Boolean`을 기둥 단위 `Point(left, right)`로 포장할까? — 답: 포장한다. `Point`는 양쪽 동시 라인을 막고, `Line`은 `List<Point>` 일급 컬렉션으로 이웃 맞물림과 양 끝을 검증. 2단계 이동 규칙(`move`)을 `Point`에 둘 자리를 미리 만든다. Q7의 `Boolean`은 출력 자료(`LadderResult`)에만 남음 (사용자 2026-12-07)
 - [x] Q14. `Line`·`Ladder`의 `toPoints()`는 이제 `Point`가 아니라 칸마다 `Boolean`을 돌려줘서 이름이 헷갈린다. 바꿀까? — 답: `toBridges()`로 바꾼다. 칸마다 가로 라인(다리) 여부를 돌려준다는 뜻 (사용자 2026-12-07)
 - [x] Q15. 테스트에서 줄을 만들 때 `new Line(List.of(true, false, true))`를 계속 쓸 수 없다(`Line(List<Point>)`와 타입 소거가 겹쳐 컴파일 안 됨). 어떻게 할까? — 답: 부 생성자를 `Line(Boolean... bridges)`(칸마다 라인 여부)로 바꿔 `new Line(true, false, true)`로 쓴다. 기존 테스트는 `List.of(...)`만 걷어 낸다 (사용자 2026-12-07)
+- [x] Q16. `LadderResult`의 `List<List<Boolean>>`가 읽기 어렵다. 어떻게 할까? — 답: 줄 하나를 출력용 record `LineResult(List<Boolean> bridges)`로 감싼다. 도메인 `Point`는 DTO에 넣지 않는다(View가 도메인을 모르게). `Ladder`는 DTO를 모르고, `LadderGame`이 변환한다 (사용자 2026-12-07)

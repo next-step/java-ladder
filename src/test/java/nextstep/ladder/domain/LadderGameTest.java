@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
 import nextstep.ladder.dto.LadderResult;
+import nextstep.ladder.dto.LineResult;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,7 @@ public class LadderGameTest {
 
         LadderResult result = ladderGame.result();
 
-        assertThat(result.lines()).containsExactly(List.of(true), List.of(true));
+        assertThat(result.lines()).containsExactly(new LineResult(List.of(true)), new LineResult(List.of(true)));
     }
 
     @DisplayName("사다리 폭은 참여자 수를 따른다. (pobi,honux,jk, 높이 1, 항상 false 전략 → lines [[false, false]])")
@@ -38,7 +39,7 @@ public class LadderGameTest {
 
         LadderResult result = ladderGame.result();
 
-        assertThat(result.lines()).containsExactly(List.of(false, false));
+        assertThat(result.lines()).containsExactly(new LineResult(List.of(false, false)));
     }
 
     @DisplayName("이름 수와 사다리 폭이 다르면 예외 (pobi,honux,jk 와 폭 2 사다리 → 실패) (직접 정한 부분)")
