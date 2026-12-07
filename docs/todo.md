@@ -31,8 +31,8 @@
 - [x] 줄을 가로 라인 여부 목록으로 바꾼다. (true,false,true → [true, false, true])
 
 ## Ladder
-- [ ] 참여자 수와 높이로 높이만큼 줄을 가진 사다리를 만든다. (4명, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)
-- [ ] 사다리를 줄마다 가로 라인 여부 목록으로 바꾼다. (2명, 높이 2, 항상 true 전략 → [[true], [true]])
+- [x] 참여자 수와 높이로 높이만큼 줄을 가진 사다리를 만든다. (4명, 높이 5, 항상 false 전략 → 줄 5개, 각 false,false,false)
+- [x] 사다리를 줄마다 가로 라인 여부 목록으로 바꾼다. (2명, 높이 2, 항상 true 전략 → [[true], [true]])
 
 ## LadderGame
 > 참여자와 사다리를 묶는 루트 객체. Application은 이 객체에만 메시지를 보낸다. 출력용 LadderResult(record)도 이 묶음에서 만든다

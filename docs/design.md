@@ -78,6 +78,7 @@ classDiagram
     class Ladder {
         -List~Line~ lines
         +toPoints() List~List~Boolean~~
+        +equals(Object) boolean
     }
     class LadderGame {
         -Names names
