@@ -121,7 +121,7 @@ classDiagram
    - LineStrategy — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
 5. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
 6. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderResult를 만든다 (Names, Ladder)
-   - LadderResult — 출력용 자료 구조(record). 함수 없음.
+   - LadderResult — 출력용 자료 구조(record). 함수 없음. 도메인 객체와 구분해 `nextstep.ladder.dto` 패키지에 둔다.
 7. UI / Application — InputView, ResultView, RandomLineStrategy, LadderApplication
 
 ## 확인 필요
