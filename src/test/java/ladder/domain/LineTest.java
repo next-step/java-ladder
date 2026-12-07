@@ -13,4 +13,11 @@ public class LineTest {
 		assertThatThrownBy(() -> new Line(List.of(true, true, false)))
 			.isInstanceOf(IllegalArgumentException.class);
 	}
+
+	@Test
+	void 겹치지_않는_가로_라인으로_한_줄을_만든다() {
+		Line line = new Line(List.of(true, false, true));
+
+		assertThat(line.getPoints()).containsExactly(true, false, true);
+	}
 }

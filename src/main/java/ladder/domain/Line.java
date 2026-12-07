@@ -14,6 +14,10 @@ public class Line {
 		this.points = List.copyOf(points);
 	}
 
+	public List<Boolean> getPoints() {
+		return points;
+	}
+
 	private static boolean hasOverlap(List<Boolean> points) {
 		return IntStream.range(1, points.size())
 			.anyMatch(index -> points.get(index - 1) && points.get(index));
