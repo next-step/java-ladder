@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|
 | 1 | Application → ResultView | 사다리를 그려 줘 | `ResultView` | `ResultView.viewLadder(shape)` | View는 DTO만 안다 |
 | 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.shape()` → `LadderShape` | 참여자와 사다리를 둘 다 가진 객체 |
-| 3 | `LadderGame` | 이름·실행 결과를 문자열로 바꿔 줘 | **`Participants`** | **`participants.toNameStrings()`**, **`toPrizeStrings()`** | 이름과 실행 결과를 짝으로 가진 객체(Q24) |
+| 3 | `LadderGame` | 이름·실행 결과를 출력 자료로 바꿔 줘 | **`Participants`** | **`participants.toShape()`** → **`ParticipantsShape`**(record) | 이름과 실행 결과를 짝으로 가진 객체(Q24). DTO도 같은 짝으로 묶음(Q28) |
 | 3-1 | `Participants` | 문자열로 바꿔 줘 | `Names`, **`Prizes`** | `names.toStrings()`, **`prizes.toStrings()`** | 게터 대신 스스로 바꿔서 줌 |
 | 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 1단계와 같음 |
 
@@ -101,6 +101,7 @@ classDiagram
     Participants --> Prizes
     LadderGame ..> LadderShape : 만든다
     LadderGame ..> LadderResult : 만든다
+    LadderShape --> ParticipantsShape
     LadderShape --> LineShape
     LadderResult --> Name
     LadderResult --> Prize
@@ -137,8 +138,7 @@ classDiagram
         +size() int
         +nameAt(int) Name
         +prizeAt(int) Prize
-        +toNameStrings() List~String~
-        +toPrizeStrings() List~String~
+        +toShape() ParticipantsShape
     }
     class Prizes {
         -List~Prize~ prizes
@@ -192,8 +192,12 @@ classDiagram
     }
     class LadderShape {
         <<record>>
-        +names List~String~
+        +participants ParticipantsShape
         +lines List~LineShape~
+    }
+    class ParticipantsShape {
+        <<record>>
+        +names List~String~
         +prizes List~String~
     }
     class LineShape {
@@ -217,10 +221,10 @@ classDiagram
 4. Prize — 실행 결과 하나. 공백 제거, 빈 값 금지, 1~5글자 (의존 없음)
 5. Prizes — 쉼표로 구분한 실행 결과 목록, 일급 컬렉션. 위치로 꺼내기, 문자열 목록으로 바꾸기 (Prize)
 6. Names — `nameAt(position)`, 이름 `all` 금지 (Name)
-7. Participants — 이름과 실행 결과 한 쌍. 개수가 같아야 함. 위치로 이름·실행 결과 꺼내기, 문자열 목록으로 바꾸기 (Names, Prizes)
+7. Participants — 이름과 실행 결과 한 쌍. 개수가 같아야 함. 위치로 이름·실행 결과 꺼내기, 출력 자료 `ParticipantsShape`로 바꾸기 (Names, Prizes)
 8. LadderResult — 이름 → 실행 결과. 이름 하나·전체를 `PlayerResult`(record)로 바꿈. 참여자가 아니면 예외 (Name, Prize)
 9. LadderGame — 필드를 `Names`에서 `Participants`로 바꾼다. 원시값 부 생성자는 `(String names, String prizes, int height, LineStrategy)`가 된다. `play()`로 `LadderResult`를 만들고, `shape()`에 실행 결과 줄을 담는다. 참여자 수 ≠ 폭이면 예외 (Participants, Ladder)
-   - LadderShape에 `prizes` 추가, PlayerResult(record) 추가 — `nextstep.ladder.dto`
+   - LadderShape의 이름 목록을 `ParticipantsShape(names, prizes)`로 바꿈(Q28), PlayerResult(record) 추가 — `nextstep.ladder.dto`
 10. UI / Application — 실행 결과 입력, "사다리 결과" 출력(실행 결과 줄 포함), 결과 조회 반복
 
 ## 설계 결정
@@ -255,6 +259,7 @@ classDiagram
 | Q25 | 참여자가 아닌 이름으로 조회하면? | `[ERROR] 메시지` 출력 후 다시 물음 (requirement) |
 | Q26 | 위치를 `Position`으로 포장할까? | `int` 그대로. 0 이상 폭 미만 검증은 폭을 아는 `Line.move`가 함 |
 | Q27 | 테스트에서 `new LadderGame(new Names(...), new Height(2), …)`가 길다 (PR #2444 리뷰) | 원시값 부 생성자 `LadderGame(String names, int height, LineStrategy)`를 두고, 2단계에서 `String prizes`를 더함. 2단계 기능 전에 먼저 반영 |
+| Q28 | `LadderShape(names, lines, prizes)`는 필드 3개 (규칙 7) | 이름·실행 결과를 `ParticipantsShape(names, prizes)`로 묶어 `LadderShape(participants, lines)`. 도메인의 `Participants` 짝과 같은 모양 |
 
 ## 열린 질문
 - 없음

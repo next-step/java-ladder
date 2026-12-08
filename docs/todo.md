@@ -46,7 +46,7 @@
 - [x] 이름 수와 실행 결과 수가 다르면 예외 (pobi,honux 와 꽝 → 실패 / pobi,honux 와 꽝,5000,3000 → 실패)
 - [x] 참여자 수를 알려 준다. (pobi,honux 와 꽝,5000 → 2)
 - [x] 위치의 이름과 실행 결과를 알려 준다. (pobi,honux 와 꽝,5000 에서 위치 1 → honux, 5000)
-- [x] 이름들과 실행 결과들을 각각 문자열 목록으로 바꾼다. (pobi,honux 와 꽝,5000 → ["pobi", "honux"], ["꽝", "5000"])
+- [x] 이름들과 실행 결과들을 출력 자료로 바꾼다. (pobi,honux 와 꽝,5000 → ParticipantsShape(["pobi", "honux"], ["꽝", "5000"])) (규칙 7, Q28)
 
 ## LadderResult
 > 이름 → 실행 결과. 조회를 맡는다. 출력용 PlayerResult(record)도 이 묶음에서 만든다

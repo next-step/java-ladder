@@ -2,6 +2,7 @@ package nextstep.ladder.view;
 
 import nextstep.ladder.dto.LadderShape;
 import nextstep.ladder.dto.LineShape;
+import nextstep.ladder.dto.ParticipantsShape;
 import nextstep.ladder.dto.PlayerResult;
 
 import java.util.List;
@@ -19,14 +20,15 @@ public class ResultView {
     private static final String RESULT_DELIMITER = " : ";
 
     public static void viewLadder(LadderShape ladderShape) {
+        ParticipantsShape participants = ladderShape.participants();
         System.out.println();
         System.out.println("사다리 결과");
         System.out.println();
-        System.out.println(toTextRow(ladderShape.names()));
+        System.out.println(toTextRow(participants.names()));
         for (LineShape line : ladderShape.lines()) {
             System.out.println(toLineRow(line));
         }
-        System.out.println(toTextRow(ladderShape.prizes()));
+        System.out.println(toTextRow(participants.prizes()));
     }
 
     public static void viewResult(PlayerResult playerResult) {

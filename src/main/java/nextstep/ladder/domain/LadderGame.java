@@ -33,7 +33,7 @@ public class LadderGame {
     }
 
     public LadderShape shape() {
-        return new LadderShape(participants.toNameStrings(), toLineShapes(), participants.toPrizeStrings());
+        return new LadderShape(participants.toShape(), toLineShapes());
     }
 
     public LadderResult play() {

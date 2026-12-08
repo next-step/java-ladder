@@ -20,7 +20,7 @@ public class LadderGameTest {
 
         LadderShape shape = ladderGame.shape();
 
-        assertThat(shape.names()).containsExactly("pobi", "jk");
+        assertThat(shape.participants().names()).containsExactly("pobi", "jk");
     }
 
     @DisplayName("출력 자료에 사다리의 가로 라인 여부가 담긴다. (pobi,jk 와 꽝,5000, 높이 2, 항상 true 전략 → lines [[true], [true]])")
@@ -60,7 +60,7 @@ public class LadderGameTest {
 
         LadderShape shape = ladderGame.shape();
 
-        assertThat(shape.prizes()).containsExactly("꽝", "5000");
+        assertThat(shape.participants().prizes()).containsExactly("꽝", "5000");
     }
 
     @DisplayName("사다리를 타서 이름별 실행 결과를 만든다. (\"pobi,jk\", \"꽝,5000\", 1, 항상 true 전략 → pobi : 5000, jk : 꽝)")
