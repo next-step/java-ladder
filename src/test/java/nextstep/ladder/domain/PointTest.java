@@ -57,4 +57,28 @@ public class PointTest {
         assertThat(new Point(false, true).last()).isEqualTo(new Point(true, false));
         assertThat(new Point(false, false).last()).isEqualTo(new Point(false, false));
     }
+
+    @DisplayName("왼쪽 라인이 있는 기둥에서는 왼쪽으로 한 칸 간다. (true,false 기둥, 위치 2 → 1)")
+    @Test
+    public void test_7() {
+        Point point = new Point(true, false);
+
+        assertThat(point.move(2)).isEqualTo(1);
+    }
+
+    @DisplayName("오른쪽 라인이 있는 기둥에서는 오른쪽으로 한 칸 간다. (false,true 기둥, 위치 1 → 2)")
+    @Test
+    public void test_8() {
+        Point point = new Point(false, true);
+
+        assertThat(point.move(1)).isEqualTo(2);
+    }
+
+    @DisplayName("라인이 없는 기둥에서는 그대로 내려간다. (false,false 기둥, 위치 1 → 1)")
+    @Test
+    public void test_9() {
+        Point point = new Point(false, false);
+
+        assertThat(point.move(1)).isEqualTo(1);
+    }
 }

@@ -4,6 +4,8 @@ import java.util.Objects;
 
 public class Point {
 
+    private static final int STEP = 1;
+
     private final boolean left;
     private final boolean right;
 
@@ -44,6 +46,16 @@ public class Point {
 
     public Point last() {
         return new Point(right, false);
+    }
+
+    public int move(int position) {
+        if (left) {
+            return position - STEP;
+        }
+        if (right) {
+            return position + STEP;
+        }
+        return position;
     }
 
     @Override
