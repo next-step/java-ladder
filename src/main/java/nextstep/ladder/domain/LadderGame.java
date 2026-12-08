@@ -10,6 +10,10 @@ public class LadderGame {
     private final Names names;
     private final Ladder ladder;
 
+    public LadderGame(String names, int height, LineStrategy lineStrategy) {
+        this(new Names(names), new Height(height), lineStrategy);
+    }
+
     public LadderGame(Names names, Height height, LineStrategy lineStrategy) {
         this(names, new Ladder(names.size(), height, lineStrategy));
     }

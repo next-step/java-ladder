@@ -15,7 +15,7 @@ public class LadderGameTest {
     @DisplayName("출력 자료에 참여자 이름 목록이 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → names [\"pobi\", \"jk\"])")
     @Test
     public void test_1() {
-        LadderGame ladderGame = new LadderGame(new Names("pobi,jk"), new Height(2), () -> true);
+        LadderGame ladderGame = new LadderGame("pobi,jk", 2, () -> true);
 
         LadderShape shape = ladderGame.shape();
 
@@ -25,7 +25,7 @@ public class LadderGameTest {
     @DisplayName("출력 자료에 사다리의 가로 라인 여부가 담긴다. (pobi,jk, 높이 2, 항상 true 전략 → lines [[true], [true]])")
     @Test
     public void test_2() {
-        LadderGame ladderGame = new LadderGame(new Names("pobi,jk"), new Height(2), () -> true);
+        LadderGame ladderGame = new LadderGame("pobi,jk", 2, () -> true);
 
         LadderShape shape = ladderGame.shape();
 
@@ -35,7 +35,7 @@ public class LadderGameTest {
     @DisplayName("사다리 폭은 참여자 수를 따른다. (pobi,honux,jk, 높이 1, 항상 false 전략 → lines [[false, false]])")
     @Test
     public void test_3() {
-        LadderGame ladderGame = new LadderGame(new Names("pobi,honux,jk"), new Height(1), () -> false);
+        LadderGame ladderGame = new LadderGame("pobi,honux,jk", 1, () -> false);
 
         LadderShape shape = ladderGame.shape();
 
