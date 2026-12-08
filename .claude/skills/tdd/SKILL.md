@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd design'은 docs/requirement.md의 요구사항을 읽고 Object Graph를 설계해 docs/object-graph.md에 작성한다. 'tdd start'는 요구사항과 Object Graph를 기반으로 docs/todo.md에 구현할 기능 목록을 생성한다. 'tdd go'는 docs/todo.md의 기능 목록 순서대로 TDD 사이클(Red-Green-Refactor)로 기능을 구현하고, 'tdd go all'은 todo.md의 묶음(## 섹션) 단위로 한 번에 구현한다. 설계·구현 시 docs/domain-rule.md의 규칙을 준수한다. 사용자가 "tdd design", "tdd start", "tdd go", "tdd go all" 또는 "/tdd ..." 등으로 요청할 때 사용한다.
+description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd design'은 docs/requirement.md의 요구사항을 읽고 Object Graph를 설계해 docs/object-graph.md에 작성한다. 'tdd start'는 요구사항과 Object Graph를 기반으로 docs/todo.md에 구현할 기능 목록을 생성한다. 'tdd go'는 docs/todo.md의 기능 목록 순서대로 TDD 사이클(Red-Green-Refactor)로 기능을 구현하고, 'tdd go all'은 todo.md의 묶음(## 섹션) 단위로 한 번에 구현한다. 설계·구현 시 docs/domain-rule.md의 규칙을, 테스트 작성 시 docs/test-rule.md의 규칙을 준수한다. 사용자가 "tdd design", "tdd start", "tdd go", "tdd go all" 또는 "/tdd ..." 등으로 요청할 때 사용한다.
 ---
 
 # TDD 개발 스킬
@@ -13,12 +13,13 @@ description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd desig
 - `go all` → [go all 모드](#go-all-모드-묶음-단위-tdd-구현) 실행
 - 인자가 없거나 애매하면 사용자에게 어느 모드인지 확인한다.
 
-## 도메인 규칙 (docs/domain-rule.md)
+## 도메인 규칙 (docs/domain-rule.md) · 테스트 규칙 (docs/test-rule.md)
 
-객체 설계와 구현 시 지켜야 할 규칙은 `docs/domain-rule.md` 파일에서 관리한다.
+객체 설계와 구현 시 지켜야 할 규칙은 `docs/domain-rule.md`에서, 테스트 작성 시 지켜야 할 규칙은 `docs/test-rule.md`에서 관리한다.
 
-- design, go, go all 모드는 시작할 때 이 파일을 읽고, 설계·구현 전 과정에서 규칙을 준수한다.
-- 파일이 없으면 규칙 없이 진행하되, 사용자에게 `docs/domain-rule.md`로 규칙을 관리할 수 있다고 한 번 안내한다.
+- design, go, go all 모드는 시작할 때 `docs/domain-rule.md`를 읽고, 설계·구현 전 과정에서 규칙을 준수한다.
+- go, go all 모드는 시작할 때 `docs/test-rule.md`도 읽고, 테스트 작성(Red)과 리팩터링 전 과정에서 규칙을 준수한다.
+- 파일이 없으면 규칙 없이 진행하되, 사용자에게 해당 파일로 규칙을 관리할 수 있다고 한 번 안내한다.
 - 규칙과 요구사항이 충돌하거나 규칙을 지키기 어려운 경우, 임의로 규칙을 무시하지 말고 사용자에게 알리고 판단을 받는다.
 
 ## design 모드: Object Graph 설계
@@ -83,7 +84,7 @@ description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd desig
 
 ## go 모드: TDD 구현
 
-1. `docs/todo.md` 파일을 읽는다. `docs/domain-rule.md` 파일이 있으면 함께 읽고, 구현 전 과정에서 규칙을 준수한다.
+1. `docs/todo.md` 파일을 읽는다. `docs/domain-rule.md`와 `docs/test-rule.md` 파일이 있으면 함께 읽고, 구현·테스트 전 과정에서 규칙을 준수한다.
    - `docs/todo.md`가 없으면 작업을 중단하고, 먼저 `tdd start`를 실행하라고 안내한다.
 2. 체크되지 않은(`- [ ]`) 첫 번째 기능을 선택한다.
    - 모든 기능이 완료(`- [x]`) 상태면 구현이 끝났다고 알리고 종료한다.
@@ -91,6 +92,7 @@ description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd desig
 
    **Red — 실패하는 테스트 작성**
    - 프로덕션 코드보다 테스트 코드를 먼저 작성한다.
+   - `docs/test-rule.md`의 규칙에 맞춰 테스트를 작성한다.
    - 테스트를 실행해 실패하는 것을 확인한다 (`./gradlew test --tests '<테스트클래스>'`).
    - 컴파일 에러를 없애기 위한 최소한의 빈 구현(스텁)만 허용한다.
 
@@ -99,8 +101,8 @@ description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd desig
    - 테스트를 실행해 통과를 확인한다.
 
    **Refactor — 리팩터링**
-   - 중복 제거, 이름 개선, 책임 분리 등 코드를 정리한다.
-   - `docs/domain-rule.md`의 규칙을 위반한 코드가 없는지 점검하고 위반이 있으면 바로잡는다.
+   - 중복 제거, 이름 개선, 책임 분리 등 코드를 정리한다 (테스트 코드 포함).
+   - `docs/domain-rule.md`(프로덕션 코드)와 `docs/test-rule.md`(테스트 코드)의 규칙을 위반한 코드가 없는지 점검하고 위반이 있으면 바로잡는다.
    - 리팩터링 후 전체 테스트(`./gradlew test`)를 실행해 깨진 것이 없는지 확인한다.
 
 4. 기능 구현이 끝나면:
@@ -114,7 +116,7 @@ description: TDD 방식으로 소프트웨어를 개발하는 스킬. 'tdd desig
 
 docs/todo.md의 묶음(`##` 섹션) 단위로 구현한다. 구현 순서와 방식은 go 모드와 동일하다.
 
-1. `docs/todo.md` 파일을 읽는다. `docs/domain-rule.md` 파일이 있으면 함께 읽고, 구현 전 과정에서 규칙을 준수한다.
+1. `docs/todo.md` 파일을 읽는다. `docs/domain-rule.md`와 `docs/test-rule.md` 파일이 있으면 함께 읽고, 구현·테스트 전 과정에서 규칙을 준수한다.
    - `docs/todo.md`가 없으면 작업을 중단하고, 먼저 `tdd start`를 실행하라고 안내한다.
 2. 체크되지 않은(`- [ ]`) 기능이 남아 있는 첫 번째 `##` 섹션을 선택한다.
    - 모든 기능이 완료(`- [x]`) 상태면 구현이 끝났다고 알리고 종료한다.
@@ -123,7 +125,7 @@ docs/todo.md의 묶음(`##` 섹션) 단위로 구현한다. 구현 순서와 방
    - 구현 중 새로운 기능이나 예외 처리가 필요하다는 것을 발견하면 `docs/todo.md`에 항목을 추가한다 (현재 섹션에 추가된 항목이면 이번 실행 범위에 포함).
 4. 섹션의 모든 기능이 완료되면:
    - 전체 테스트(`./gradlew test`)를 실행해 통과를 확인한다.
-   - 섹션 전체 코드가 `docs/domain-rule.md`의 규칙을 지키는지 한 번 더 점검한다.
+   - 섹션 전체 코드가 `docs/domain-rule.md`의 규칙을, 테스트 코드가 `docs/test-rule.md`의 규칙을 지키는지 한 번 더 점검한다.
    - 섹션 단위로 구현한 내용을 사용자에게 요약하고, 커밋하기 좋은 시점임을 알린다 (커밋은 사용자가 요청할 때만 수행).
 5. 한 번의 `tdd go all` 실행은 하나의 `##` 섹션까지만 구현하고 멈춘다. 다음 섹션은 사용자가 다시 `tdd go all`을 실행할 때 진행한다.
 
@@ -133,4 +135,4 @@ docs/todo.md의 묶음(`##` 섹션) 단위로 구현한다. 구현 순서와 방
 - 테스트는 JUnit 5 + AssertJ를 사용한다 (build.gradle에 이미 설정됨).
 - 한 번에 하나의 기능만 구현한다.
 - 모든 테스트가 통과하는 상태를 유지한다.
-- `docs/domain-rule.md`가 존재하면 그 규칙이 이 스킬의 일반 원칙보다 우선한다.
+- `docs/domain-rule.md`와 `docs/test-rule.md`가 존재하면 그 규칙이 이 스킬의 일반 원칙보다 우선한다.
