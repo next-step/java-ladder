@@ -3,31 +3,46 @@ package nextstep.ladder.domain;
 import nextstep.ladder.dto.LadderShape;
 import nextstep.ladder.dto.LineShape;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class LadderGame {
 
-    private final Names names;
+    private final Participants participants;
     private final Ladder ladder;
 
-    public LadderGame(Names names, Height height, LineStrategy lineStrategy) {
-        this(names, new Ladder(names.size(), height, lineStrategy));
+    public LadderGame(String names, String prizes, int height, LineStrategy lineStrategy) {
+        this(new Participants(names, prizes), new Height(height), lineStrategy);
     }
 
-    public LadderGame(Names names, Ladder ladder) {
-        validateWidth(names, ladder);
-        this.names = names;
+    public LadderGame(Participants participants, Height height, LineStrategy lineStrategy) {
+        this(participants, new Ladder(participants.size(), height, lineStrategy));
+    }
+
+    public LadderGame(Participants participants, Ladder ladder) {
+        validateWidth(participants, ladder);
+        this.participants = participants;
         this.ladder = ladder;
     }
 
-    private void validateWidth(Names names, Ladder ladder) {
-        if (names.size() != ladder.width()) {
+    private void validateWidth(Participants participants, Ladder ladder) {
+        if (participants.size() != ladder.width()) {
             throw new RuntimeException("참여자 수와 사다리 폭이 같아야 합니다.");
         }
     }
 
     public LadderShape shape() {
-        return new LadderShape(names.toStrings(), toLineShapes());
+        return new LadderShape(participants.toShape(), toLineShapes());
+    }
+
+    public LadderResult play() {
+        Map<Name, Prize> results = new LinkedHashMap<>();
+        for (int start = 0; start < participants.size(); start++) {
+            int end = ladder.move(start);
+            results.put(participants.nameAt(start), participants.prizeAt(end));
+        }
+        return new LadderResult(results);
     }
 
     private List<LineShape> toLineShapes() {

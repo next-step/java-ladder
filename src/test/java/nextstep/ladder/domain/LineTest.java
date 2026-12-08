@@ -104,4 +104,26 @@ public class LineTest {
                 new Point(false, true), new Point(true, false));
         assertThat(line).isEqualTo(new Line(points));
     }
+
+    @DisplayName("위치에서 한 줄 내려간 위치를 알려 준다. (true,false,true 줄: 0 → 1 / 1 → 0 / 2 → 3 / 3 → 2)")
+    @Test
+    public void test_12() {
+        Line line = new Line(true, false, true);
+
+        assertThat(line.move(0)).isEqualTo(1);
+        assertThat(line.move(1)).isEqualTo(0);
+        assertThat(line.move(2)).isEqualTo(3);
+        assertThat(line.move(3)).isEqualTo(2);
+    }
+
+    @DisplayName("폭 밖의 위치면 예외 (true,false,true 줄: -1, 4 → 실패) (직접 정한 부분, Q26)")
+    @Test
+    public void test_13() {
+        Line line = new Line(true, false, true);
+
+        assertThatThrownBy(() -> line.move(-1))
+                .isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> line.move(4))
+                .isInstanceOf(RuntimeException.class);
+    }
 }

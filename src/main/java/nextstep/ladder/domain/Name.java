@@ -5,6 +5,7 @@ import java.util.Objects;
 public class Name {
 
     private static final int MAX_LENGTH = 5;
+    private static final String ALL = "all";
 
     private final String name;
 
@@ -25,6 +26,10 @@ public class Name {
         if (name.length() > MAX_LENGTH) {
             throw new RuntimeException("이름은 " + MAX_LENGTH + "글자를 넘을 수 없습니다.");
         }
+    }
+
+    public boolean isAll() {
+        return ALL.equals(name);
     }
 
     @Override

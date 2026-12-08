@@ -1,82 +1,113 @@
 # 객체 그래프
 
+2단계(게임 실행) 설계. 1단계에서 만든 객체(`Name`, `Names`, `Height`, `Point`, `Line`, `Ladder`, `LadderGame`, `LadderShape`)는 그대로 두고, 사다리를 타는 메시지(`move`), 이름과 실행 결과를 짝으로 묶는 `Participants`, 실행 결과 객체를 더한다. **굵게** 쓴 것이 2단계에서 새로 생기거나 바뀌는 것이다.
+
 ## 메시지 찾기
 메시지는 "누가 누구에게 무엇을 해 달라고 하는지"이고, 코드에서는 메서드 호출이 된다. 객체보다 메시지를 먼저 찾는다.
 
 ### Out → In (출력 화면에서 거꾸로)
-화면을 그리려면 누가 무엇을 줘야 하는지 거슬러 올라간다. → 출력에 꼭 필요한 객체(`LadderGame`, `LadderShape`, `LineShape`)가 나온다.
+화면이 둘이다. "사다리 결과"(사다리 그림 + 실행 결과 줄)와 "실행 결과"(이름별 결과).
+
+**화면 1. 사다리 결과** → 1단계 `LadderShape`에 실행 결과 줄이 더해진다.
 
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
 |---|---|---|---|---|---|
-| 1 | Application → ResultView | 이 자료로 화면을 그려 줘 | `ResultView` | `ResultView.viewLadder(shape)` | View는 DTO만 안다 |
-| 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.shape()` → `LadderShape` | 이름과 사다리를 둘 다 가진 유일한 객체 |
-| 3 | `LadderGame` | 이름들을 문자열로 바꿔 줘 | `Names` | `names.toStrings()` | 게터 대신 스스로 바꿔서 줌(디미터) |
-| 4 | `LadderGame` | 줄 하나를 출력 자료로 담아 줘 | `LineShape` | `new LineShape(bridges)` | 줄마다 감싸 `List<List<Boolean>>`를 읽기 쉽게 함(Q16). `Ladder`는 DTO를 모름 |
-| 5 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 3번과 같음 |
-| 6 | `Ladder` | 이 줄의 가로 라인 여부를 줘 | `Line` | `line.toBridges()` | 기둥 목록은 Line만 가짐. 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥은 뺀다 |
-| 7 | `Line` | 오른쪽에 가로 라인이 있니? | `Point` | `point.hasRight()` | 라인 정보는 기둥이 가짐 |
+| 1 | Application → ResultView | 사다리를 그려 줘 | `ResultView` | `ResultView.viewLadder(shape)` | View는 DTO만 안다 |
+| 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.shape()` → `LadderShape` | 참여자와 사다리를 둘 다 가진 객체 |
+| 3 | `LadderGame` | 이름·실행 결과를 출력 자료로 바꿔 줘 | **`Participants`** | **`participants.toShape()`** → **`ParticipantsShape`**(record) | 이름과 실행 결과를 짝으로 가진 객체(Q24). DTO도 같은 짝으로 묶음(Q28) |
+| 3-1 | `Participants` | 문자열로 바꿔 줘 | `Names`, **`Prizes`** | `names.toStrings()`, **`prizes.toStrings()`** | 게터 대신 스스로 바꿔서 줌 |
+| 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 1단계와 같음 |
+
+**화면 2. 실행 결과** → 사다리를 타는 메시지와 결과 객체가 나온다.
+
+| 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
+|---|---|---|---|---|---|
+| 1 | Application → ResultView | 이 사람의 결과 / 전체 결과를 보여 줘 | `ResultView` | **`ResultView.viewResult(playerResult)`**, **`viewResults(playerResults)`** | View는 DTO만 안다 |
+| 2 | Application | 이 이름의 결과를 줘 / 전체를 줘 | **`LadderResult`** | **`ladderResult.toPlayerResult(name)`**, **`toPlayerResults()`** → **`PlayerResult`**(record) | 이름 → 실행 결과를 모두 가진 객체 |
+| 3 | Application | 사다리를 타서 결과를 만들어 | `LadderGame` | **`ladderGame.play()`** → `LadderResult` | 참여자와 사다리를 둘 다 가진 객체 |
+| 4 | `LadderGame` | 이 시작 위치에서 타면 어디로 가? | `Ladder` | **`ladder.move(start)`** → 도착 위치 | 줄을 모두 가진 객체. 줄마다 위치를 넘김 |
+| 5 | `Ladder` | 이 위치에서 한 줄 내려가면 어디? | `Line` | **`line.move(position)`** | 기둥 목록은 Line만 가짐 |
+| 6 | `Line` | 이 기둥에서 어디로 가? | `Point` | **`point.move(position)`** | 왼쪽 라인이면 -1, 오른쪽 라인이면 +1, 없으면 그대로(Q13·Q17에서 둔 자리) |
+| 7 | `LadderGame` | 시작 위치의 이름 / 도착 위치의 실행 결과를 줘 | **`Participants`** | **`participants.nameAt(start)`**, **`prizeAt(end)`** | 짝을 가진 객체에게 물음 |
+| 7-1 | `Participants` | 그 위치의 값을 줘 | `Names`, **`Prizes`** | **`names.nameAt(start)`**, **`prizes.prizeAt(end)`** | 순서는 목록만 앎 |
 
 ### In → Out (입력값에서 출발)
-입력값이 어떤 객체를 거쳐 사다리가 되는지 따라간다. → 검증·조립 책임을 가진 객체(`Name`, `Names`, `Height`, `Point`, `Line`)가 나온다.
+입력값이 어떤 객체를 거쳐 결과가 되는지 따라간다. 1단계의 이름·높이·사다리 생성(Name, Names, Height, Ladder, Line, Point)은 그대로다.
 
 | 순서 | 입력 / 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 지키는 규칙 |
 |---|---|---|---|---|---|
-| 1 | `"pobi,honux,crong,jk"` | 이름 목록을 만들어 | `Names` | `new Names("pobi,honux,crong,jk")` | 쉼표 분리, 공백 제거, 2명 이상, 중복 없음 |
-| 2 | `Names` | 이름 하나를 만들어 | `Name` | `new Name("pobi")` | 1~5글자 |
-| 3 | `"5"` | 높이를 만들어 | `Height` | `new Height(5)` | 1 이상 |
-| 4 | Application | 사다리 게임을 만들어 | `LadderGame` | `new LadderGame(names, height, lineStrategy)` | — |
-| 5 | `LadderGame` | 참여자 수 × 높이 사다리를 만들어 | `Ladder` | `new Ladder(names.size(), height, lineStrategy)` | 높이만큼 줄 |
-| 6 | `Ladder` | 한 줄 만들어 | `Line` | `new Line(4, lineStrategy)` | 기둥 수 = 폭, 2개 이상. 첫 기둥은 왼쪽, 마지막 기둥은 오른쪽 라인 없음. 이웃 기둥끼리 맞물림 |
-| 7 | `Line` | 첫 기둥 만들어 | `Point` | `new Point(false, lineStrategy.canDraw())` | 첫 기둥은 왼쪽 라인 없음. 왼쪽·오른쪽 라인이 동시에 있으면 안 됨 |
-| 8 | `Line` | 다음 기둥 만들어 | `Point` | `previous.next(lineStrategy)` | 내 오른쪽 라인이 다음 기둥의 왼쪽 라인이 됨 |
-| 9 | `Point` | 오른쪽에 가로 라인을 놓을까? | `LineStrategy` | `lineStrategy.canDraw()` | 내 오른쪽에 라인이 있으면 묻지 않고 비움 |
-| 10 | `Line` | 마지막 기둥 만들어 | `Point` | `previous.last()` | 마지막 기둥은 오른쪽 라인 없음 |
-| 11 | `Line` | (검증) 다음 기둥과 맞물리니? | `Point` | `point.matchesNext(next)` | 기둥 목록을 직접 받을 때(`new Line(points)`) 내 오른쪽 라인 여부 = 다음 기둥 왼쪽 라인 여부 |
+| 1 | `"pobi,honux,crong,jk"` | 이름 목록을 만들어 | `Names` | `new Names(...)` | 1단계와 같음. **`all`은 이름으로 못 씀(Q21)** |
+| 2 | `"꽝,5000,꽝,3000"` | 실행 결과 목록을 만들어 | **`Prizes`** | **`new Prizes("꽝,5000,꽝,3000")`** | 쉼표 분리, 빈 값 금지 |
+| 3 | `Prizes` | 실행 결과 하나를 만들어 | **`Prize`** | **`new Prize("꽝")`** | 공백 제거, 빈 값 금지, 1~5글자(Q22) |
+| 3-1 | Application | 이름과 실행 결과를 짝지어 | **`Participants`** | **`new Participants(names, prizes)`** | **개수가 같아야 함(Q24)**. 다르면 실행 결과만 다시 입력 |
+| 4 | `"5"` | 높이를 만들어 | `Height` | `new Height(5)` | 1단계와 같음 |
+| 5 | Application | 사다리 게임을 만들어 | `LadderGame` | **`new LadderGame(participants, height, lineStrategy)`** | 폭 = 참여자 수 |
+| 5-1 | 테스트 | 원시값으로 게임을 만들어 | `LadderGame` | **`new LadderGame("pobi,jk", "꽝,5000", 2, lineStrategy)`** | 부 생성자. 변환만 하고 주 생성자로 넘김(Q27) |
+| 6 | `"pobi"` | 이 이름의 결과를 찾아 | **`LadderResult`** | **`ladderResult.toPlayerResult(new Name("pobi"))`** | 참여자가 아니면 예외 → 다시 입력(Q25) |
+| 7 | `"all"` | 전체 결과를 줘 | **`LadderResult`** | **`ladderResult.toPlayerResults()`** | `all`이면 조회를 끝냄(Q20) |
 
 ### 두 방향이 만나는 곳
-`LadderGame`. 입력 쪽에서는 사다리를 조립하는 시작점이고, 출력 쪽에서는 그릴 자료를 내주는 끝점이다. Application은 이 객체 하나에만 메시지를 보낸다.
+`LadderGame`. 참여자(`Participants`)와 사다리를 묶고 있어서, 화면 1의 그림 자료와 화면 2의 결과(`LadderResult`)를 모두 여기서 만든다. 인스턴스 변수 2개 규칙 때문에 이름과 실행 결과는 `Participants` 하나로 묶어 들고 있다(Q24).
 
 ### 인터페이스 (DIP)
 | 역할 | 인터페이스 | 실행에서 | 테스트에서 |
 |---|---|---|---|
 | 가로 라인을 놓을지 답한다 | `LineStrategy` | `RandomLineStrategy` (Application이 넣어 줌) | `() -> true`, `() -> false` 람다 |
 
-도메인(`Point`, `Line`, `Ladder`, `LadderGame`)은 인터페이스만 알고 `RandomLineStrategy`는 모른다.
+2단계에서 새 인터페이스는 없다. 사다리 타기는 정해진 규칙이라 바뀔 구현이 없다.
 
 ## 자료 모양 (출력 ↔ 객체)
 요구사항 실행 결과(4명, 높이 5)가 객체에 어떻게 담기는지 보여 준다.
 
 ```
-pobi  honux crong   jk
-    |-----|     |-----|     Line 1 → [true,  false, true ]   ← 출력 자료 LineShape.bridges (칸마다)
+pobi  honux crong   jk                                      ← Names (위치 0, 1, 2, 3)
+    |-----|     |-----|     Line 1 → [true,  false, true ]
     |     |-----|     |     Line 2 → [false, true,  false]
     |-----|     |     |     Line 3 → [true,  false, false]
     |     |-----|     |     Line 4 → [false, true,  false]
     |-----|     |-----|     Line 5 → [true,  false, true ]
+꽝    5000  꽝    3000                                      ← Prizes (위치 0, 1, 2, 3)
 ```
 
 | 객체 | 가진 것 | 이 예시에서 |
 |---|---|---|
 | `Names` | 참여자 `Name` 목록 | 4개 (pobi, honux, crong, jk) |
-| `Ladder` | 높이만큼의 `Line` 목록 | 5개 (`Height.count()`) |
+| **`Prizes`** | 실행 결과 `Prize` 목록 (아래 기둥 순서) | 4개 (꽝, 5000, 꽝, 3000) |
+| **`Participants`** | `Names`와 `Prizes` 한 쌍 (개수가 같음) | 4쌍 |
+| `Ladder` | 높이만큼의 `Line` 목록 | 5개 |
 | `Line` | 기둥마다 `Point` 목록 | 각 4개 (폭) |
-| `Point` | 왼쪽·오른쪽 가로 라인 여부 | Line 1 → `P(F,T) P(T,F) P(F,T) P(T,F)` |
+| **`LadderResult`** | 이름 → 실행 결과 (`Map<Name, Prize>`, 이름 순서 유지) | pobi→꽝, honux→3000, crong→꽝, jk→5000 |
 
-- 한 `Point`에 왼쪽·오른쪽 라인이 동시에 있을 수 없다(`|-----|-----|`의 가운데 기둥). 어느 쪽으로 갈지 정할 수 없기 때문이다.
-- 다리 하나는 앞 기둥의 오른쪽과 뒤 기둥의 왼쪽에 두 번 기록된다. 그래서 `Line`이 이웃 기둥끼리 맞물리는지 검증한다.
-- `line.toBridges()`는 기둥마다 오른쪽 라인 여부를 모으고 마지막 기둥을 빼서 위 오른쪽 열(`[true, false, true]`)을 만든다.
-- `LadderGame`이 줄마다 이 목록을 `LineShape(bridges)`로 감싸 `LadderShape.lines`에 담는다. View는 `Point`를 모르고 칸 목록만 본다.
+**사다리 타기 (`ladder.move(start)`)**: 줄마다 `line.move(position)`, 그 안에서 그 위치 기둥의 `point.move(position)`.
+
+| 시작 | Line 1 | Line 2 | Line 3 | Line 4 | Line 5 | 도착 | 실행 결과 |
+|---|---|---|---|---|---|---|---|
+| pobi 0 | → 1 | → 2 | 2 | → 1 | → 0 | 0 | 꽝 |
+| honux 1 | → 0 | 0 | → 1 | → 2 | → 3 | 3 | 3000 |
+| crong 2 | → 3 | 3 | 3 | 3 | → 2 | 2 | 꽝 |
+| jk 3 | → 2 | → 1 | → 0 | 0 | → 1 | 1 | 5000 |
+
+- 요구사항 예시의 "all" 출력과 같다.
+- 기둥 하나는 왼쪽·오른쪽 라인이 동시에 있을 수 없으므로(Q13) `point.move`는 갈 곳이 하나로 정해진다.
+- 시작 위치마다 도착 위치가 달라서(가로 라인이 위치를 맞바꿈) 실행 결과가 겹치지 않고 하나씩 대응한다.
 
 ## 다이어그램
 
 ```mermaid
 classDiagram
-    LadderGame --> Names
+    LadderGame --> Participants
     LadderGame --> Ladder
+    Participants --> Names
+    Participants --> Prizes
     LadderGame ..> LadderShape : 만든다
-    LadderGame ..> LineShape : 만든다
+    LadderGame ..> LadderResult : 만든다
+    LadderShape --> ParticipantsShape
     LadderShape --> LineShape
+    LadderResult --> Name
+    LadderResult --> Prize
+    LadderResult ..> PlayerResult : 만든다
     Names --> Name
+    Prizes --> Prize
     Ladder --> Line
     Line --> Point
     Ladder ..> Height
@@ -86,12 +117,33 @@ classDiagram
     LineStrategy <|.. RandomLineStrategy
     class Name {
         -String name
+        +isAll() boolean
         +equals(Object) boolean
         +toString() String
     }
     class Names {
         -List~Name~ names
         +size() int
+        +nameAt(int) Name
+        +toStrings() List~String~
+    }
+    class Prize {
+        -String prize
+        +equals(Object) boolean
+        +toString() String
+    }
+    class Participants {
+        -Names names
+        -Prizes prizes
+        +size() int
+        +nameAt(int) Name
+        +prizeAt(int) Prize
+        +toShape() ParticipantsShape
+    }
+    class Prizes {
+        -List~Prize~ prizes
+        +size() int
+        +prizeAt(int) Prize
         +toStrings() List~String~
     }
     class Height {
@@ -113,48 +165,67 @@ classDiagram
         +matchesNext(Point) boolean
         +next(LineStrategy) Point
         +last() Point
-        +equals(Object) boolean
+        +move(int) int
     }
     class Line {
         -List~Point~ points
         +width() int
+        +move(int) int
         +toBridges() List~Boolean~
-        +equals(Object) boolean
     }
     class Ladder {
         -List~Line~ lines
         +width() int
+        +move(int) int
         +toBridges() List~List~Boolean~~
-        +equals(Object) boolean
     }
     class LadderGame {
-        -Names names
+        -Participants participants
         -Ladder ladder
         +shape() LadderShape
+        +play() LadderResult
+    }
+    class LadderResult {
+        -Map~Name, Prize~ results
+        +toPlayerResult(Name) PlayerResult
+        +toPlayerResults() List~PlayerResult~
     }
     class LadderShape {
         <<record>>
-        +names List~String~
+        +participants ParticipantsShape
         +lines List~LineShape~
+    }
+    class ParticipantsShape {
+        <<record>>
+        +names List~String~
+        +prizes List~String~
     }
     class LineShape {
         <<record>>
         +bridges List~Boolean~
     }
+    class PlayerResult {
+        <<record>>
+        +name String
+        +prize String
+    }
 ```
 
 ## 구현 순서
-1. Name — 참여자 이름 하나, 1~5글자 (의존 없음)
-2. Names — 쉼표로 구분한 참여자 목록, 일급 컬렉션. 2명 이상, 중복 없음 (Name)
-3. Height — 사다리 높이, 1 이상 (의존 없음)
-4. Point — 기둥 하나. 왼쪽·오른쪽 가로 라인 여부를 갖고, 양쪽 동시 라인을 막는다. 다음 기둥과 마지막 기둥을 만든다 (LineStrategy)
-5. Line — 사다리 한 줄. 기둥(Point) 목록 일급 컬렉션. 이웃 기둥끼리 맞물리게 한다 (Point, LineStrategy)
-   - LineStrategy — 가로 라인을 놓을지 정하는 인터페이스. 규칙이 없어 Line 묶음에서 만든다.
-6. Ladder — 높이만큼의 Line 목록 (Line, Height, LineStrategy)
-7. LadderGame — 참여자와 사다리를 묶고, 출력용 LadderShape를 만든다 (Names, Ladder)
-   - LadderShape — 출력용 자료 구조(record). 함수 없음. 도메인 객체와 구분해 `nextstep.ladder.dto` 패키지에 둔다.
-   - LineShape — 줄 하나의 칸마다 가로 라인 여부를 담는 출력용 record. LadderGame이 `ladder.toBridges()`를 줄마다 감싸서 만든다.
-8. UI / Application — `nextstep.ladder.view`의 InputView·ResultView, `domain`의 RandomLineStrategy, `nextstep.ladder`의 LadderApplication. 잘못된 입력은 Application이 잡아 `[ERROR] 메시지`를 출력하고 그 입력만 다시 받는다
+1단계 객체(Name, Names, Height, Point, Line, Ladder, LadderGame, UI)는 만들어져 있다. 2단계는 아래 순서로 더한다.
+
+0. LadderGame (1단계 리뷰 반영) — 기능을 더하기 전에 `LadderGame(String names, int height, LineStrategy)` 부 생성자를 두고 기존 테스트를 원시값 생성으로 바꾼다 (Q27)
+1. Point — `move(position)`: 왼쪽 라인이면 -1, 오른쪽 라인이면 +1, 없으면 그대로 (의존 없음)
+2. Line — `move(position)`: 그 위치 기둥에게 묻는다. 폭 밖 위치는 예외 (Point)
+3. Ladder — `move(start)`: 줄마다 위에서 아래로 위치를 넘긴다 (Line)
+4. Prize — 실행 결과 하나. 공백 제거, 빈 값 금지, 1~5글자 (의존 없음)
+5. Prizes — 쉼표로 구분한 실행 결과 목록, 일급 컬렉션. 위치로 꺼내기, 문자열 목록으로 바꾸기 (Prize)
+6. Names — `nameAt(position)`, 이름 `all` 금지 (Name)
+7. Participants — 이름과 실행 결과 한 쌍. 개수가 같아야 함. 위치로 이름·실행 결과 꺼내기, 출력 자료 `ParticipantsShape`로 바꾸기 (Names, Prizes)
+8. LadderResult — 이름 → 실행 결과. 이름 하나·전체를 `PlayerResult`(record)로 바꿈. 참여자가 아니면 예외 (Name, Prize)
+9. LadderGame — 필드를 `Names`에서 `Participants`로 바꾼다. 원시값 부 생성자는 `(String names, String prizes, int height, LineStrategy)`가 된다. `play()`로 `LadderResult`를 만들고, `shape()`에 실행 결과 줄을 담는다. 참여자 수 ≠ 폭이면 예외 (Participants, Ladder)
+   - LadderShape의 이름 목록을 `ParticipantsShape(names, prizes)`로 바꿈(Q28), PlayerResult(record) 추가 — `nextstep.ladder.dto`
+10. UI / Application — 실행 결과 입력, "사다리 결과" 출력(실행 결과 줄 포함), 결과 조회 반복
 
 ## 설계 결정
 입력·출력 규칙은 `docs/requirement.md`의 "직접 정한 요구사항"에 있고, 여기서는 "(requirement)"로만 가리킨다. 바뀐 결정은 취소선과 `→ Qn`으로 남긴다.
@@ -180,6 +251,15 @@ classDiagram
 | Q17 | "앞 기둥 오른쪽 = 다음 기둥 왼쪽"은 누가? | `Point.next(lineStrategy)`, `last()`. `Line`은 첫 기둥만 만듦 |
 | Q18 | 그림 자료 이름이 2단계 "실행 결과"와 겹침 | `LadderResult`·`LineResult`·`result()` → `LadderShape`·`LineShape`·`shape()` |
 | Q19 | 6칸 정렬이면 이름 끝이 기둥보다 한 칸 오른쪽 | 줄 앞 4칸 유지, 첫 이름만 5칸 (requirement) |
+| Q20 | 결과 조회는 언제 끝나나? | `all`까지 반복, `all` 결과를 출력하고 끝냄 (requirement) |
+| Q21 | 참여자 이름이 `all`이면? | 예외. 조회 명령과 구분할 수 없음 (requirement) |
+| Q22 | 실행 결과 하나의 규칙? | 이름과 같음. 공백 제거, 빈 값 금지, 1~5글자 (requirement) |
+| Q23 | 실행 결과 줄 정렬? | 이름 줄과 같음. 첫 칸 5칸, 나머지 6칸 오른쪽 정렬 (requirement) |
+| Q24 | `LadderGame`은 필드 2개가 한계인데 실행 결과는 어디에? | 이름과 실행 결과를 짝으로 묶는 `Participants(names, prizes)`. 개수 검증은 여기서 한 번. `LadderGame(participants, ladder)`, `shape()`, `play()`는 인자 없음 |
+| Q25 | 참여자가 아닌 이름으로 조회하면? | `[ERROR] 메시지` 출력 후 다시 물음 (requirement) |
+| Q26 | 위치를 `Position`으로 포장할까? | `int` 그대로. 0 이상 폭 미만 검증은 폭을 아는 `Line.move`가 함 |
+| Q27 | 테스트에서 `new LadderGame(new Names(...), new Height(2), …)`가 길다 (PR #2444 리뷰) | 원시값 부 생성자 `LadderGame(String names, int height, LineStrategy)`를 두고, 2단계에서 `String prizes`를 더함. 2단계 기능 전에 먼저 반영 |
+| Q28 | `LadderShape(names, lines, prizes)`는 필드 3개 (규칙 7) | 이름·실행 결과를 `ParticipantsShape(names, prizes)`로 묶어 `LadderShape(participants, lines)`. 도메인의 `Participants` 짝과 같은 모양 |
 
 ## 열린 질문
 - 없음
