@@ -95,6 +95,18 @@ public class Line {
         return points.size();
     }
 
+    public int move(int position) {
+        validatePosition(position);
+        Point point = points.get(position);
+        return point.move(position);
+    }
+
+    private void validatePosition(int position) {
+        if (position < 0 || width() <= position) {
+            throw new RuntimeException("위치는 0 이상 " + width() + " 미만이어야 합니다.");
+        }
+    }
+
     public List<Boolean> toBridges() {
         return points.subList(0, width() - LAST_PILLAR)
                 .stream()
