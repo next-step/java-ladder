@@ -127,6 +127,7 @@ classDiagram
     }
     class Prize {
         -String prize
+        +equals(Object) boolean
         +toString() String
     }
     class Participants {

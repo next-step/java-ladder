@@ -1,5 +1,7 @@
 package nextstep.ladder.domain;
 
+import java.util.Objects;
+
 public class Prize {
 
     private static final int MAX_LENGTH = 5;
@@ -23,6 +25,22 @@ public class Prize {
         if (prize.length() > MAX_LENGTH) {
             throw new RuntimeException("실행 결과는 " + MAX_LENGTH + "글자를 넘을 수 없습니다.");
         }
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Prize otherPrize)) {
+            return false;
+        }
+        return prize.equals(otherPrize.prize);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(prize);
     }
 
     @Override

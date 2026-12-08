@@ -47,4 +47,11 @@ public class PrizeTest {
     public void test_5() {
         assertThat(new Prize("5000")).hasToString("5000");
     }
+
+    @DisplayName("값이 같은 실행 결과는 같다. (꽝 과 \" 꽝 \" → 같음 / 꽝 과 5000 → 다름)")
+    @Test
+    public void test_6() {
+        assertThat(new Prize("꽝")).isEqualTo(new Prize(" 꽝 "));
+        assertThat(new Prize("꽝")).isNotEqualTo(new Prize("5000"));
+    }
 }
