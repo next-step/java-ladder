@@ -58,4 +58,19 @@ public class NamesTest {
         assertThatThrownBy(() -> new Names(names))
                 .isInstanceOf(RuntimeException.class);
     }
+
+    @DisplayName("위치의 이름을 알려 준다. (pobi,honux 에서 위치 1 → honux)")
+    @Test
+    public void test_7() {
+        Names names = new Names("pobi,honux");
+
+        assertThat(names.nameAt(1)).hasToString("honux");
+    }
+
+    @DisplayName("이름 중에 all이 있으면 예외 (pobi,all → 실패) (직접 정한 부분, Q21)")
+    @Test
+    public void test_8() {
+        assertThatThrownBy(() -> new Names("pobi,all"))
+                .isInstanceOf(RuntimeException.class);
+    }
 }
