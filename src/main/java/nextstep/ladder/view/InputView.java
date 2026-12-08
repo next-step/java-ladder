@@ -23,6 +23,12 @@ public class InputView {
         return toNumber(SCANNER.nextLine());
     }
 
+    public static String readPlayerName() {
+        System.out.println();
+        System.out.println("결과를 보고 싶은 사람은?");
+        return SCANNER.nextLine().strip();
+    }
+
     private static int toNumber(String input) {
         try {
             return Integer.parseInt(input.strip());
