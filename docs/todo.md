@@ -27,5 +27,5 @@
 - [x] 출력을 위해 각 지점의 라인 유무를 제공한다
 
 ## Ladder
-- [ ] Height·참여자 수·LineGenerator를 받아 높이만큼의 Line을 생성한다 (일급 컬렉션)
-- [ ] 출력을 위해 Line 목록을 제공한다
+- [x] Height·참여자 수·LineGenerator를 받아 높이만큼의 Line을 생성한다 (일급 컬렉션)
+- [x] 출력을 위해 Line 목록을 제공한다
