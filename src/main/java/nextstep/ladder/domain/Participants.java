@@ -16,6 +16,10 @@ public class Participants {
         this.names = List.copyOf(names);
     }
 
+    public Participants(Name... names) {
+        this(List.of(names));
+    }
+
     private void validateMinimumCount(List<Name> names) {
         if (names.size() < MINIMUM_COUNT) {
             throw new IllegalArgumentException("참여자는 최소 " + MINIMUM_COUNT + "명 이상이어야 합니다.");

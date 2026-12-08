@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import org.junit.jupiter.api.DisplayName;
@@ -11,11 +12,19 @@ import org.junit.jupiter.params.provider.ValueSource;
 class HeightTest {
 
     @Test
-    @DisplayName("사다리 높이를 생성한다")
-    void create() {
-        Height height = new Height(5);
+    @DisplayName("높이만큼 Line을 생성한다")
+    void generateLines() {
+        Height height = new Height(3);
+        Line line = new Line(true);
 
-        assertThat(height.value()).isEqualTo(5);
+        assertThat(height.generateLines(() -> line)).containsExactly(line, line, line);
+    }
+
+    @Test
+    @DisplayName("최소 높이 1로 생성할 수 있다")
+    void createWithMinimumValue() {
+        assertThatCode(() -> new Height(1))
+                .doesNotThrowAnyException();
     }
 
     @ParameterizedTest

@@ -24,8 +24,15 @@ class ParticipantsTest {
     void createFromCommaSeparatedValue() {
         Participants participants = Participants.from("pobi, honux ,crong,jk");
 
-        assertThat(participants).isEqualTo(new Participants(List.of(
-                new Name("pobi"), new Name("honux"), new Name("crong"), new Name("jk"))));
+        assertThat(participants).isEqualTo(new Participants(
+                new Name("pobi"), new Name("honux"), new Name("crong"), new Name("jk")));
+    }
+
+    @Test
+    @DisplayName("최소 인원 2명으로 생성할 수 있다")
+    void createWithMinimumCount() {
+        assertThatCode(() -> new Participants(new Name("pobi"), new Name("honux")))
+                .doesNotThrowAnyException();
     }
 
     @Test

@@ -3,7 +3,6 @@ package nextstep.ladder.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
-import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +13,15 @@ class LineTest {
     void createWithGenerator() {
         Line line = Line.of(4, () -> false);
 
-        assertThat(line).isEqualTo(new Line(List.of(false, false, false)));
+        assertThat(line).isEqualTo(new Line(false, false, false));
+    }
+
+    @Test
+    @DisplayName("최소 참여자 2명이면 지점 1개를 가진 한 층을 생성한다")
+    void createWithMinimumParticipants() {
+        Line line = Line.of(2, () -> true);
+
+        assertThat(line).isEqualTo(new Line(true));
     }
 
     @Test
@@ -22,20 +29,20 @@ class LineTest {
     void createWithoutOverlap() {
         Line line = Line.of(4, () -> true);
 
-        assertThat(line).isEqualTo(new Line(List.of(true, false, true)));
+        assertThat(line).isEqualTo(new Line(true, false, true));
     }
 
     @Test
     @DisplayName("가로 라인이 연속으로 겹치면 예외가 발생한다")
     void createWithOverlappedPoints() {
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new Line(List.of(true, true, false)));
+                .isThrownBy(() -> new Line(true, true, false));
     }
 
     @Test
     @DisplayName("각 지점의 가로 라인 유무를 제공한다")
     void points() {
-        Line line = new Line(List.of(true, false, true));
+        Line line = new Line(true, false, true);
 
         assertThat(line.points()).containsExactly(true, false, true);
     }

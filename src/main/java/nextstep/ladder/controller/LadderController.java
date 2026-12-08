@@ -18,7 +18,7 @@ public class LadderController {
     public void run() {
         Participants participants = Participants.from(InputView.readParticipantNames());
         Height height = new Height(InputView.readMaximumHeight());
-        Ladder ladder = Ladder.of(height, participants.count(), lineGenerator);
+        Ladder ladder = Ladder.of(height, participants, lineGenerator);
         ResultView.printLadder(participants, ladder);
     }
 }

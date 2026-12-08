@@ -32,7 +32,7 @@ class NameTest {
     @DisplayName("이름이 5글자를 초과하면 예외가 발생한다")
     void createWithTooLongValue() {
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new Name("honux2"));
+                .isThrownBy(() -> new Name("여섯글자이름"));
     }
 
     @Test

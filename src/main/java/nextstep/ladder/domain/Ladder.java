@@ -2,7 +2,6 @@ package nextstep.ladder.domain;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Stream;
 
 public class Ladder {
 
@@ -12,11 +11,12 @@ public class Ladder {
         this.lines = List.copyOf(lines);
     }
 
-    public static Ladder of(Height height, int participantCount, LineGenerator lineGenerator) {
-        List<Line> lines = Stream.generate(() -> Line.of(participantCount, lineGenerator))
-                .limit(height.value())
-                .toList();
-        return new Ladder(lines);
+    public Ladder(Line... lines) {
+        this(List.of(lines));
+    }
+
+    public static Ladder of(Height height, Participants participants, LineGenerator lineGenerator) {
+        return new Ladder(height.generateLines(() -> Line.of(participants, lineGenerator)));
     }
 
     public List<Line> lines() {

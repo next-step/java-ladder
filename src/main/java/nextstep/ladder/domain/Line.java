@@ -14,12 +14,20 @@ public class Line {
         this.points = List.copyOf(points);
     }
 
+    public Line(Boolean... points) {
+        this(List.of(points));
+    }
+
     private void validateNoOverlap(List<Boolean> points) {
         boolean overlapped = IntStream.range(1, points.size())
                 .anyMatch(point -> points.get(point - 1) && points.get(point));
         if (overlapped) {
             throw new IllegalArgumentException("가로 라인은 연속으로 겹칠 수 없습니다.");
         }
+    }
+
+    public static Line of(Participants participants, LineGenerator lineGenerator) {
+        return of(participants.count(), lineGenerator);
     }
 
     public static Line of(int participantCount, LineGenerator lineGenerator) {
