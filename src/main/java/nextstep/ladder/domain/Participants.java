@@ -33,6 +33,10 @@ public class Participants {
         return names.size();
     }
 
+    public List<Name> names() {
+        return names;
+    }
+
     @Override
     public boolean equals(Object other) {
         if (this == other) {
