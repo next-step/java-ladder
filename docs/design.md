@@ -116,6 +116,7 @@ classDiagram
     LineStrategy <|.. RandomLineStrategy
     class Name {
         -String name
+        +isAll() boolean
         +equals(Object) boolean
         +toString() String
     }

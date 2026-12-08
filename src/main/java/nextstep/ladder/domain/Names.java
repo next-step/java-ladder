@@ -9,7 +9,6 @@ public class Names {
     private static final String DELIMITER = ",";
     private static final int KEEP_TRAILING_EMPTY = -1;
     private static final int MIN_COUNT = 2;
-    private static final Name ALL = new Name("all");
 
     private final List<Name> names;
 
@@ -37,8 +36,10 @@ public class Names {
     }
 
     private void validateNotAll(List<Name> names) {
-        if (names.contains(ALL)) {
-            throw new RuntimeException("참여자 이름으로 " + ALL + "은 쓸 수 없습니다.");
+        boolean hasAll = names.stream()
+                .anyMatch(Name::isAll);
+        if (hasAll) {
+            throw new RuntimeException("참여자 이름은 전체 조회 명령과 같을 수 없습니다.");
         }
     }
 

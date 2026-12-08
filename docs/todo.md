@@ -38,6 +38,7 @@
 ## Names
 - [x] 위치의 이름을 알려 준다. (pobi,honux 에서 위치 1 → honux)
 - [x] 이름 중에 all이 있으면 예외 (pobi,all → 실패) (직접 정한 부분, Q21)
+- [x] 이름이 전체 조회 명령 all인지 알려 준다. (all, " all " → true / pobi → false) (Q21) (리팩토링 점검에서 추가, Name)
 
 ## Participants
 > 이름과 실행 결과의 짝. "개수가 같다"는 규칙이 짝에 붙어서 묶는다. LadderGame의 인스턴스 변수 2개 규칙도 지킨다 (Q24)

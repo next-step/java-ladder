@@ -13,8 +13,6 @@ import nextstep.ladder.view.ResultView;
 
 public class LadderApplication {
 
-    private static final String ALL = "all";
-
     public static void main(String[] args) {
         Participants participants = readParticipants(readNames());
         Height height = readHeight();
@@ -24,19 +22,28 @@ public class LadderApplication {
     }
 
     private static void viewResults(LadderResult ladderResult) {
-        String name = InputView.readPlayerName();
-        while (!ALL.equals(name)) {
+        Name name = readPlayerName();
+        while (!name.isAll()) {
             viewPlayerResult(ladderResult, name);
-            name = InputView.readPlayerName();
+            name = readPlayerName();
         }
         ResultView.viewResults(ladderResult.toPlayerResults());
     }
 
-    private static void viewPlayerResult(LadderResult ladderResult, String name) {
+    private static void viewPlayerResult(LadderResult ladderResult, Name name) {
         try {
-            ResultView.viewResult(ladderResult.toPlayerResult(new Name(name)));
+            ResultView.viewResult(ladderResult.toPlayerResult(name));
         } catch (RuntimeException exception) {
             ResultView.viewError(exception.getMessage());
+        }
+    }
+
+    private static Name readPlayerName() {
+        try {
+            return new Name(InputView.readPlayerName());
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
+            return readPlayerName();
         }
     }
 

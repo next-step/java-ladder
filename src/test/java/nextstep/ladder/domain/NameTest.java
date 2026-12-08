@@ -49,4 +49,12 @@ public class NameTest {
     public void test_5(String name) {
         assertThat(new Name(name)).hasToString("pobi");
     }
+
+    @DisplayName("이름이 전체 조회 명령 all인지 알려 준다. (all, \" all \" → true / pobi → false) (Q21)")
+    @Test
+    public void test_6() {
+        assertThat(new Name("all").isAll()).isTrue();
+        assertThat(new Name(" all ").isAll()).isTrue();
+        assertThat(new Name("pobi").isAll()).isFalse();
+    }
 }
