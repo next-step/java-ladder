@@ -48,9 +48,9 @@
 
 ## LadderResult
 > 이름 → 실행 결과. 조회를 맡는다. 출력용 PlayerResult(record)도 이 묶음에서 만든다
-- [ ] 이름으로 실행 결과를 찾아 출력 자료로 바꾼다. (pobi→꽝, honux→3000 에서 honux → PlayerResult(honux, 3000))
-- [ ] 참여자가 아닌 이름이면 예외 (pobi→꽝 에서 crong → 실패) (직접 정한 부분, Q25)
-- [ ] 전체 결과를 참여자 순서대로 출력 자료 목록으로 바꾼다. (pobi→꽝, honux→3000 → [PlayerResult(pobi, 꽝), PlayerResult(honux, 3000)])
+- [x] 이름으로 실행 결과를 찾아 출력 자료로 바꾼다. (pobi→꽝, honux→3000 에서 honux → PlayerResult(honux, 3000))
+- [x] 참여자가 아닌 이름이면 예외 (pobi→꽝 에서 crong → 실패) (직접 정한 부분, Q25)
+- [x] 전체 결과를 참여자 순서대로 출력 자료 목록으로 바꾼다. (pobi→꽝, honux→3000 → [PlayerResult(pobi, 꽝), PlayerResult(honux, 3000)])
 
 ## LadderGame
 > 필드를 Names에서 Participants로 바꾼다 (Q24). 원시값 부 생성자에 실행 결과 문자열을 더해 테스트는 원시값으로 쓴다 (Q27). LadderShape에 실행 결과 줄(prizes)을 더한다
