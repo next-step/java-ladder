@@ -51,4 +51,20 @@ public class LadderTest {
 
         assertThat(ladder.width()).isEqualTo(4);
     }
+
+    @DisplayName("시작 위치에서 사다리를 끝까지 타고 도착 위치를 알려 준다. (요구사항 예시 사다리: 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1)")
+    @Test
+    public void test_6() {
+        Ladder ladder = new Ladder(List.of(
+                new Line(true, false, true),
+                new Line(false, true, false),
+                new Line(true, false, false),
+                new Line(false, true, false),
+                new Line(true, false, true)));
+
+        assertThat(ladder.move(0)).isEqualTo(0);
+        assertThat(ladder.move(1)).isEqualTo(3);
+        assertThat(ladder.move(2)).isEqualTo(2);
+        assertThat(ladder.move(3)).isEqualTo(1);
+    }
 }

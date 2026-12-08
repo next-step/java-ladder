@@ -47,6 +47,14 @@ public class Ladder {
         return firstLine.width();
     }
 
+    public int move(int start) {
+        int position = start;
+        for (Line line : lines) {
+            position = line.move(position);
+        }
+        return position;
+    }
+
     public List<List<Boolean>> toBridges() {
         return lines.stream()
                 .map(Line::toBridges)
