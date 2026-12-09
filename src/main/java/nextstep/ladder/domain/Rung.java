@@ -11,6 +11,10 @@ public class Rung {
         this.connected = connected;
     }
 
+    public Rung next(RungStrategy strategy) {
+        return DISCONNECTED;
+    }
+
     public void draw(LadderCanvas canvas) {
         if (connected) {
             canvas.drawConnected();

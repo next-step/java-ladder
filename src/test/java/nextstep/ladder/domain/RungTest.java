@@ -34,4 +34,12 @@ class RungTest {
 
         assertThat(canvas.result()).isEqualTo("disconnected");
     }
+
+    @Test
+    @DisplayName("연결 다음 Rung은 비연결이다")
+    void 연결_다음_Rung은_비연결이다() {
+        Rung next = Rung.CONNECTED.next(() -> Rung.CONNECTED);
+
+        assertThat(next).isSameAs(Rung.DISCONNECTED);
+    }
 }
