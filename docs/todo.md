@@ -2,6 +2,14 @@
 
 > 1단계 객체는 그대로 쓰고, 아래 항목만 더하거나 고친다. 1단계 TODO는 맨 아래에 접어 두었다.
 
+## 2단계 리뷰 반영 (PR #2446)
+> domain이 dto를 import하지 않게 의존 방향을 dto → domain으로 뒤집는다 (Q29). 도메인은 기본 값으로 바꾸는 메시지만 두고, DTO는 도메인 객체를 받는 부 생성자로 만든다
+- [x] coding-rule에 "domain은 dto, view 같은 바깥 패키지에 의존하지 않는다"를 추가한다. (리뷰 반영)
+- [x] Participants·LadderGame은 `toShape()`/`shape()` 대신 이름·실행 결과·가로 라인 여부를 기본 값 목록으로 알려 준다. (리뷰 반영)
+- [x] LadderResult는 `PlayerResult` 대신 이름의 실행 결과(`prizeOf`)와 전체 결과(`toMap`)를 알려 준다. (리뷰 반영)
+- [x] 게임으로 출력 자료를 만든다. (`new LadderShape(ladderGame)`) (실행 확인)
+- [x] Application이 DTO를 만들어 View에 넘긴다. (실행 확인)
+
 ## LadderGame (1단계 리뷰 반영)
 > 2단계 기능을 더하기 전에 1단계 코드(레거시)부터 리뷰대로 정리한다. 원시값 부 생성자로 테스트를 간단히 한다 (PR #2444, Q27)
 - [x] 문자열 이름과 숫자 높이로 게임을 만들 수 있다. 기존 테스트를 원시값 생성으로 바꾼다. ("pobi,jk", 2, 항상 true 전략 → names ["pobi", "jk"]) (리뷰 반영)
@@ -46,18 +54,18 @@
 - [x] 이름 수와 실행 결과 수가 다르면 예외 (pobi,honux 와 꽝 → 실패 / pobi,honux 와 꽝,5000,3000 → 실패)
 - [x] 참여자 수를 알려 준다. (pobi,honux 와 꽝,5000 → 2)
 - [x] 위치의 이름과 실행 결과를 알려 준다. (pobi,honux 와 꽝,5000 에서 위치 1 → honux, 5000)
-- [x] 이름들과 실행 결과들을 출력 자료로 바꾼다. (pobi,honux 와 꽝,5000 → ParticipantsShape(["pobi", "honux"], ["꽝", "5000"])) (규칙 7, Q28)
+- [x] 이름들과 실행 결과들을 문자열 목록으로 바꾼다. (pobi,honux 와 꽝,5000 → ["pobi", "honux"], ["꽝", "5000"]) (PR #2446)
 
 ## LadderResult
-> 이름 → 실행 결과. 조회를 맡는다. 출력용 PlayerResult(record)도 이 묶음에서 만든다
-- [x] 이름으로 실행 결과를 찾아 출력 자료로 바꾼다. (pobi→꽝, honux→3000 에서 honux → PlayerResult(honux, 3000))
+> 이름 → 실행 결과. 조회를 맡는다. 출력용 PlayerResult(record)는 dto가 만든다 (Q29)
+- [x] 이름으로 실행 결과를 찾는다. (pobi→꽝, honux→3000 에서 honux → 3000)
 - [x] 참여자가 아닌 이름이면 예외 (pobi→꽝 에서 crong → 실패) (직접 정한 부분, Q25)
-- [x] 전체 결과를 참여자 순서대로 출력 자료 목록으로 바꾼다. (pobi→꽝, honux→3000 → [PlayerResult(pobi, 꽝), PlayerResult(honux, 3000)])
+- [x] 전체 결과를 참여자 순서대로 알려 준다. (pobi→꽝, honux→3000 → {pobi=꽝, honux=3000})
 
 ## LadderGame
 > 필드를 Names에서 Participants로 바꾼다 (Q24). 원시값 부 생성자에 실행 결과 문자열을 더해 테스트는 원시값으로 쓴다 (Q27). LadderShape에 실행 결과 줄(prizes)을 더한다
-- [x] 문자열 이름·실행 결과와 숫자 높이로 게임을 만들고 출력 자료에 이름 목록이 담긴다. ("pobi,jk", "꽝,5000", 2, 항상 true 전략 → names ["pobi", "jk"])
-- [x] 출력 자료에 실행 결과 줄이 담긴다. ("pobi,jk", "꽝,5000" → prizes ["꽝", "5000"])
+- [x] 문자열 이름·실행 결과와 숫자 높이로 게임을 만들고 이름 목록을 알려 준다. ("pobi,jk", "꽝,5000", 2, 항상 true 전략 → ["pobi", "jk"])
+- [x] 실행 결과 목록을 알려 준다. ("pobi,jk", "꽝,5000" → ["꽝", "5000"])
 - [x] 참여자 수와 사다리 폭이 다르면 예외 (pobi,honux,jk 와 꽝,5000,3000, 폭 2 사다리 → 실패)
 - [x] 사다리를 타서 이름별 실행 결과를 만든다. ("pobi,jk", "꽝,5000", 1, 항상 true 전략 → pobi : 5000, jk : 꽝)
 - [x] 요구사항 예시 사다리를 타면 예시와 같은 결과가 나온다. (pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)

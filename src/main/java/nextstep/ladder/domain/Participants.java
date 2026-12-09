@@ -1,6 +1,6 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.ParticipantsShape;
+import java.util.List;
 
 public class Participants {
 
@@ -35,7 +35,11 @@ public class Participants {
         return prizes.prizeAt(position);
     }
 
-    public ParticipantsShape toShape() {
-        return new ParticipantsShape(names.toStrings(), prizes.toStrings());
+    public List<String> toNames() {
+        return names.toStrings();
+    }
+
+    public List<String> toPrizes() {
+        return prizes.toStrings();
     }
 }

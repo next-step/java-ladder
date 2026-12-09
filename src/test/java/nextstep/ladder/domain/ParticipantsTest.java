@@ -1,10 +1,7 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.ParticipantsShape;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -45,12 +42,12 @@ public class ParticipantsTest {
         assertThat(participants.prizeAt(1)).hasToString("5000");
     }
 
-    @DisplayName("이름들과 실행 결과들을 출력 자료로 바꾼다. (pobi,honux 와 꽝,5000 → ParticipantsShape([\"pobi\", \"honux\"], [\"꽝\", \"5000\"])) (규칙 7, Q28)")
+    @DisplayName("이름들과 실행 결과들을 문자열 목록으로 바꾼다. (pobi,honux 와 꽝,5000 → [\"pobi\", \"honux\"], [\"꽝\", \"5000\"]) (PR #2446)")
     @Test
     public void test_5() {
         Participants participants = new Participants("pobi,honux", "꽝,5000");
 
-        assertThat(participants.toShape())
-                .isEqualTo(new ParticipantsShape(List.of("pobi", "honux"), List.of("꽝", "5000")));
+        assertThat(participants.toNames()).containsExactly("pobi", "honux");
+        assertThat(participants.toPrizes()).containsExactly("꽝", "5000");
     }
 }

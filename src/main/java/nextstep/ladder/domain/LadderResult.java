@@ -1,10 +1,7 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.PlayerResult;
-
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 public class LadderResult {
@@ -15,17 +12,13 @@ public class LadderResult {
         this.results = Collections.unmodifiableMap(new LinkedHashMap<>(results));
     }
 
-    public PlayerResult toPlayerResult(Name name) {
+    public Prize prizeOf(Name name) {
         validateParticipant(name);
-        Prize prize = results.get(name);
-        return new PlayerResult(name.toString(), prize.toString());
+        return results.get(name);
     }
 
-    public List<PlayerResult> toPlayerResults() {
-        return results.keySet()
-                .stream()
-                .map(this::toPlayerResult)
-                .toList();
+    public Map<Name, Prize> toMap() {
+        return results;
     }
 
     private void validateParticipant(Name name) {

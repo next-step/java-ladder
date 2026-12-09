@@ -1,8 +1,5 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.LadderShape;
-import nextstep.ladder.dto.LineShape;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,8 +29,16 @@ public class LadderGame {
         }
     }
 
-    public LadderShape shape() {
-        return new LadderShape(participants.toShape(), toLineShapes());
+    public List<String> toNames() {
+        return participants.toNames();
+    }
+
+    public List<String> toPrizes() {
+        return participants.toPrizes();
+    }
+
+    public List<List<Boolean>> toBridges() {
+        return ladder.toBridges();
     }
 
     public LadderResult play() {
@@ -43,12 +48,5 @@ public class LadderGame {
             results.put(participants.nameAt(start), participants.prizeAt(end));
         }
         return new LadderResult(results);
-    }
-
-    private List<LineShape> toLineShapes() {
-        return ladder.toBridges()
-                .stream()
-                .map(LineShape::new)
-                .toList();
     }
 }

@@ -13,8 +13,8 @@
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
 |---|---|---|---|---|---|
 | 1 | Application → ResultView | 사다리를 그려 줘 | `ResultView` | `ResultView.viewLadder(shape)` | View는 DTO만 안다 |
-| 2 | Application | 그릴 자료를 줘 | `LadderGame` | `ladderGame.shape()` → `LadderShape` | 참여자와 사다리를 둘 다 가진 객체 |
-| 3 | `LadderGame` | 이름·실행 결과를 출력 자료로 바꿔 줘 | **`Participants`** | **`participants.toShape()`** → **`ParticipantsShape`**(record) | 이름과 실행 결과를 짝으로 가진 객체(Q24). DTO도 같은 짝으로 묶음(Q28) |
+| 2 | Application | 그릴 자료를 만들어 | dto `LadderShape` | **`new LadderShape(ladderGame)`** → `ladderGame.toNames()`, `toPrizes()`, `toBridges()` | domain은 dto를 모른다. dto가 domain에 묻는다(Q29) |
+| 3 | `LadderGame` | 이름·실행 결과를 기본 값으로 줘 | **`Participants`** | **`participants.toNames()`**, **`toPrizes()`** | 이름과 실행 결과를 짝으로 가진 객체(Q24). DTO는 `ParticipantsShape`로 같은 짝(Q28) |
 | 3-1 | `Participants` | 문자열로 바꿔 줘 | `Names`, **`Prizes`** | `names.toStrings()`, **`prizes.toStrings()`** | 게터 대신 스스로 바꿔서 줌 |
 | 4 | `LadderGame` | 줄들을 가로 라인 여부로 바꿔 줘 | `Ladder` | `ladder.toBridges()` | 1단계와 같음 |
 
@@ -23,7 +23,7 @@
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
 |---|---|---|---|---|---|
 | 1 | Application → ResultView | 이 사람의 결과 / 전체 결과를 보여 줘 | `ResultView` | **`ResultView.viewResult(playerResult)`**, **`viewResults(playerResults)`** | View는 DTO만 안다 |
-| 2 | Application | 이 이름의 결과를 줘 / 전체를 줘 | **`LadderResult`** | **`ladderResult.toPlayerResult(name)`**, **`toPlayerResults()`** → **`PlayerResult`**(record) | 이름 → 실행 결과를 모두 가진 객체 |
+| 2 | Application | 이 이름의 결과를 줘 / 전체를 줘 | **`LadderResult`** | **`ladderResult.prizeOf(name)`** → `new PlayerResult(name, prize)`, **`ladderResult.toMap()`** → Application이 `PlayerResult` 목록으로 바꿈 | 이름 → 실행 결과를 모두 가진 객체. domain은 DTO를 만들지 않는다(Q29) |
 | 3 | Application | 사다리를 타서 결과를 만들어 | `LadderGame` | **`ladderGame.play()`** → `LadderResult` | 참여자와 사다리를 둘 다 가진 객체 |
 | 4 | `LadderGame` | 이 시작 위치에서 타면 어디로 가? | `Ladder` | **`ladder.move(start)`** → 도착 위치 | 줄을 모두 가진 객체. 줄마다 위치를 넘김 |
 | 5 | `Ladder` | 이 위치에서 한 줄 내려가면 어디? | `Line` | **`line.move(position)`** | 기둥 목록은 Line만 가짐 |
@@ -43,8 +43,8 @@
 | 4 | `"5"` | 높이를 만들어 | `Height` | `new Height(5)` | 1단계와 같음 |
 | 5 | Application | 사다리 게임을 만들어 | `LadderGame` | **`new LadderGame(participants, height, lineStrategy)`** | 폭 = 참여자 수 |
 | 5-1 | 테스트 | 원시값으로 게임을 만들어 | `LadderGame` | **`new LadderGame("pobi,jk", "꽝,5000", 2, lineStrategy)`** | 부 생성자. 변환만 하고 주 생성자로 넘김(Q27) |
-| 6 | `"pobi"` | 이 이름의 결과를 찾아 | **`LadderResult`** | **`ladderResult.toPlayerResult(new Name("pobi"))`** | 참여자가 아니면 예외 → 다시 입력(Q25) |
-| 7 | `"all"` | 전체 결과를 줘 | **`LadderResult`** | **`ladderResult.toPlayerResults()`** | `all`이면 조회를 끝냄(Q20) |
+| 6 | `"pobi"` | 이 이름의 결과를 찾아 | **`LadderResult`** | **`ladderResult.prizeOf(new Name("pobi"))`** | 참여자가 아니면 예외 → 다시 입력(Q25) |
+| 7 | `"all"` | 전체 결과를 줘 | **`LadderResult`** | **`ladderResult.toMap()`** | `all`이면 조회를 끝냄(Q20) |
 
 ### 두 방향이 만나는 곳
 `LadderGame`. 참여자(`Participants`)와 사다리를 묶고 있어서, 화면 1의 그림 자료와 화면 2의 결과(`LadderResult`)를 모두 여기서 만든다. 인스턴스 변수 2개 규칙 때문에 이름과 실행 결과는 `Participants` 하나로 묶어 들고 있다(Q24).
@@ -99,13 +99,12 @@ classDiagram
     LadderGame --> Ladder
     Participants --> Names
     Participants --> Prizes
-    LadderGame ..> LadderShape : 만든다
     LadderGame ..> LadderResult : 만든다
+    LadderShape ..> LadderGame : 묻는다
     LadderShape --> ParticipantsShape
     LadderShape --> LineShape
     LadderResult --> Name
     LadderResult --> Prize
-    LadderResult ..> PlayerResult : 만든다
     Names --> Name
     Prizes --> Prize
     Ladder --> Line
@@ -138,7 +137,8 @@ classDiagram
         +size() int
         +nameAt(int) Name
         +prizeAt(int) Prize
-        +toShape() ParticipantsShape
+        +toNames() List~String~
+        +toPrizes() List~String~
     }
     class Prizes {
         -List~Prize~ prizes
@@ -182,13 +182,15 @@ classDiagram
     class LadderGame {
         -Participants participants
         -Ladder ladder
-        +shape() LadderShape
+        +toNames() List~String~
+        +toPrizes() List~String~
+        +toBridges() List~List~Boolean~~
         +play() LadderResult
     }
     class LadderResult {
         -Map~Name, Prize~ results
-        +toPlayerResult(Name) PlayerResult
-        +toPlayerResults() List~PlayerResult~
+        +prizeOf(Name) Prize
+        +toMap() Map~Name, Prize~
     }
     class LadderShape {
         <<record>>
@@ -237,7 +239,7 @@ classDiagram
 | Q3 | 같은 이름? | 예외 (requirement) |
 | Q4 | 이름 정렬? | 6칸 오른쪽 정렬 (requirement) → 첫 이름은 Q19 |
 | Q5 | 높이 0 이하? | 예외, 최소 1 (requirement) |
-| Q6 | View에 넘길 자료? | `LadderGame`이 DTO `LadderShape`(record) 하나로 넘김 |
+| Q6 | View에 넘길 자료? | ~~`LadderGame`이 DTO `LadderShape`(record) 하나로 넘김~~ → Q29 |
 | Q7 | 칸 표현? | ~~`Boolean` 그대로~~ → Q13 |
 | Q8 | 이름·사다리를 묶는 루트 객체? | `LadderGame`. Application은 이것에만 메시지를 보냄 |
 | Q9 | Ladder가 쓸 높이 수? | `Height.count()` |
@@ -259,6 +261,7 @@ classDiagram
 | Q25 | 참여자가 아닌 이름으로 조회하면? | `[ERROR] 메시지` 출력 후 다시 물음 (requirement) |
 | Q26 | 위치를 `Position`으로 포장할까? | `int` 그대로. 0 이상 폭 미만 검증은 폭을 아는 `Line.move`가 함 |
 | Q27 | 테스트에서 `new LadderGame(new Names(...), new Height(2), …)`가 길다 (PR #2444 리뷰) | 원시값 부 생성자 `LadderGame(String names, int height, LineStrategy)`를 두고, 2단계에서 `String prizes`를 더함. 2단계 기능 전에 먼저 반영 |
+| Q29 | domain이 dto를 import함 (PR #2446 리뷰) | 의존 방향을 dto → domain으로. 도메인은 `toNames()`·`toPrizes()`·`toBridges()`·`prizeOf()`·`toMap()`처럼 기본 값·도메인 값만 주고, DTO가 도메인 객체를 받는 부 생성자(`new LadderShape(ladderGame)`, `new PlayerResult(name, prize)`)로 만든다. 전체 결과 목록은 Application이 `toMap()`으로 만든다. Q6 대체 |
 | Q28 | `LadderShape(names, lines, prizes)`는 필드 3개 (규칙 7) | 이름·실행 결과를 `ParticipantsShape(names, prizes)`로 묶어 `LadderShape(participants, lines)`. 도메인의 `Participants` 짝과 같은 모양 |
 
 ## 열린 질문
