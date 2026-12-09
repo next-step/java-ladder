@@ -1,0 +1,17 @@
+package nextstep.ladder.domain;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+class RungTest {
+
+    @Test
+    @DisplayName("연결과 비연결 두 가지 상수가 있다")
+    void 연결과_비연결_두_가지_상수가_있다() {
+        assertThat(Rung.CONNECTED).isNotNull();
+        assertThat(Rung.DISCONNECTED).isNotNull();
+        assertThat(Rung.CONNECTED).isNotSameAs(Rung.DISCONNECTED);
+    }
+}
