@@ -3,7 +3,6 @@ package nextstep.ladder.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.api.Assertions.entry;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -30,26 +29,6 @@ class LadderGameTest {
 
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new LadderGame(participants, ladder, prizes));
-    }
-
-    @Test
-    @DisplayName("play가 모든 참여자를 사다리에 태워 게임 결과를 반환한다")
-    void play() {
-        // 도착 위치: pobi(0)→2, honux(1)→0, crong(2)→3, jk(3)→1
-        Participants participants = new Participants("pobi,honux,crong,jk");
-        Ladder ladder = new Ladder(
-                new Line(true, false, true),
-                new Line(false, true, false));
-        Prizes prizes = new Prizes("꽝,5000,꽝,3000");
-        LadderGame ladderGame = new LadderGame(participants, ladder, prizes);
-
-        GameResult gameResult = ladderGame.play();
-
-        assertThat(gameResult.all()).containsExactly(
-                entry(new Name("pobi"), new Prize("꽝")),
-                entry(new Name("honux"), new Prize("꽝")),
-                entry(new Name("crong"), new Prize("3000")),
-                entry(new Name("jk"), new Prize("5000")));
     }
 
     @Test

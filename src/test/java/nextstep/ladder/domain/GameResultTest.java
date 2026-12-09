@@ -41,6 +41,19 @@ class GameResultTest {
     }
 
     @Test
+    @DisplayName("참여자·도착 위치·실행 결과로 게임 결과를 생성한다")
+    void createFromEndPositions() {
+        GameResult gameResult = new GameResult(
+                new Participants("pobi,honux"),
+                new EndPositions(1, 0),
+                new Prizes("꽝,5000"));
+
+        assertThat(gameResult.all()).containsExactly(
+                entry(new Name("pobi"), new Prize("5000")),
+                entry(new Name("honux"), new Prize("꽝")));
+    }
+
+    @Test
     @DisplayName("전체 결과를 참여자 순서대로 제공한다")
     void all() {
         Map<Name, Prize> result = new LinkedHashMap<>();

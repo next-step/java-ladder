@@ -1,8 +1,5 @@
 package nextstep.ladder.domain;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 public class LadderGame {
 
     private final Participants participants;
@@ -23,10 +20,6 @@ public class LadderGame {
     }
 
     public GameResult play() {
-        Map<Name, Prize> result = new LinkedHashMap<>();
-        for (int position = 0; position < participants.count(); position++) {
-            result.put(participants.nameAt(position), prizes.prizeAt(ladder.climb(position)));
-        }
-        return new GameResult(result);
+        return new GameResult(participants, ladder.endPositions(participants.count()), prizes);
     }
 }

@@ -8,8 +8,20 @@ public class GameResult {
 
     private final Map<Name, Prize> result;
 
+    public GameResult(Participants participants, EndPositions endPositions, Prizes prizes) {
+        this(zip(participants, endPositions, prizes));
+    }
+
     public GameResult(Map<Name, Prize> result) {
         this.result = Collections.unmodifiableMap(new LinkedHashMap<>(result));
+    }
+
+    private static Map<Name, Prize> zip(Participants participants, EndPositions endPositions, Prizes prizes) {
+        Map<Name, Prize> result = new LinkedHashMap<>();
+        for (int position = 0; position < participants.count(); position++) {
+            result.put(participants.nameAt(position), prizes.prizeAt(endPositions.positionAt(position)));
+        }
+        return result;
     }
 
     public Prize prizeOf(Name name) {

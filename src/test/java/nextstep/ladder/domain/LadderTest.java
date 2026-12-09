@@ -41,4 +41,14 @@ class LadderTest {
 
         assertThat(ladder.climb(startPosition)).isEqualTo(expectedPosition);
     }
+
+    @Test
+    @DisplayName("모든 시작 위치의 도착 위치를 EndPositions로 반환한다")
+    void endPositions() {
+        Ladder ladder = new Ladder(
+                new Line(true, false, true),
+                new Line(false, true, false));
+
+        assertThat(ladder.endPositions(4)).isEqualTo(new EndPositions(2, 0, 3, 1));
+    }
 }

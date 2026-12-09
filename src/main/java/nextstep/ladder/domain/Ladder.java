@@ -2,6 +2,7 @@ package nextstep.ladder.domain;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.IntStream;
 
 public class Ladder {
 
@@ -25,6 +26,13 @@ public class Ladder {
             position = line.move(position);
         }
         return position;
+    }
+
+    public EndPositions endPositions(int participantCount) {
+        return new EndPositions(IntStream.range(0, participantCount)
+                .map(this::climb)
+                .boxed()
+                .toList());
     }
 
     public List<Line> lines() {

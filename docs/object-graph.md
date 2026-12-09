@@ -44,6 +44,7 @@ graph TD
 #### Ladder (행위 추가)
 - `climb(startPosition)`: 모든 Line에 move를 차례로 적용해 도착 위치를 반환한다.
   - "값을 꺼내지 말고 메시지" — 외부에서 lines()를 꺼내 순회하지 않고 Ladder에 시킨다.
+- `endPositions(participantCount)`: 전원의 도착 위치를 EndPositions 도메인 타입으로 반환한다.
 
 #### Participants (행위 추가)
 - `nameAt(position)`: 위치의 참여자 이름을 반환한다 (도착 위치 ↔ 결과 매칭에 사용).
@@ -59,10 +60,17 @@ graph TD
 - 결과 개수가 참여자 수와 일치하는지 검증한다.
 - `prizeAt(position)`: 위치의 결과를 반환한다.
 
+#### EndPositions (원시값 포장: List\<Integer\>)
+- "모든 참여자가 사다리를 탄 도착 위치"라는 도메인 값. 생성 시 0~n-1의 순열임을 검증한다
+  (범위 밖·중복 도착 불가 — 사다리 타기는 자리 섞기이므로).
+- 포장 근거: 순열 불변식 검증. 원시 List로 노출하면 받는 쪽이 유효성을 보장받지 못한다.
+- `positionAt(시작 위치)`: 도착 위치를 반환한다.
+
 #### LadderGame
 - 게임 한 판의 협력을 조립한다 (Participants, Ladder, Prizes 보관).
-- `play()`: 모든 참여자를 사다리에 태워 (시작 위치 → `ladder.climb` → 도착 위치의 Prize)
-  Name→Prize 매핑을 완성한 `GameResult`를 반환한다.
+- `play()`: `ladder.endPositions(...)`와 GameResult 부생성자에 위임하는 단순 조립이다.
+  - 매핑 로직은 GameResult가, 도착 위치 계산은 Ladder가 담당하므로
+    play 자체는 단위 테스트하지 않는다 (test-rule: 단순 위임).
   - 무작위성은 Ladder 생성 시 이미 소비·고정되었으므로, play는 몇 번 불러도 같은 결과다.
 
 #### GameResult (일급 컬렉션: Map\<Name, Prize\>)

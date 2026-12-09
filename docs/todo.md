@@ -62,3 +62,17 @@
 - [x] Participants·Ladder·Prizes를 받아 게임을 생성한다. 이때 결과 개수와 참여자 수 일치를 보장한다
 - [x] play()가 모든 참여자를 사다리에 태워 GameResult를 반환한다
 - [x] play()는 몇 번 호출해도 같은 결과를 반환한다
+
+## EndPositions (매핑 검증을 사다리 내부 로직과 분리하는 리팩터링)
+- [x] 도착 위치 목록으로 생성한다 (일급 값, 0~n-1 순열 검증)
+- [x] 위치가 중복되거나 범위를 벗어나면 예외가 발생한다
+- [x] 시작 위치의 도착 위치를 제공한다 (positionAt)
+
+## Ladder — endPositions 행위 추가 (기존 객체)
+- [x] 모든 시작 위치의 도착 위치를 EndPositions로 반환한다
+
+## GameResult — EndPositions 부생성자 추가 (기존 객체)
+- [x] Participants·EndPositions·Prizes로 게임 결과를 생성한다 (사다리 없이 매핑 검증 가능)
+
+## LadderGame — play 단순화 (리팩터링)
+- [x] play가 endPositions와 GameResult 부생성자에 위임한다. 매핑 단위 테스트는 하위로 이동
