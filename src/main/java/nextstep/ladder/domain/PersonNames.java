@@ -17,6 +17,11 @@ public class PersonNames {
         this.values = List.copyOf(values);
     }
 
+    public void draw(LadderCanvas canvas) {
+        values.forEach(value -> value.draw(canvas));
+        canvas.endLine();
+    }
+
     private static List<PersonName> names(String values) {
         return Arrays.stream(values.split(DELIMITER))
                 .map(PersonName::new)

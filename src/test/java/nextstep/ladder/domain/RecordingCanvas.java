@@ -1,15 +1,23 @@
 package nextstep.ladder.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 class RecordingCanvas implements LadderCanvas {
 
-    private final StringBuilder drawn = new StringBuilder();
+    private final List<String> drawn = new ArrayList<>();
 
     @Override
     public void drawName(String name) {
-        drawn.append(name);
+        drawn.add(name);
+    }
+
+    @Override
+    public void endLine() {
+        drawn.add("endLine");
     }
 
     String result() {
-        return drawn.toString();
+        return String.join(",", drawn);
     }
 }

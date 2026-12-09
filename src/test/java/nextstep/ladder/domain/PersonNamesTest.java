@@ -1,5 +1,6 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -28,5 +29,15 @@ class PersonNamesTest {
     void 문자열_속_이름이_다섯글자를_넘으면_만들_수_없다() {
         assertThatThrownBy(() -> new PersonNames("pobi,crong1,jk"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("이름들을 순서대로 canvas에 그리고 줄을 끝낸다")
+    void 이름들을_순서대로_그리고_줄을_끝낸다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+
+        new PersonNames("pobi,honux,crong,jk").draw(canvas);
+
+        assertThat(canvas.result()).isEqualTo("pobi,honux,crong,jk,endLine");
     }
 }
