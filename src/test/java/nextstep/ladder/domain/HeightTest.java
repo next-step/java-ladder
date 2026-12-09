@@ -23,4 +23,10 @@ class HeightTest {
         assertThatThrownBy(() -> new Height(-1))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("숫자 문자열로 만들 수 있다")
+    void 숫자_문자열로_만들_수_있다() {
+        assertThatCode(() -> new Height("5")).doesNotThrowAnyException();
+    }
 }
