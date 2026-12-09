@@ -109,6 +109,7 @@ classDiagram
     Prizes --> Prize
     Ladder --> Line
     Line --> Point
+    Point --> Direction
     Ladder ..> Height
     Ladder ..> LineStrategy
     Line ..> LineStrategy
@@ -157,9 +158,17 @@ classDiagram
     class RandomLineStrategy {
         +canDraw() boolean
     }
+    class Direction {
+        <<enumeration>>
+        LEFT
+        RIGHT
+        DOWN
+        -int step
+        +of(boolean, boolean)$ Direction
+        +move(int) int
+    }
     class Point {
-        -boolean left
-        -boolean right
+        -Direction direction
         +hasLeft() boolean
         +hasRight() boolean
         +matchesNext(Point) boolean
@@ -262,6 +271,7 @@ classDiagram
 | Q26 | 위치를 `Position`으로 포장할까? | `int` 그대로. 0 이상 폭 미만 검증은 폭을 아는 `Line.move`가 함 |
 | Q27 | 테스트에서 `new LadderGame(new Names(...), new Height(2), …)`가 길다 (PR #2444 리뷰) | 원시값 부 생성자 `LadderGame(String names, int height, LineStrategy)`를 두고, 2단계에서 `String prizes`를 더함. 2단계 기능 전에 먼저 반영 |
 | Q29 | domain이 dto를 import함 (PR #2446 리뷰) | 의존 방향을 dto → domain으로. 도메인은 `toNames()`·`toPrizes()`·`toBridges()`·`prizeOf()`·`toMap()`처럼 기본 값·도메인 값만 주고, DTO가 도메인 객체를 받는 부 생성자(`new LadderShape(ladderGame)`, `new PlayerResult(name, prize)`)로 만든다. 전체 결과 목록은 Application이 `toMap()`으로 만든다. Q6 대체 |
+| Q30 | `Point.move()`의 if문 (PR #2446 리뷰) | `Direction` enum(LEFT -1, RIGHT +1, DOWN 0). `Point`는 `boolean left, right` 대신 `Direction` 하나를 들고, 이동은 `direction.move(position)`. 양쪽 라인 금지 검증은 `Direction.of(left, right)`가 함. `Point(boolean, boolean)`은 부 생성자로 남김 |
 | Q28 | `LadderShape(names, lines, prizes)`는 필드 3개 (규칙 7) | 이름·실행 결과를 `ParticipantsShape(names, prizes)`로 묶어 `LadderShape(participants, lines)`. 도메인의 `Participants` 짝과 같은 모양 |
 
 ## 열린 질문

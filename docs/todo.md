@@ -10,6 +10,13 @@
 - [x] 게임으로 출력 자료를 만든다. (`new LadderShape(ladderGame)`) (실행 확인)
 - [x] Application이 DTO를 만들어 View에 넘긴다. (실행 확인)
 
+## Direction (2단계 리뷰 반영, PR #2446)
+> Point의 move() if문을 없앤다. 기둥은 왼쪽·오른쪽·아래 중 한 방향만 가지므로 boolean 두 개 대신 Direction 하나로 들고, 옮기는 일은 Direction이 한다 (Q30)
+- [x] 왼쪽·오른쪽 가로 라인 여부로 방향을 정한다. (true,false → LEFT / false,true → RIGHT / false,false → DOWN) (PR #2446)
+- [x] 양쪽에 가로 라인이 모두 있으면 예외 (true,true → 실패)
+- [x] 방향대로 위치를 옮긴다. (위치 1에서 LEFT → 0, RIGHT → 2, DOWN → 1)
+- [x] Point는 Direction 하나를 들고 move()를 Direction에 맡긴다. 기존 Point 테스트는 그대로 통과한다. (리팩토링)
+
 ## LadderGame (1단계 리뷰 반영)
 > 2단계 기능을 더하기 전에 1단계 코드(레거시)부터 리뷰대로 정리한다. 원시값 부 생성자로 테스트를 간단히 한다 (PR #2444, Q27)
 - [x] 문자열 이름과 숫자 높이로 게임을 만들 수 있다. 기존 테스트를 원시값 생성으로 바꾼다. ("pobi,jk", 2, 항상 true 전략 → names ["pobi", "jk"]) (리뷰 반영)

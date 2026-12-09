@@ -4,58 +4,45 @@ import java.util.Objects;
 
 public class Point {
 
-    private static final int STEP = 1;
-
-    private final boolean left;
-    private final boolean right;
+    private final Direction direction;
 
     public Point(boolean left, boolean right) {
-        validateNotBothSides(left, right);
-        this.left = left;
-        this.right = right;
+        this(Direction.of(left, right));
     }
 
-    private void validateNotBothSides(boolean left, boolean right) {
-        if (left && right) {
-            throw new RuntimeException("한 기둥에 왼쪽과 오른쪽 가로 라인이 함께 있을 수 없습니다.");
-        }
+    public Point(Direction direction) {
+        this.direction = direction;
     }
 
     public boolean hasLeft() {
-        return left;
+        return direction == Direction.LEFT;
     }
 
     public boolean hasRight() {
-        return right;
+        return direction == Direction.RIGHT;
     }
 
     public boolean matchesNext(Point next) {
-        return right == next.left;
+        return hasRight() == next.hasLeft();
     }
 
     public Point next(LineStrategy lineStrategy) {
-        return new Point(right, canDrawNext(lineStrategy));
+        return new Point(hasRight(), canDrawNext(lineStrategy));
     }
 
     private boolean canDrawNext(LineStrategy lineStrategy) {
-        if (right) {
+        if (hasRight()) {
             return false;
         }
         return lineStrategy.canDraw();
     }
 
     public Point last() {
-        return new Point(right, false);
+        return new Point(hasRight(), false);
     }
 
     public int move(int position) {
-        if (left) {
-            return position - STEP;
-        }
-        if (right) {
-            return position + STEP;
-        }
-        return position;
+        return direction.move(position);
     }
 
     @Override
@@ -66,11 +53,11 @@ public class Point {
         if (!(other instanceof Point otherPoint)) {
             return false;
         }
-        return left == otherPoint.left && right == otherPoint.right;
+        return direction == otherPoint.direction;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(left, right);
+        return Objects.hash(direction);
     }
 }
