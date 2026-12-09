@@ -4,5 +4,7 @@ public interface LadderCanvas {
 
     void drawName(String name);
 
+    void drawConnected();
+
     void endLine();
 }

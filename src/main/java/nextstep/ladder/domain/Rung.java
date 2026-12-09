@@ -10,4 +10,10 @@ public class Rung {
     private Rung(boolean connected) {
         this.connected = connected;
     }
+
+    public void draw(LadderCanvas canvas) {
+        if (connected) {
+            canvas.drawConnected();
+        }
+    }
 }
