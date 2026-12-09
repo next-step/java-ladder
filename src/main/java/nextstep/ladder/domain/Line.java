@@ -9,13 +9,21 @@ public class Line {
 
     private final List<Boolean> points;
 
-    public Line(List<Boolean> points) {
-        validateNoOverlap(points);
-        this.points = List.copyOf(points);
+    public Line(Participants participants, LineGenerator lineGenerator) {
+        this(participants.count(), lineGenerator);
+    }
+
+    public Line(int participantCount, LineGenerator lineGenerator) {
+        this(generatePoints(participantCount, lineGenerator));
     }
 
     public Line(Boolean... points) {
         this(List.of(points));
+    }
+
+    public Line(List<Boolean> points) {
+        validateNoOverlap(points);
+        this.points = List.copyOf(points);
     }
 
     private void validateNoOverlap(List<Boolean> points) {
@@ -24,14 +32,6 @@ public class Line {
         if (overlapped) {
             throw new IllegalArgumentException("가로 라인은 연속으로 겹칠 수 없습니다.");
         }
-    }
-
-    public Line(Participants participants, LineGenerator lineGenerator) {
-        this(participants.count(), lineGenerator);
-    }
-
-    public Line(int participantCount, LineGenerator lineGenerator) {
-        this(generatePoints(participantCount, lineGenerator));
     }
 
     private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {

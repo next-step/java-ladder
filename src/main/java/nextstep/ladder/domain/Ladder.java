@@ -7,16 +7,16 @@ public class Ladder {
 
     private final List<Line> lines;
 
-    public Ladder(List<Line> lines) {
-        this.lines = List.copyOf(lines);
+    public Ladder(Height height, Participants participants, LineGenerator lineGenerator) {
+        this(height.generateLines(() -> new Line(participants, lineGenerator)));
     }
 
     public Ladder(Line... lines) {
         this(List.of(lines));
     }
 
-    public Ladder(Height height, Participants participants, LineGenerator lineGenerator) {
-        this(height.generateLines(() -> new Line(participants, lineGenerator)));
+    public Ladder(List<Line> lines) {
+        this.lines = List.copyOf(lines);
     }
 
     public List<Line> lines() {

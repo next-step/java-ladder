@@ -11,19 +11,19 @@ public class Participants {
 
     private final List<Name> names;
 
-    public Participants(List<Name> names) {
-        validateMinimumCount(names);
-        this.names = List.copyOf(names);
+    public Participants(String commaSeparatedNames) {
+        this(Arrays.stream(commaSeparatedNames.split(NAME_DELIMITER))
+                .map(Name::new)
+                .toList());
     }
 
     public Participants(Name... names) {
         this(List.of(names));
     }
 
-    public Participants(String commaSeparatedNames) {
-        this(Arrays.stream(commaSeparatedNames.split(NAME_DELIMITER))
-                .map(Name::new)
-                .toList());
+    public Participants(List<Name> names) {
+        validateMinimumCount(names);
+        this.names = List.copyOf(names);
     }
 
     private void validateMinimumCount(List<Name> names) {
