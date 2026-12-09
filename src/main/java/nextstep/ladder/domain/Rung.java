@@ -14,6 +14,8 @@ public class Rung {
     public void draw(LadderCanvas canvas) {
         if (connected) {
             canvas.drawConnected();
+            return;
         }
+        canvas.drawDisconnected();
     }
 }

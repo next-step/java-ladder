@@ -24,4 +24,14 @@ class RungTest {
 
         assertThat(canvas.result()).isEqualTo("connected");
     }
+
+    @Test
+    @DisplayName("비연결이면 canvas에 비연결을 그린다")
+    void 비연결이면_canvas에_비연결을_그린다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+
+        Rung.DISCONNECTED.draw(canvas);
+
+        assertThat(canvas.result()).isEqualTo("disconnected");
+    }
 }

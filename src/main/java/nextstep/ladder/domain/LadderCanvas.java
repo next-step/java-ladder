@@ -6,5 +6,7 @@ public interface LadderCanvas {
 
     void drawConnected();
 
+    void drawDisconnected();
+
     void endLine();
 }

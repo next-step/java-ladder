@@ -24,7 +24,7 @@
 ## Rung
 - [x] 연결과 비연결 두 가지 상수가 있다 (캐싱, 생성자는 private)
 - [x] 연결이면 canvas에 연결을 그린다 (`draw`)
-- [ ] 비연결이면 canvas에 비연결을 그린다 (`draw`)
+- [x] 비연결이면 canvas에 비연결을 그린다 (`draw`)
 - [ ] 연결 다음 Rung은 비연결이다 (`next`)
 - [ ] 비연결 다음 Rung은 strategy가 정한다 (`next`)
 
