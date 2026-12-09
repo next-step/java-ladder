@@ -29,4 +29,11 @@ class HeightTest {
     void 숫자_문자열로_만들_수_있다() {
         assertThatCode(() -> new Height("5")).doesNotThrowAnyException();
     }
+
+    @Test
+    @DisplayName("숫자가 아닌 문자열은 만들 수 없다")
+    void 숫자가_아닌_문자열은_만들_수_없다() {
+        assertThatThrownBy(() -> new Height("abc"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
