@@ -46,4 +46,28 @@ class LineTest {
 
         assertThat(line.points()).containsExactly(true, false, true);
     }
+
+    @Test
+    @DisplayName("왼쪽 지점에 가로 라인이 있으면 왼쪽으로 이동한다")
+    void moveLeft() {
+        Line line = new Line(true);
+
+        assertThat(line.move(1)).isEqualTo(0);
+    }
+
+    @Test
+    @DisplayName("오른쪽 지점에 가로 라인이 있으면 오른쪽으로 이동한다")
+    void moveRight() {
+        Line line = new Line(true);
+
+        assertThat(line.move(0)).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("양쪽에 가로 라인이 없으면 제자리에 머문다")
+    void stay() {
+        Line line = new Line(false, true);
+
+        assertThat(line.move(0)).isEqualTo(0);
+    }
 }

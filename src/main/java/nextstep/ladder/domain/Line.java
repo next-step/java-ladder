@@ -56,6 +56,23 @@ public class Line {
         return points.get(points.size() - 1);
     }
 
+    public int move(int position) {
+        if (hasLineAt(position - 1)) {
+            return position - 1;
+        }
+        if (hasLineAt(position)) {
+            return position + 1;
+        }
+        return position;
+    }
+
+    private boolean hasLineAt(int point) {
+        if (point < 0 || point >= points.size()) {
+            return false;
+        }
+        return points.get(point);
+    }
+
     public List<Boolean> points() {
         return points;
     }
