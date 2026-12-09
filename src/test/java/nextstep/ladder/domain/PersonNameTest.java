@@ -1,5 +1,6 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -28,5 +29,15 @@ class PersonNameTest {
     void 빈_이름은_만들_수_없다() {
         assertThatThrownBy(() -> new PersonName(""))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("이름을 canvas에 그린다")
+    void 이름을_canvas에_그린다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+
+        new PersonName("pobi").draw(canvas);
+
+        assertThat(canvas.result()).isEqualTo("pobi");
     }
 }

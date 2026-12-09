@@ -15,4 +15,8 @@ public class PersonName {
         }
         this.value = value;
     }
+
+    public void draw(LadderCanvas canvas) {
+        canvas.drawName(value);
+    }
 }
