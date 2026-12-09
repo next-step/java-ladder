@@ -15,4 +15,10 @@ class PersonNamesTest {
 
         assertThatCode(() -> new PersonNames(names)).doesNotThrowAnyException();
     }
+
+    @Test
+    @DisplayName("쉼표로 구분된 문자열로 만들 수 있다")
+    void 쉼표로_구분된_문자열로_만들_수_있다() {
+        assertThatCode(() -> new PersonNames("pobi,honux,crong,jk")).doesNotThrowAnyException();
+    }
 }
