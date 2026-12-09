@@ -59,6 +59,6 @@
 - [x] 전체 참여자의 (이름, 결과) 목록을 제공한다 (all)
 
 ## LadderGame
-- [ ] Participants·Ladder·Prizes를 받아 게임을 생성한다. 이때 결과 개수와 참여자 수 일치를 보장한다
-- [ ] play()가 모든 참여자를 사다리에 태워 GameResult를 반환한다
-- [ ] play()는 몇 번 호출해도 같은 결과를 반환한다
+- [x] Participants·Ladder·Prizes를 받아 게임을 생성한다. 이때 결과 개수와 참여자 수 일치를 보장한다
+- [x] play()가 모든 참여자를 사다리에 태워 GameResult를 반환한다
+- [x] play()는 몇 번 호출해도 같은 결과를 반환한다
