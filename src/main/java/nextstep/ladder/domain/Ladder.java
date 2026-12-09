@@ -20,8 +20,8 @@ public class Ladder {
         this.lines = List.copyOf(lines);
     }
 
-    public int climb(int startPosition) {
-        int position = startPosition;
+    public Position climb(Position startPosition) {
+        Position position = startPosition;
         for (Line line : lines) {
             position = line.move(position);
         }
@@ -30,8 +30,8 @@ public class Ladder {
 
     public EndPositions endPositions(int participantCount) {
         return new EndPositions(IntStream.range(0, participantCount)
+                .mapToObj(Position::new)
                 .map(this::climb)
-                .boxed()
                 .toList());
     }
 

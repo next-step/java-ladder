@@ -35,6 +35,6 @@ class EndPositionsTest {
     void positionAt() {
         EndPositions endPositions = new EndPositions(2, 0, 1);
 
-        assertThat(endPositions.positionAt(0)).isEqualTo(2);
+        assertThat(endPositions.positionAt(new Position(0))).isEqualTo(new Position(2));
     }
 }

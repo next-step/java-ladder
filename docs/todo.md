@@ -76,3 +76,8 @@
 
 ## LadderGame — play 단순화 (리팩터링)
 - [x] play가 endPositions와 GameResult 부생성자에 위임한다. 매핑 단위 테스트는 하위로 이동
+
+## Position (위치 원시값 포장 리팩터링)
+- [x] 위치를 생성한다. 음수면 예외가 발생한다
+- [x] 왼쪽/오른쪽으로 한 칸 이동한 위치를 반환한다 (left/right)
+- [x] 위치를 쓰는 시그니처(Line.move, Ladder.climb, EndPositions, Participants.nameAt, Prizes.prizeAt)를 Position으로 전환한다

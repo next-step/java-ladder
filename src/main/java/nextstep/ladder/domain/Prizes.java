@@ -24,8 +24,8 @@ public class Prizes {
         this.prizes = List.copyOf(prizes);
     }
 
-    public Prize prizeAt(int position) {
-        return prizes.get(position);
+    public Prize prizeAt(Position position) {
+        return prizes.get(position.value());
     }
 
     public int count() {

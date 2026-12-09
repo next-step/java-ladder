@@ -18,8 +18,10 @@ public class GameResult {
 
     private static Map<Name, Prize> zip(Participants participants, EndPositions endPositions, Prizes prizes) {
         Map<Name, Prize> result = new LinkedHashMap<>();
-        for (int position = 0; position < participants.count(); position++) {
-            result.put(participants.nameAt(position), prizes.prizeAt(endPositions.positionAt(position)));
+        for (int value = 0; value < participants.count(); value++) {
+            Position startPosition = new Position(value);
+            result.put(participants.nameAt(startPosition),
+                    prizes.prizeAt(endPositions.positionAt(startPosition)));
         }
         return result;
     }

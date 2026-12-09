@@ -32,7 +32,7 @@ class PrizesTest {
     void prizeAt() {
         Prizes prizes = new Prizes("꽝,5000,3000");
 
-        assertThat(prizes.prizeAt(1)).isEqualTo(new Prize("5000"));
+        assertThat(prizes.prizeAt(new Position(1))).isEqualTo(new Prize("5000"));
     }
 
     @Test

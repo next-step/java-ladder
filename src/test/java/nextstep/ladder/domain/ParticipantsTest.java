@@ -55,6 +55,6 @@ class ParticipantsTest {
     void nameAt() {
         Participants participants = new Participants("pobi,honux,crong,jk");
 
-        assertThat(participants.nameAt(2)).isEqualTo(new Name("crong"));
+        assertThat(participants.nameAt(new Position(2))).isEqualTo(new Name("crong"));
     }
 }

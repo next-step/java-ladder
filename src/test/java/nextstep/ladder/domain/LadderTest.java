@@ -39,7 +39,7 @@ class LadderTest {
                 new Line(true, false, true),
                 new Line(false, true, false));
 
-        assertThat(ladder.climb(startPosition)).isEqualTo(expectedPosition);
+        assertThat(ladder.climb(new Position(startPosition))).isEqualTo(new Position(expectedPosition));
     }
 
     @Test

@@ -52,7 +52,7 @@ class LineTest {
     void moveLeft() {
         Line line = new Line(true);
 
-        assertThat(line.move(1)).isEqualTo(0);
+        assertThat(line.move(new Position(1))).isEqualTo(new Position(0));
     }
 
     @Test
@@ -60,7 +60,7 @@ class LineTest {
     void moveRight() {
         Line line = new Line(true);
 
-        assertThat(line.move(0)).isEqualTo(1);
+        assertThat(line.move(new Position(0))).isEqualTo(new Position(1));
     }
 
     @Test
@@ -68,6 +68,6 @@ class LineTest {
     void stay() {
         Line line = new Line(false, true);
 
-        assertThat(line.move(0)).isEqualTo(0);
+        assertThat(line.move(new Position(0))).isEqualTo(new Position(0));
     }
 }

@@ -7,6 +7,7 @@ import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Line;
 import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Participants;
+import nextstep.ladder.domain.Position;
 import nextstep.ladder.domain.Prize;
 import nextstep.ladder.domain.Prizes;
 
@@ -48,7 +49,8 @@ public class ResultView {
 
     private static void printPrizes(Prizes prizes) {
         String formattedPrizes = IntStream.range(0, prizes.count())
-                .mapToObj(prizes::prizeAt)
+                .mapToObj(Position::new)
+                .map(prizes::prizeAt)
                 .map(ResultView::formatPrize)
                 .collect(Collectors.joining());
         System.out.println(formattedPrizes);
