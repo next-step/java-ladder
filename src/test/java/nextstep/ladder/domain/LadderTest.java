@@ -10,9 +10,9 @@ class LadderTest {
     @Test
     @DisplayName("높이만큼의 Line을 가진 사다리를 생성한다")
     void create() {
-        Participants participants = Participants.from("pobi,honux,crong,jk");
+        Participants participants = new Participants("pobi,honux,crong,jk");
 
-        Ladder ladder = Ladder.of(new Height(3), participants, () -> true);
+        Ladder ladder = new Ladder(new Height(3), participants, () -> true);
 
         Line expectedLine = new Line(true, false, true);
         assertThat(ladder).isEqualTo(new Ladder(expectedLine, expectedLine, expectedLine));

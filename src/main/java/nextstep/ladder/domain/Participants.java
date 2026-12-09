@@ -20,17 +20,16 @@ public class Participants {
         this(List.of(names));
     }
 
+    public Participants(String commaSeparatedNames) {
+        this(Arrays.stream(commaSeparatedNames.split(NAME_DELIMITER))
+                .map(Name::new)
+                .toList());
+    }
+
     private void validateMinimumCount(List<Name> names) {
         if (names.size() < MINIMUM_COUNT) {
             throw new IllegalArgumentException("참여자는 최소 " + MINIMUM_COUNT + "명 이상이어야 합니다.");
         }
-    }
-
-    public static Participants from(String commaSeparatedNames) {
-        List<Name> names = Arrays.stream(commaSeparatedNames.split(NAME_DELIMITER))
-                .map(Name::new)
-                .toList();
-        return new Participants(names);
     }
 
     public int count() {

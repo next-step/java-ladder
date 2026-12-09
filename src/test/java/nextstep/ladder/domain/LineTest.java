@@ -11,7 +11,7 @@ class LineTest {
     @Test
     @DisplayName("참여자 수보다 1 적은 지점을 가진 한 층을 생성한다")
     void createWithGenerator() {
-        Line line = Line.of(4, () -> false);
+        Line line = new Line(4, () -> false);
 
         assertThat(line).isEqualTo(new Line(false, false, false));
     }
@@ -19,7 +19,7 @@ class LineTest {
     @Test
     @DisplayName("최소 참여자 2명이면 지점 1개를 가진 한 층을 생성한다")
     void createWithMinimumParticipants() {
-        Line line = Line.of(2, () -> true);
+        Line line = new Line(2, () -> true);
 
         assertThat(line).isEqualTo(new Line(true));
     }
@@ -27,7 +27,7 @@ class LineTest {
     @Test
     @DisplayName("직전 지점에 가로 라인이 있으면 현재 지점에는 라인을 놓지 않는다")
     void createWithoutOverlap() {
-        Line line = Line.of(4, () -> true);
+        Line line = new Line(4, () -> true);
 
         assertThat(line).isEqualTo(new Line(true, false, true));
     }

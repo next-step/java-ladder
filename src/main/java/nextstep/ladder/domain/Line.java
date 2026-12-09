@@ -26,16 +26,20 @@ public class Line {
         }
     }
 
-    public static Line of(Participants participants, LineGenerator lineGenerator) {
-        return of(participants.count(), lineGenerator);
+    public Line(Participants participants, LineGenerator lineGenerator) {
+        this(participants.count(), lineGenerator);
     }
 
-    public static Line of(int participantCount, LineGenerator lineGenerator) {
+    public Line(int participantCount, LineGenerator lineGenerator) {
+        this(generatePoints(participantCount, lineGenerator));
+    }
+
+    private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {
         List<Boolean> points = new ArrayList<>();
         for (int point = 0; point < participantCount - 1; point++) {
             points.add(nextPoint(points, lineGenerator));
         }
-        return new Line(points);
+        return points;
     }
 
     private static boolean nextPoint(List<Boolean> points, LineGenerator lineGenerator) {

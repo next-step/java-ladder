@@ -15,8 +15,8 @@ public class Ladder {
         this(List.of(lines));
     }
 
-    public static Ladder of(Height height, Participants participants, LineGenerator lineGenerator) {
-        return new Ladder(height.generateLines(() -> Line.of(participants, lineGenerator)));
+    public Ladder(Height height, Participants participants, LineGenerator lineGenerator) {
+        this(height.generateLines(() -> new Line(participants, lineGenerator)));
     }
 
     public List<Line> lines() {
