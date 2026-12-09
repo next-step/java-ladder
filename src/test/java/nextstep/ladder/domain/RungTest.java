@@ -42,4 +42,11 @@ class RungTest {
 
         assertThat(next).isSameAs(Rung.DISCONNECTED);
     }
+
+    @Test
+    @DisplayName("비연결 다음 Rung은 strategy가 정한다")
+    void 비연결_다음_Rung은_strategy가_정한다() {
+        assertThat(Rung.DISCONNECTED.next(() -> Rung.CONNECTED)).isSameAs(Rung.CONNECTED);
+        assertThat(Rung.DISCONNECTED.next(() -> Rung.DISCONNECTED)).isSameAs(Rung.DISCONNECTED);
+    }
 }

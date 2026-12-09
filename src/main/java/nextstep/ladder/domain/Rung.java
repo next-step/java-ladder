@@ -12,7 +12,10 @@ public class Rung {
     }
 
     public Rung next(RungStrategy strategy) {
-        return DISCONNECTED;
+        if (connected) {
+            return DISCONNECTED;
+        }
+        return strategy.rung();
     }
 
     public void draw(LadderCanvas canvas) {

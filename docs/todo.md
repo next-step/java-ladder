@@ -26,7 +26,7 @@
 - [x] 연결이면 canvas에 연결을 그린다 (`draw`)
 - [x] 비연결이면 canvas에 비연결을 그린다 (`draw`)
 - [x] 연결 다음 Rung은 비연결이다 (`next`)
-- [ ] 비연결 다음 Rung은 strategy가 정한다 (`next`)
+- [x] 비연결 다음 Rung은 strategy가 정한다 (`next`)
 
 ## RungStrategy
 - [ ] 고정 strategy는 정해진 Rung을 돌려준다 (테스트용 구현)
