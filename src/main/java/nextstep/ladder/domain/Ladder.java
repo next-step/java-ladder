@@ -19,6 +19,14 @@ public class Ladder {
         this.lines = List.copyOf(lines);
     }
 
+    public int climb(int startPosition) {
+        int position = startPosition;
+        for (Line line : lines) {
+            position = line.move(position);
+        }
+        return position;
+    }
+
     public List<Line> lines() {
         return lines;
     }
