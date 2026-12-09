@@ -22,4 +22,11 @@ class PersonNameTest {
         assertThatThrownBy(() -> new PersonName("crong1"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("빈 이름은 만들 수 없다")
+    void 빈_이름은_만들_수_없다() {
+        assertThatThrownBy(() -> new PersonName(""))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
