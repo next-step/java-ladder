@@ -36,6 +36,10 @@ public class Participants {
         return names.size();
     }
 
+    public Name nameAt(int position) {
+        return names.get(position);
+    }
+
     public List<Name> names() {
         return names;
     }

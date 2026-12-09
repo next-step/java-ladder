@@ -49,4 +49,12 @@ class ParticipantsTest {
 
         assertThat(participants.count()).isEqualTo(4);
     }
+
+    @Test
+    @DisplayName("위치의 참여자 이름을 제공한다")
+    void nameAt() {
+        Participants participants = new Participants("pobi,honux,crong,jk");
+
+        assertThat(participants.nameAt(2)).isEqualTo(new Name("crong"));
+    }
 }
