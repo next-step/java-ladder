@@ -1,8 +1,10 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -35,5 +37,13 @@ class HeightTest {
     void 숫자가_아닌_문자열은_만들_수_없다() {
         assertThatThrownBy(() -> new Height("abc"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("높이만큼 반복해 값을 만든다")
+    void 높이만큼_반복해_값을_만든다() {
+        List<String> copies = new Height(3).copies(() -> "x");
+
+        assertThat(copies).containsExactly("x", "x", "x");
     }
 }

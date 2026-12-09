@@ -1,5 +1,9 @@
 package nextstep.ladder.domain;
 
+import java.util.List;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+
 public class Height {
 
     private static final int MINIMUM = 1;
@@ -15,5 +19,11 @@ public class Height {
             throw new IllegalArgumentException("높이는 " + MINIMUM + " 이상이어야 합니다.");
         }
         this.value = value;
+    }
+
+    public <T> List<T> copies(Supplier<T> supplier) {
+        return Stream.generate(supplier)
+                .limit(value)
+                .toList();
     }
 }
