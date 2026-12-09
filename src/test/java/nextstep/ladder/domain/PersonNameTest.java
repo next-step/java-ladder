@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,5 +14,12 @@ class PersonNameTest {
         assertThatCode(() -> new PersonName("a")).doesNotThrowAnyException();
         assertThatCode(() -> new PersonName("pobi")).doesNotThrowAnyException();
         assertThatCode(() -> new PersonName("honux")).doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("5글자를 넘는 이름은 만들 수 없다")
+    void 다섯글자를_넘는_이름은_만들_수_없다() {
+        assertThatThrownBy(() -> new PersonName("crong1"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
