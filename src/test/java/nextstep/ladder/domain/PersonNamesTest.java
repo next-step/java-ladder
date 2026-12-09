@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -20,5 +21,12 @@ class PersonNamesTest {
     @DisplayName("쉼표로 구분된 문자열로 만들 수 있다")
     void 쉼표로_구분된_문자열로_만들_수_있다() {
         assertThatCode(() -> new PersonNames("pobi,honux,crong,jk")).doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("문자열 속 이름이 5글자를 넘으면 만들 수 없다")
+    void 문자열_속_이름이_다섯글자를_넘으면_만들_수_없다() {
+        assertThatThrownBy(() -> new PersonNames("pobi,crong1,jk"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
