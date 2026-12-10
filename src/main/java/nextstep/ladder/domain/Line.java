@@ -2,14 +2,25 @@ package nextstep.ladder.domain;
 
 import java.util.List;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class Line {
 
     private final List<Rung> values;
 
+    public Line(int width, RungStrategy strategy) {
+        this(rungs(width, strategy));
+    }
+
     public Line(List<Rung> values) {
         validate(values);
         this.values = List.copyOf(values);
+    }
+
+    private static List<Rung> rungs(int width, RungStrategy strategy) {
+        return Stream.iterate(strategy.rung(), rung -> rung.next(strategy))
+                .limit(width)
+                .toList();
     }
 
     private static void validate(List<Rung> values) {

@@ -25,4 +25,11 @@ class LineTest {
         assertThatThrownBy(() -> new Line(rungs))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("폭과 strategy로 만들 수 있다")
+    void 폭과_strategy로_만들_수_있다() {
+        assertThatCode(() -> new Line(5, new FixedRungStrategy(Rung.DISCONNECTED)))
+                .doesNotThrowAnyException();
+    }
 }
