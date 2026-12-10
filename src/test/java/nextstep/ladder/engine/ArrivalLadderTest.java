@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -30,5 +32,24 @@ public class ArrivalLadderTest {
         assertThatThrownBy(() -> ladder.move(position))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessageContaining("위치는 0 이상 3 미만");
+    }
+
+    @DisplayName("같은 줄로 만든 ArrivalLadder는 같다. (요구사항 예시 줄 두 번 → equals, hashCode 같음)")
+    @Test
+    public void test_3() {
+        ArrivalLadder ladder = new ArrivalLadder(requirementExampleLines());
+        ArrivalLadder sameLadder = new ArrivalLadder(requirementExampleLines());
+
+        assertThat(ladder).isEqualTo(sameLadder);
+        assertThat(ladder).hasSameHashCodeAs(sameLadder);
+    }
+
+    private List<Line> requirementExampleLines() {
+        return List.of(
+                new Line(true, false, true),
+                new Line(false, true, false),
+                new Line(true, false, false),
+                new Line(false, true, false),
+                new Line(true, false, true));
     }
 }

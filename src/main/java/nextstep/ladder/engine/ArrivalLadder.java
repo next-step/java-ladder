@@ -2,6 +2,7 @@ package nextstep.ladder.engine;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ArrivalLadder implements Ladder {
 
@@ -36,18 +37,28 @@ public class ArrivalLadder implements Ladder {
 
     @Override
     public int move(int start) {
-        validatePosition(start);
+        PositionRange.validate(start, width());
         return arrivals.get(start);
-    }
-
-    private void validatePosition(int position) {
-        if (position < 0 || width() <= position) {
-            throw new RuntimeException("위치는 0 이상 " + width() + " 미만이어야 합니다.");
-        }
     }
 
     @Override
     public List<List<Boolean>> toBridges() {
         return lineLadder.toBridges();
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof ArrivalLadder otherLadder)) {
+            return false;
+        }
+        return lineLadder.equals(otherLadder.lineLadder);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(lineLadder);
     }
 }

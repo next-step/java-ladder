@@ -69,6 +69,7 @@ classDiagram
         class Height
         class LineStrategy
         class RandomLineStrategy
+        class PositionRange
     }
     LadderGame --> Participants
     LadderGame --> Ladder
@@ -86,6 +87,8 @@ classDiagram
     LadderResult --> Name
     LadderResult --> Prize
     LineLadder --> Line
+    Line ..> PositionRange
+    ArrivalLadder ..> PositionRange
     Line --> Point
     Point --> Direction
     LineLadder ..> Height
@@ -134,6 +137,10 @@ classDiagram
         -Map~Name, Prize~ results
         +prizeOf(Name) Prize
         +toStrings() Map~String, String~
+    }
+    class PositionRange {
+        <<package-private>>
+        +validate(int, int)$
     }
 ```
 
@@ -195,6 +202,7 @@ classDiagram
 | Q39 | `LadderGame`이 `new LineLadder(...)`(원시값 부 생성자)와 `Height`에 의존 → "엔진 바깥은 인터페이스에만 의존" 위반 | `LadderFactory.create(int width)`. 높이·전략·구현은 Application이 람다로 넣음. `LadderGame`은 `Ladder`, `LadderFactory`만 앎. 원시값 부 생성자는 `(String names, String prizes, LadderFactory)`로 바꿈(Q27 유지) |
 | Q40 | 코드 점검: `LadderGame.play()`가 `participants.size()`, `nameAt()`, `prizeAt()`으로 꺼내서 짝을 지음 (Tell, Don't Ask) | 이름·실행 결과를 가진 `Participants`가 `match(Ladder)`로 `LadderResult`를 만듦. `Participants`는 engine 인터페이스 `Ladder`만 앎(Q39 범위 안). `play()`는 `participants.match(ladder)`. `Participants.nameAt`, `prizeAt`은 없앰 |
 | Q41 | 코드 점검: `LadderResult.toMap()`이 내부 `Map<Name, Prize>`를 그대로 내보냄 (getter) | `toStrings()`가 `Map<String, String>`(참여자 순서)으로 바꿔 줌. 다른 도메인의 `toStrings()`, `toNames()`와 같은 모양. 한 사람 조회 `prizeOf(Name)`은 그대로 |
+| Q42 | 코드 점검: `ArrivalLadder`에 `equals/hashCode`가 없고, 위치 범위 검증 코드·메시지가 `Line`과 중복 | `ArrivalLadder`도 감싼 `LineLadder`로 `equals/hashCode`. 범위 검증은 engine 안의 package-private 클래스 하나로 모아 둘이 같이 씀 |
 
 ## 열린 질문
 - 없음

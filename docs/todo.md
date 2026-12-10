@@ -55,8 +55,8 @@
 - [x] 참여자가 사다리를 받아 이름별 실행 결과를 만든다. (pobi,honux,crong,jk 와 꽝,5000,꽝,3000, 요구사항 예시 사다리 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000) (Q40)
 - [x] `LadderGame.play()`는 참여자에게 맡기고, `Participants`는 위치로 이름·실행 결과를 꺼내 주지 않는다. (`nameAt`, `prizeAt` 제거) (리팩토링)
 - [x] 전체 결과를 이름·실행 결과 문자열로 바꾼다. 참여자 순서를 지킨다. (pobi : 꽝, honux : 3000 → {"pobi"="꽝", "honux"="3000"}) `toMap()`은 없앤다 (Q41)
-- [ ] 같은 줄로 만든 `ArrivalLadder`는 같다. (요구사항 예시 줄 두 번 → equals, hashCode 같음) (Q42)
-- [ ] 위치 범위 검증을 `Line`과 `ArrivalLadder`가 한 곳의 코드로 같이 쓴다. 기존 범위 테스트는 그대로 통과한다. (리팩토링, Q42)
+- [x] 같은 줄로 만든 `ArrivalLadder`는 같다. (요구사항 예시 줄 두 번 → equals, hashCode 같음) (Q42)
+- [x] 위치 범위 검증을 `Line`과 `ArrivalLadder`가 한 곳의 코드로 같이 쓴다. 기존 범위 테스트는 그대로 통과한다. (리팩토링, Q42)
 - [ ] 이름·실행 결과 칸 너비를 가로 라인(`BRIDGE`) 길이에서 정한다. 출력은 그대로다. (실행 확인)
 
 ## 2단계 (완료)
