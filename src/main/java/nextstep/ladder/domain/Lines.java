@@ -14,4 +14,8 @@ public class Lines {
     public Lines(List<Line> values) {
         this.values = List.copyOf(values);
     }
+
+    public void draw(LadderCanvas canvas) {
+        values.forEach(value -> value.draw(canvas));
+    }
 }

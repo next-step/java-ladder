@@ -42,7 +42,7 @@
 ## Lines
 - [x] Line 목록으로 만들 수 있다
 - [x] 높이와 Line 공급으로 만들 수 있다 (부생성자)
-- [ ] 높이만큼의 Line을 순서대로 그린다 (`draw`)
+- [x] 높이만큼의 Line을 순서대로 그린다 (`draw`)
 
 ## PersonNames와 Line
 - [ ] 인원 수에 맞는 폭의 Line을 만든다 (`line`)

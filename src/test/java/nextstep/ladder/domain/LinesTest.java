@@ -1,5 +1,6 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
 import java.util.List;
@@ -26,5 +27,20 @@ class LinesTest {
 
         assertThatCode(() -> new Lines(height, () -> new Line(List.of(Rung.CONNECTED))))
                 .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("높이만큼의 Line을 순서대로 그린다")
+    void 높이만큼의_Line을_순서대로_그린다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+        Lines lines = new Lines(List.of(
+                new Line(List.of(Rung.CONNECTED)),
+                new Line(List.of(Rung.DISCONNECTED))
+        ));
+
+        lines.draw(canvas);
+
+        assertThat(canvas.result())
+                .isEqualTo("startLine,connected,endLine,startLine,disconnected,endLine");
     }
 }
