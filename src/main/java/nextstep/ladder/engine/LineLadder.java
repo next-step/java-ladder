@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-public class LineLadder {
+public class LineLadder implements Ladder {
 
     private static final int SAME_WIDTH = 1;
 
@@ -42,11 +42,13 @@ public class LineLadder {
                 .toList();
     }
 
+    @Override
     public int width() {
         Line firstLine = lines.getFirst();
         return firstLine.width();
     }
 
+    @Override
     public int move(int start) {
         int position = start;
         for (Line line : lines) {
@@ -55,6 +57,7 @@ public class LineLadder {
         return position;
     }
 
+    @Override
     public List<List<Boolean>> toBridges() {
         return lines.stream()
                 .map(Line::toBridges)

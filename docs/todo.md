@@ -25,9 +25,9 @@
 
 ## Ladder
 > 엔진 기능을 정한 인터페이스(`width`, `move`, `toBridges`). `LineLadder`가 구현한다. 공통 테스트 `LadderTest`는 `@ParameterizedTest`로 구현 목록을 받아 같은 검증을 돌린다. 이 묶음에서는 `LineLadder` 하나로 시작한다 (Q31, Q37)
-- [ ] 사다리 폭(기둥 수)을 알려 준다. (요구사항 예시 사다리 → 4)
-- [ ] 시작 위치에서 끝까지 타고 도착 위치를 알려 준다. (요구사항 예시 사다리: 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1)
-- [ ] 줄마다 가로 라인 여부를 알려 준다. (요구사항 예시 사다리 → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]])
+- [x] 사다리 폭(기둥 수)을 알려 준다. (요구사항 예시 사다리 → 4)
+- [x] 시작 위치에서 끝까지 타고 도착 위치를 알려 준다. (요구사항 예시 사다리: 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1)
+- [x] 줄마다 가로 라인 여부를 알려 준다. (요구사항 예시 사다리 → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]])
 
 ## ArrivalLadder
 > 두 번째 구현. `LineLadder`를 감싸고, 만들 때 시작 위치마다 도착 위치를 계산해 두어 `move`는 꺼내기만 한다. 그림·폭·생성 검증은 감싼 `LineLadder`에 맡긴다 (Q32, Q36)
