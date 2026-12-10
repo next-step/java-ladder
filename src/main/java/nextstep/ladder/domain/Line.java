@@ -9,13 +9,21 @@ public class Line {
 
     private final List<Boolean> points;
 
-    public Line(List<Boolean> points) {
-        validateNoOverlap(points);
-        this.points = List.copyOf(points);
+    public Line(Participants participants, LineGenerator lineGenerator) {
+        this(participants.count(), lineGenerator);
+    }
+
+    public Line(int participantCount, LineGenerator lineGenerator) {
+        this(generatePoints(participantCount, lineGenerator));
     }
 
     public Line(Boolean... points) {
         this(List.of(points));
+    }
+
+    public Line(List<Boolean> points) {
+        validateNoOverlap(points);
+        this.points = List.copyOf(points);
     }
 
     private void validateNoOverlap(List<Boolean> points) {
@@ -26,16 +34,12 @@ public class Line {
         }
     }
 
-    public static Line of(Participants participants, LineGenerator lineGenerator) {
-        return of(participants.count(), lineGenerator);
-    }
-
-    public static Line of(int participantCount, LineGenerator lineGenerator) {
+    private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {
         List<Boolean> points = new ArrayList<>();
         for (int point = 0; point < participantCount - 1; point++) {
             points.add(nextPoint(points, lineGenerator));
         }
-        return new Line(points);
+        return points;
     }
 
     private static boolean nextPoint(List<Boolean> points, LineGenerator lineGenerator) {
@@ -50,6 +54,31 @@ public class Line {
             return false;
         }
         return points.get(points.size() - 1);
+    }
+
+    public Position move(Position position) {
+        if (hasLeftLine(position)) {
+            return position.left();
+        }
+        if (hasRightLine(position)) {
+            return position.right();
+        }
+        return position;
+    }
+
+    private boolean hasLeftLine(Position position) {
+        return hasLineAt(position.value() - 1);
+    }
+
+    private boolean hasRightLine(Position position) {
+        return hasLineAt(position.value());
+    }
+
+    private boolean hasLineAt(int point) {
+        if (point < 0 || point >= points.size()) {
+            return false;
+        }
+        return points.get(point);
     }
 
     public List<Boolean> points() {
