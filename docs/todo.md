@@ -33,7 +33,7 @@
 - [x] 무작위 strategy는 연결 또는 비연결 Rung을 돌려준다
 
 ## Line
-- [ ] Rung 목록으로 만들 수 있다
+- [x] Rung 목록으로 만들 수 있다
 - [ ] 연결된 Rung이 연속되면 만들 수 없다
 - [ ] 폭과 strategy로 만들 수 있다 (부생성자)
 - [ ] 폭과 strategy로 만든 Line은 연결이 연속되지 않는다
