@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -30,6 +31,15 @@ class LineTest {
     @DisplayName("폭과 strategy로 만들 수 있다")
     void 폭과_strategy로_만들_수_있다() {
         assertThatCode(() -> new Line(5, new FixedRungStrategy(Rung.DISCONNECTED)))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("폭과 strategy로 만든 Line은 연결이 연속되지 않는다")
+    void 폭과_strategy로_만든_Line은_연결이_연속되지_않는다() {
+        RungStrategy strategy = new RandomRungStrategy();
+
+        assertThatCode(() -> IntStream.range(0, 100).forEach(i -> new Line(10, strategy)))
                 .doesNotThrowAnyException();
     }
 }
