@@ -1,0 +1,21 @@
+package nextstep.ladder.domain;
+
+import static org.assertj.core.api.Assertions.assertThatCode;
+
+import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+class LinesTest {
+
+    @Test
+    @DisplayName("Line 목록으로 만들 수 있다")
+    void Line_목록으로_만들_수_있다() {
+        List<Line> lines = List.of(
+                new Line(List.of(Rung.CONNECTED)),
+                new Line(List.of(Rung.DISCONNECTED))
+        );
+
+        assertThatCode(() -> new Lines(lines)).doesNotThrowAnyException();
+    }
+}
