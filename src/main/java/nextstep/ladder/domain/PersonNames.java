@@ -17,6 +17,10 @@ public class PersonNames {
         this.values = List.copyOf(values);
     }
 
+    public Line line(RungStrategy strategy) {
+        return new Line(values.size() - 1, strategy);
+    }
+
     public void draw(LadderCanvas canvas) {
         values.forEach(value -> value.draw(canvas));
         canvas.endLine();

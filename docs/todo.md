@@ -45,7 +45,7 @@
 - [x] 높이만큼의 Line을 순서대로 그린다 (`draw`)
 
 ## PersonNames와 Line
-- [ ] 인원 수에 맞는 폭의 Line을 만든다 (`line`)
+- [x] 인원 수에 맞는 폭의 Line을 만든다 (`line`)
 
 ## Ladder
 - [ ] 이름 목록과 Lines로 만들 수 있다

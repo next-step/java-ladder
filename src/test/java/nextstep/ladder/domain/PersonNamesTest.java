@@ -40,4 +40,17 @@ class PersonNamesTest {
 
         assertThat(canvas.result()).isEqualTo("pobi,honux,crong,jk,endLine");
     }
+
+    @Test
+    @DisplayName("인원 수에 맞는 폭의 Line을 만든다")
+    void 인원_수에_맞는_폭의_Line을_만든다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+        PersonNames names = new PersonNames("pobi,honux,crong,jk");
+
+        Line line = names.line(new FixedRungStrategy(Rung.DISCONNECTED));
+        line.draw(canvas);
+
+        assertThat(canvas.result())
+                .isEqualTo("startLine,disconnected,disconnected,disconnected,endLine");
+    }
 }
