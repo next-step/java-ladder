@@ -47,8 +47,8 @@
 - [x] `LadderGame`은 engine 구현 클래스와 `Height`, `LineStrategy`를 import하지 않는다. (domain의 import 검색 → engine은 `Ladder`, `LadderFactory`만) (리팩토링)
 
 ## UI / Application
-- [ ] 높이를 입력받아 `ArrivalLadder`를 만드는 `LadderFactory` 람다를 `LadderGame`에 넣는다. 실행 결과는 2단계와 같다. (실행 확인) (Q38)
-- [ ] 잘못된 이름·실행 결과·높이·조회 입력은 2단계처럼 `[ERROR] 메시지`를 출력하고 다시 묻는다. (실행 확인)
+- [x] 높이를 입력받아 `ArrivalLadder`를 만드는 `LadderFactory` 람다를 `LadderGame`에 넣는다. 실행 결과는 2단계와 같다. (실행 확인) (Q38)
+- [x] 잘못된 이름·실행 결과·높이·조회 입력은 2단계처럼 `[ERROR] 메시지`를 출력하고 다시 묻는다. (실행 확인)
 
 ## 2단계 (완료)
 <details>
