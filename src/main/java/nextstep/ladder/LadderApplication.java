@@ -38,7 +38,7 @@ public class LadderApplication {
     }
 
     private static List<PlayerResult> toPlayerResults(LadderResult ladderResult) {
-        return ladderResult.toMap()
+        return ladderResult.toStrings()
                 .entrySet()
                 .stream()
                 .map(entry -> new PlayerResult(entry.getKey(), entry.getValue()))

@@ -3,9 +3,7 @@ package nextstep.ladder.domain;
 import nextstep.ladder.engine.Ladder;
 import nextstep.ladder.engine.LadderFactory;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class LadderGame {
 
@@ -45,11 +43,6 @@ public class LadderGame {
     }
 
     public LadderResult play() {
-        Map<Name, Prize> results = new LinkedHashMap<>();
-        for (int start = 0; start < participants.size(); start++) {
-            int end = ladder.move(start);
-            results.put(participants.nameAt(start), participants.prizeAt(end));
-        }
-        return new LadderResult(results);
+        return participants.match(ladder);
     }
 }

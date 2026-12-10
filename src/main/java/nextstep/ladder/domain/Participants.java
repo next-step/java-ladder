@@ -1,6 +1,10 @@
 package nextstep.ladder.domain;
 
+import nextstep.ladder.engine.Ladder;
+
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Participants {
 
@@ -27,12 +31,13 @@ public class Participants {
         return names.size();
     }
 
-    public Name nameAt(int position) {
-        return names.nameAt(position);
-    }
-
-    public Prize prizeAt(int position) {
-        return prizes.prizeAt(position);
+    public LadderResult match(Ladder ladder) {
+        Map<Name, Prize> results = new LinkedHashMap<>();
+        for (int start = 0; start < size(); start++) {
+            int end = ladder.move(start);
+            results.put(names.nameAt(start), prizes.prizeAt(end));
+        }
+        return new LadderResult(results);
     }
 
     public List<String> toNames() {

@@ -64,8 +64,8 @@ public class LadderGameTest {
 
         LadderResult ladderResult = ladderGame.play();
 
-        assertThat(ladderResult.toMap())
-                .containsExactly(entry(new Name("pobi"), new Prize("5000")), entry(new Name("jk"), new Prize("꽝")));
+        assertThat(ladderResult.toStrings())
+                .containsExactly(entry("pobi", "5000"), entry("jk", "꽝"));
     }
 
     @DisplayName("요구사항 예시 사다리를 타면 예시와 같은 결과가 나온다. (pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)")
@@ -82,11 +82,11 @@ public class LadderGameTest {
 
         LadderResult ladderResult = ladderGame.play();
 
-        assertThat(ladderResult.toMap()).containsExactly(
-                entry(new Name("pobi"), new Prize("꽝")),
-                entry(new Name("honux"), new Prize("3000")),
-                entry(new Name("crong"), new Prize("꽝")),
-                entry(new Name("jk"), new Prize("5000")));
+        assertThat(ladderResult.toStrings()).containsExactly(
+                entry("pobi", "꽝"),
+                entry("honux", "3000"),
+                entry("crong", "꽝"),
+                entry("jk", "5000"));
     }
 
     @DisplayName("어느 구현으로 만들어도 같은 결과가 나온다. (요구사항 예시 사다리를 ArrivalLadder로 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)")
@@ -103,10 +103,10 @@ public class LadderGameTest {
 
         LadderResult ladderResult = ladderGame.play();
 
-        assertThat(ladderResult.toMap()).containsExactly(
-                entry(new Name("pobi"), new Prize("꽝")),
-                entry(new Name("honux"), new Prize("3000")),
-                entry(new Name("crong"), new Prize("꽝")),
-                entry(new Name("jk"), new Prize("5000")));
+        assertThat(ladderResult.toStrings()).containsExactly(
+                entry("pobi", "꽝"),
+                entry("honux", "3000"),
+                entry("crong", "꽝"),
+                entry("jk", "5000"));
     }
 }

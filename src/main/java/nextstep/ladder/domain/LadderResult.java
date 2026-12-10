@@ -17,8 +17,12 @@ public class LadderResult {
         return results.get(name);
     }
 
-    public Map<Name, Prize> toMap() {
-        return results;
+    public Map<String, String> toStrings() {
+        Map<String, String> strings = new LinkedHashMap<>();
+        for (Map.Entry<Name, Prize> result : results.entrySet()) {
+            strings.put(result.getKey().toString(), result.getValue().toString());
+        }
+        return strings;
     }
 
     private void validateParticipant(Name name) {

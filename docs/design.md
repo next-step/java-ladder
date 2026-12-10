@@ -21,7 +21,7 @@
 | 4 | `LadderGame` | 이 시작 위치에서 타면 어디로 가? | **`Ladder`** | **`ladder.move(start)`** → 도착 위치 | 엔진은 위치만 앎. 이름·실행 결과로 바꾸는 건 `LadderGame`(엔진 바깥) |
 | 4-1 | `LineLadder` (구현 1) | 한 줄씩 내려가 | `Line` | `line.move(position)` | 2단계와 같음. 물을 때마다 줄을 따라 내려감 |
 | 4-2 | **`ArrivalLadder`** (구현 2) | 미리 계산한 도착 위치를 꺼내 | 자기 자신 | **`arrivals.get(start)`** | 만들 때 시작 위치마다 한 번 계산해 둠(Q32) |
-| 5 | `LadderGame` | 시작 위치의 이름 / 도착 위치의 실행 결과를 줘 | `Participants` | `participants.nameAt(start)`, `prizeAt(end)` | 2단계와 같음 |
+| 5 | `LadderGame` | 사다리를 타서 이름별 실행 결과를 만들어 | `Participants` | **`participants.match(ladder)`** | 이름·실행 결과를 가진 쪽이 짝을 지음(Q40) |
 
 ### In → Out (입력값에서 출발)
 | 순서 | 입력 / 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 지키는 규칙 |
@@ -73,7 +73,8 @@ classDiagram
     LadderGame --> Participants
     LadderGame --> Ladder
     LadderGame ..> LadderFactory : 만든다
-    LadderGame ..> LadderResult : 만든다
+    Participants ..> Ladder : 탄다
+    Participants ..> LadderResult : 만든다
     LadderFactory ..> Ladder : 만든다
     Ladder <|.. LineLadder
     Ladder <|.. ArrivalLadder
@@ -121,9 +122,22 @@ classDiagram
         +toBridges() List~List~Boolean~~
         +play() LadderResult
     }
+    class Participants {
+        -Names names
+        -Prizes prizes
+        +size() int
+        +match(Ladder) LadderResult
+        +toNames() List~String~
+        +toPrizes() List~String~
+    }
+    class LadderResult {
+        -Map~Name, Prize~ results
+        +prizeOf(Name) Prize
+        +toStrings() Map~String, String~
+    }
 ```
 
-다이어그램에 없는 `Name`, `Names`, `Prize`, `Prizes`, `Participants`, `LadderResult`, `Line`, `Point`, `Direction`, `Height`의 필드·메서드는 2단계와 같다.
+다이어그램에 없는 `Name`, `Names`, `Prize`, `Prizes`, `Line`, `Point`, `Direction`, `Height`의 필드·메서드는 2단계와 같다.
 
 ## 구현 순서
 기능은 그대로 두고 옮기고 끼워 넣는다. 매 단계 기존 테스트가 모두 통과해야 한다.
@@ -179,6 +193,8 @@ classDiagram
 | Q37 | 공통 테스트가 검증할 범위? | `width`, `move`, `toBridges`만 `LadderTest`에서 두 구현으로 검증. 생성 검증(빈 사다리, 줄마다 폭 다름)은 `LineLadderTest`에 둠 |
 | Q38 | 실행(Application)에서 쓸 구현? | `ArrivalLadder`. 테스트는 주로 `LineLadder`를 람다로 넘김 |
 | Q39 | `LadderGame`이 `new LineLadder(...)`(원시값 부 생성자)와 `Height`에 의존 → "엔진 바깥은 인터페이스에만 의존" 위반 | `LadderFactory.create(int width)`. 높이·전략·구현은 Application이 람다로 넣음. `LadderGame`은 `Ladder`, `LadderFactory`만 앎. 원시값 부 생성자는 `(String names, String prizes, LadderFactory)`로 바꿈(Q27 유지) |
+| Q40 | 코드 점검: `LadderGame.play()`가 `participants.size()`, `nameAt()`, `prizeAt()`으로 꺼내서 짝을 지음 (Tell, Don't Ask) | 이름·실행 결과를 가진 `Participants`가 `match(Ladder)`로 `LadderResult`를 만듦. `Participants`는 engine 인터페이스 `Ladder`만 앎(Q39 범위 안). `play()`는 `participants.match(ladder)`. `Participants.nameAt`, `prizeAt`은 없앰 |
+| Q41 | 코드 점검: `LadderResult.toMap()`이 내부 `Map<Name, Prize>`를 그대로 내보냄 (getter) | `toStrings()`가 `Map<String, String>`(참여자 순서)으로 바꿔 줌. 다른 도메인의 `toStrings()`, `toNames()`와 같은 모양. 한 사람 조회 `prizeOf(Name)`은 그대로 |
 
 ## 열린 질문
 - 없음

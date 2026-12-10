@@ -29,13 +29,13 @@ public class LadderResultTest {
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("전체 결과를 참여자 순서대로 알려 준다. (pobi→꽝, honux→3000 → {pobi=꽝, honux=3000})")
+    @DisplayName("전체 결과를 이름·실행 결과 문자열로 바꾼다. 참여자 순서를 지킨다. (pobi : 꽝, honux : 3000 → {\"pobi\"=\"꽝\", \"honux\"=\"3000\"})")
     @Test
     public void test_3() {
         LadderResult ladderResult = new LadderResult(pobiAndHonux());
 
-        assertThat(ladderResult.toMap())
-                .containsExactly(entry(new Name("pobi"), new Prize("꽝")), entry(new Name("honux"), new Prize("3000")));
+        assertThat(ladderResult.toStrings())
+                .containsExactly(entry("pobi", "꽝"), entry("honux", "3000"));
     }
 
     private Map<Name, Prize> pobiAndHonux() {
