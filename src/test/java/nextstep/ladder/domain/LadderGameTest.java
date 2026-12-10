@@ -93,12 +93,12 @@ public class LadderGameTest {
     @Test
     public void test_8() {
         Participants participants = new Participants("pobi,honux,crong,jk", "꽝,5000,꽝,3000");
-        ArrivalLadder ladder = new ArrivalLadder(List.of(
+        ArrivalLadder ladder = new ArrivalLadder(new LineLadder(List.of(
                 new Line(true, false, true),
                 new Line(false, true, false),
                 new Line(true, false, false),
                 new Line(false, true, false),
-                new Line(true, false, true)));
+                new Line(true, false, true))));
         LadderGame ladderGame = new LadderGame(participants, ladder);
 
         LadderResult ladderResult = ladderGame.play();

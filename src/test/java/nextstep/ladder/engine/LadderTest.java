@@ -14,7 +14,7 @@ public class LadderTest {
     static Stream<Ladder> ladders() {
         return Stream.of(
                 new LineLadder(requirementExampleLines()),
-                new ArrivalLadder(requirementExampleLines()));
+                new ArrivalLadder(new LineLadder(requirementExampleLines())));
     }
 
     private static List<Line> requirementExampleLines() {

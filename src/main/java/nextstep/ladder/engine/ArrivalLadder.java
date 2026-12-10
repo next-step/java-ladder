@@ -9,23 +9,15 @@ public class ArrivalLadder implements Ladder {
     private final List<Integer> arrivals;
     private final List<List<Boolean>> bridges;
 
-    public ArrivalLadder(int width, Height height, LineStrategy lineStrategy) {
-        this(new LineLadder(width, height, lineStrategy));
+    public ArrivalLadder(Ladder ladder) {
+        this.arrivals = toArrivals(ladder);
+        this.bridges = ladder.toBridges();
     }
 
-    public ArrivalLadder(List<Line> lines) {
-        this(new LineLadder(lines));
-    }
-
-    public ArrivalLadder(LineLadder lineLadder) {
-        this.arrivals = toArrivals(lineLadder);
-        this.bridges = lineLadder.toBridges();
-    }
-
-    private static List<Integer> toArrivals(LineLadder lineLadder) {
+    private static List<Integer> toArrivals(Ladder ladder) {
         List<Integer> arrivals = new ArrayList<>();
-        for (int start = 0; start < lineLadder.width(); start++) {
-            arrivals.add(lineLadder.move(start));
+        for (int start = 0; start < ladder.width(); start++) {
+            arrivals.add(ladder.move(start));
         }
         return List.copyOf(arrivals);
     }

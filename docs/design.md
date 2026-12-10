@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | 1 | 이름·실행 결과 | 참여자를 만들어 | `Participants` | `new Participants(names, prizes)` | 2단계와 같음 |
 | 2 | `"5"` | 높이를 만들어 | `Height` (**engine**) | `new Height(5)` | 1 이상. Application이 들고 있다가 람다에 넣음 |
-| 3 | Application | 어떤 엔진을 어떤 높이로 쓸지 정해 | **`LadderFactory`** | **`width -> new ArrivalLadder(width, height, new RandomLineStrategy())`** | 구현·높이·전략은 Application만 앎(Q39) |
+| 3 | Application | 어떤 엔진을 어떤 높이로 쓸지 정해 | **`LadderFactory`** | **`width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()))`** | 구현·높이·전략은 Application만 앎(Q39) |
 | 4 | Application | 사다리 게임을 만들어 | `LadderGame` | **`new LadderGame(participants, ladderFactory)`** | |
 | 4-1 | `LadderGame` | 참여자 수만큼의 폭으로 엔진을 만들어 | **`LadderFactory`** | **`ladderFactory.create(participants.size())`** → `Ladder` | 폭 = 참여자 수. `LadderGame`은 구현도 높이도 모름 |
 | 4-2 | `LadderGame` | (주 생성자) | `LadderGame` | **`new LadderGame(participants, ladder)`** | 참여자 수 = 엔진 폭 |
@@ -42,7 +42,7 @@
 |---|---|---|---|
 | 가로 라인을 놓을지 답한다 | `LineStrategy` | `RandomLineStrategy` | `() -> true`, `() -> false` 람다 |
 | **출발 위치 → 도착 위치, 폭, 그림 정보** | **`Ladder`** | `LineLadder` 또는 `ArrivalLadder` | 두 구현을 같은 테스트에 넣어 검증 |
-| **폭으로 엔진을 만든다** | **`LadderFactory`** | `width -> new ArrivalLadder(width, height, new RandomLineStrategy())` 람다 | `width -> new LineLadder(width, new Height(2), () -> true)` |
+| **폭으로 엔진을 만든다** | **`LadderFactory`** | `width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()))` 람다 | `width -> new LineLadder(width, new Height(2), () -> true)` |
 
 **하나의 테스트로 모든 구현 검증**: `LadderTest`가 `@ParameterizedTest` + `@MethodSource`로 같은 요구사항 예시 사다리를 `LineLadder`와 `ArrivalLadder` 두 구현으로 만들어 `move`, `width`, `toBridges`를 똑같이 검증한다.
 
@@ -52,7 +52,7 @@
 | 객체 | 가진 것 | 이 예시에서 |
 |---|---|---|
 | `LineLadder` (구현 1) | `Line` 목록 | 5개. `move`할 때마다 줄을 따라 내려감 |
-| **`ArrivalLadder`** (구현 2) | 시작 위치별 도착 위치 목록 + 그림용 가로 라인 여부. `LineLadder`는 만들 때만 씀 (Q43) | `[0, 3, 2, 1]` + `[[true,false,true], …]` |
+| **`ArrivalLadder`** (구현 2) | 시작 위치별 도착 위치 목록 + 그림용 가로 라인 여부. 만들 때 받은 `Ladder`(어떤 구현이든)로 계산 (Q43, Q44) | `[0, 3, 2, 1]` + `[[true,false,true], …]` |
 
 ## 다이어그램
 
@@ -79,7 +79,7 @@ classDiagram
     LadderFactory ..> Ladder : 만든다
     Ladder <|.. LineLadder
     Ladder <|.. ArrivalLadder
-    ArrivalLadder ..> LineLadder : 만들 때만 씀
+    ArrivalLadder ..> Ladder : 만들 때 받아 미리 계산
     Participants --> Names
     Participants --> Prizes
     Names --> Name
@@ -204,6 +204,7 @@ classDiagram
 | Q41 | 코드 점검: `LadderResult.toMap()`이 내부 `Map<Name, Prize>`를 그대로 내보냄 (getter) | `toStrings()`가 `Map<String, String>`(참여자 순서)으로 바꿔 줌. 다른 도메인의 `toStrings()`, `toNames()`와 같은 모양. 한 사람 조회 `prizeOf(Name)`은 그대로 |
 | Q42 | 코드 점검: `ArrivalLadder`에 `equals/hashCode`가 없고, 위치 범위 검증 코드·메시지가 `Line`과 중복 | `ArrivalLadder`도 감싼 `LineLadder`로 `equals/hashCode`. 범위 검증은 engine 안의 package-private 클래스 하나로 모아 둘이 같이 씀 |
 | Q43 | `ArrivalLadder`가 만든 뒤에도 `LineLadder`를 통째로 들고 있음. `move`에는 안 쓰고 `width`, `toBridges`에만 씀 | 만들 때만 `LineLadder`로 검증·계산하고, 도착 위치 목록(`arrivals`)과 가로 라인 여부(`bridges`)만 가짐. 두 구현의 차이가 "줄을 가진 사다리" ↔ "결과와 그림만 가진 사다리"로 분명해짐. Q36 대체. `bridges`를 record로 포장하는 건 2단계 리뷰에서 미룬 Bridges 건과 함께 다룸 |
+| Q44 | `ArrivalLadder`가 특정 구현 `LineLadder`를 앎 (엔진 안이라 규칙 위반은 아니지만 결합) | 생성자가 인터페이스 `Ladder`를 받음. 어떤 구현이든 도착 위치를 미리 계산해 두는 데코레이터. `(width, height, strategy)`, `(List<Line>)` 부 생성자는 없애고 조립은 Application(`width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()))`)과 테스트가 함 |
 
 ## 열린 질문
 - 없음

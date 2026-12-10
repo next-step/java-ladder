@@ -59,6 +59,8 @@
 - [x] 위치 범위 검증을 `Line`과 `ArrivalLadder`가 한 곳의 코드로 같이 쓴다. 기존 범위 테스트는 그대로 통과한다. (리팩토링, Q42)
 - [x] 이름·실행 결과 칸 너비를 가로 라인(`BRIDGE`) 길이에서 정한다. 출력은 그대로다. (실행 확인)
 - [x] `ArrivalLadder`는 만들 때만 `LineLadder`를 쓰고 도착 위치와 가로 라인 여부만 가진다. 기존 공통 테스트(`LadderTest`)와 `ArrivalLadderTest`가 그대로 통과한다. (리팩토링, Q43)
+- [x] `ArrivalLadder`는 어떤 `Ladder` 구현이든 받아 도착 위치를 미리 계산한다. (요구사항 예시 줄의 `ArrivalLadder`를 다시 `ArrivalLadder`로 → 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1) (Q44)
+- [x] `ArrivalLadder`는 engine의 다른 구현 클래스를 모른다. 부 생성자를 없애고 조립은 Application과 테스트가 한다. (`width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()))`) (리팩토링, Q44)
 
 ## 2단계 (완료)
 <details>
