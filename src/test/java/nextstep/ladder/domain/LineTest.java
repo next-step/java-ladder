@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -14,5 +15,14 @@ class LineTest {
         List<Rung> rungs = List.of(Rung.CONNECTED, Rung.DISCONNECTED);
 
         assertThatCode(() -> new Line(rungs)).doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("연결된 Rung이 연속되면 만들 수 없다")
+    void 연결된_Rung이_연속되면_만들_수_없다() {
+        List<Rung> rungs = List.of(Rung.CONNECTED, Rung.CONNECTED);
+
+        assertThatThrownBy(() -> new Line(rungs))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
