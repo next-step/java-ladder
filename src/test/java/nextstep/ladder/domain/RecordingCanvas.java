@@ -13,6 +13,11 @@ class RecordingCanvas implements LadderCanvas {
     }
 
     @Override
+    public void startLine() {
+        drawn.add("startLine");
+    }
+
+    @Override
     public void drawConnected() {
         drawn.add("connected");
     }

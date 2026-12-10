@@ -17,6 +17,12 @@ public class Line {
         this.values = List.copyOf(values);
     }
 
+    public void draw(LadderCanvas canvas) {
+        canvas.startLine();
+        values.forEach(value -> value.draw(canvas));
+        canvas.endLine();
+    }
+
     private static List<Rung> rungs(int width, RungStrategy strategy) {
         return Stream.iterate(strategy.rung(), rung -> rung.next(strategy))
                 .limit(width)

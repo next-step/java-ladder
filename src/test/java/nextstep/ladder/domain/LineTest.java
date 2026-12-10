@@ -1,5 +1,6 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -32,6 +33,16 @@ class LineTest {
     void 폭과_strategy로_만들_수_있다() {
         assertThatCode(() -> new Line(5, new FixedRungStrategy(Rung.DISCONNECTED)))
                 .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("줄을 시작하고 Rung들을 그리고 줄을 끝낸다")
+    void 줄을_시작하고_Rung들을_그리고_줄을_끝낸다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+
+        new Line(List.of(Rung.CONNECTED, Rung.DISCONNECTED)).draw(canvas);
+
+        assertThat(canvas.result()).isEqualTo("startLine,connected,disconnected,endLine");
     }
 
     @Test
