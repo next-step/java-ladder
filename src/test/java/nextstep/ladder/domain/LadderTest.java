@@ -1,5 +1,6 @@
 package nextstep.ladder.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
 import java.util.List;
@@ -25,5 +26,22 @@ class LadderTest {
 
         assertThatCode(() -> new Ladder(names, height, new FixedRungStrategy(Rung.DISCONNECTED)))
                 .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("이름 줄을 그린 뒤 사다리 줄들을 그린다")
+    void 이름_줄을_그린_뒤_사다리_줄들을_그린다() {
+        RecordingCanvas canvas = new RecordingCanvas();
+        Ladder ladder = new Ladder(
+                new PersonNames("pobi,honux"),
+                new Height(2),
+                new FixedRungStrategy(Rung.CONNECTED)
+        );
+
+        ladder.draw(canvas);
+
+        assertThat(canvas.result()).isEqualTo(
+                "pobi,honux,endLine,startLine,connected,endLine,startLine,connected,endLine"
+        );
     }
 }

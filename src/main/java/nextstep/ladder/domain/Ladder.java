@@ -13,4 +13,9 @@ public class Ladder {
         this.names = names;
         this.lines = lines;
     }
+
+    public void draw(LadderCanvas canvas) {
+        names.draw(canvas);
+        lines.draw(canvas);
+    }
 }
