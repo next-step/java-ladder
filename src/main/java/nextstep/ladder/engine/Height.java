@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine;
 
 public class Height {
 

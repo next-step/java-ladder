@@ -1,15 +1,15 @@
 package nextstep.ladder;
 
-import nextstep.ladder.domain.Height;
 import nextstep.ladder.domain.LadderGame;
 import nextstep.ladder.domain.LadderResult;
 import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Names;
 import nextstep.ladder.domain.Participants;
 import nextstep.ladder.domain.Prizes;
-import nextstep.ladder.domain.RandomLineStrategy;
 import nextstep.ladder.dto.LadderShape;
 import nextstep.ladder.dto.PlayerResult;
+import nextstep.ladder.engine.Height;
+import nextstep.ladder.engine.RandomLineStrategy;
 import nextstep.ladder.view.InputView;
 import nextstep.ladder.view.ResultView;
 

@@ -19,9 +19,9 @@
 
 ## engine 패키지 이동
 > 사다리 핵심 로직(위치만 다루는 부분)을 engine으로 뗀다. 기존 `Ladder` 클래스는 인터페이스 이름에 자리를 내주고 `LineLadder`가 된다 (Q34, Q35)
-- [ ] `Ladder`를 `LineLadder`로, `LadderTest`를 `LineLadderTest`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링)
-- [ ] `Point`, `Direction`, `Line`, `LineLadder`, `Height`, `LineStrategy`, `RandomLineStrategy`와 그 테스트를 `nextstep.ladder.engine`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
-- [ ] engine 패키지는 바깥 패키지를 import하지 않는다. (engine의 import 검색 → `nextstep.ladder.domain`, `dto`, `view` 없음) (리팩토링)
+- [x] `Ladder`를 `LineLadder`로, `LadderTest`를 `LineLadderTest`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링)
+- [x] `Point`, `Direction`, `Line`, `LineLadder`, `Height`, `LineStrategy`, `RandomLineStrategy`와 그 테스트를 `nextstep.ladder.engine`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
+- [x] engine 패키지는 바깥 패키지를 import하지 않는다. (engine의 import 검색 → `nextstep.ladder.domain`, `dto`, `view` 없음) (리팩토링)
 
 ## Ladder
 > 엔진 기능을 정한 인터페이스(`width`, `move`, `toBridges`). `LineLadder`가 구현한다. 공통 테스트 `LadderTest`는 `@ParameterizedTest`로 구현 목록을 받아 같은 검증을 돌린다. 이 묶음에서는 `LineLadder` 하나로 시작한다 (Q31, Q37)

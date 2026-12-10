@@ -1,5 +1,7 @@
 package nextstep.ladder.domain;
 
+import nextstep.ladder.engine.Line;
+import nextstep.ladder.engine.LineLadder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +41,7 @@ public class LadderGameTest {
     @Test
     public void test_4() {
         Participants participants = new Participants("pobi,honux,jk", "꽝,5000,3000");
-        Ladder ladder = new Ladder(List.of(new Line(true)));
+        LineLadder ladder = new LineLadder(List.of(new Line(true)));
 
         assertThatThrownBy(() -> new LadderGame(participants, ladder))
                 .isInstanceOf(RuntimeException.class);
@@ -68,7 +70,7 @@ public class LadderGameTest {
     @Test
     public void test_7() {
         Participants participants = new Participants("pobi,honux,crong,jk", "꽝,5000,꽝,3000");
-        Ladder ladder = new Ladder(List.of(
+        LineLadder ladder = new LineLadder(List.of(
                 new Line(true, false, true),
                 new Line(false, true, false),
                 new Line(true, false, false),
