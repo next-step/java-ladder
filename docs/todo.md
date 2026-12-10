@@ -41,10 +41,10 @@
 
 ## LadderGame
 > 필드 타입을 인터페이스 `Ladder`로 바꾸고, `LadderFactory`로 엔진을 만든다. `LadderGame`은 engine의 `Ladder`, `LadderFactory`만 안다. 테스트는 검증 내용 그대로, 생성 코드만 람다로 바꾼다 (Q27, Q39)
-- [ ] 문자열 이름·실행 결과와 `LadderFactory`로 게임을 만든다. 기존 원시값 생성 테스트를 람다로 바꾼다. (`"pobi,jk"`, `"꽝,5000"`, `width -> new LineLadder(width, new Height(2), () -> true)` → 이름 ["pobi", "jk"]) (리팩토링)
-- [ ] 사다리 폭은 참여자 수를 따른다. (pobi,honux,jk 와 꽝,5000,3000, 높이 1, 항상 false 전략 → [[false, false]])
-- [ ] 어느 구현으로 만들어도 같은 결과가 나온다. (요구사항 예시 사다리를 `ArrivalLadder`로 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)
-- [ ] `LadderGame`은 engine 구현 클래스와 `Height`, `LineStrategy`를 import하지 않는다. (domain의 import 검색 → engine은 `Ladder`, `LadderFactory`만) (리팩토링)
+- [x] 문자열 이름·실행 결과와 `LadderFactory`로 게임을 만든다. 기존 원시값 생성 테스트를 람다로 바꾼다. (`"pobi,jk"`, `"꽝,5000"`, `width -> new LineLadder(width, new Height(2), () -> true)` → 이름 ["pobi", "jk"]) (리팩토링)
+- [x] 사다리 폭은 참여자 수를 따른다. (pobi,honux,jk 와 꽝,5000,3000, 높이 1, 항상 false 전략 → [[false, false]])
+- [x] 어느 구현으로 만들어도 같은 결과가 나온다. (요구사항 예시 사다리를 `ArrivalLadder`로 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)
+- [x] `LadderGame`은 engine 구현 클래스와 `Height`, `LineStrategy`를 import하지 않는다. (domain의 import 검색 → engine은 `Ladder`, `LadderFactory`만) (리팩토링)
 
 ## UI / Application
 - [ ] 높이를 입력받아 `ArrivalLadder`를 만드는 `LadderFactory` 람다를 `LadderGame`에 넣는다. 실행 결과는 2단계와 같다. (실행 확인) (Q38)
