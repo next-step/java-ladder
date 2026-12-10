@@ -37,7 +37,7 @@
 
 ## LadderFactory
 > 폭(참여자 수)으로 엔진을 만드는 인터페이스. 높이·전략·어느 구현인지는 람다가 가진다 (Q39)
-- [ ] 폭으로 사다리를 만든다. (`width -> new LineLadder(width, new Height(2), () -> false)`, 폭 3 → 폭 3, 줄 2개)
+- [x] 폭으로 사다리를 만든다. (`width -> new LineLadder(width, new Height(2), () -> false)`, 폭 3 → 폭 3, 줄 2개)
 
 ## LadderGame
 > 필드 타입을 인터페이스 `Ladder`로 바꾸고, `LadderFactory`로 엔진을 만든다. `LadderGame`은 engine의 `Ladder`, `LadderFactory`만 안다. 테스트는 검증 내용 그대로, 생성 코드만 람다로 바꾼다 (Q27, Q39)
