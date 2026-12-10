@@ -30,7 +30,7 @@
 
 ## RungStrategy
 - [x] 고정 strategy는 정해진 Rung을 돌려준다 (테스트용 구현)
-- [ ] 무작위 strategy는 연결 또는 비연결 Rung을 돌려준다
+- [x] 무작위 strategy는 연결 또는 비연결 Rung을 돌려준다
 
 ## Line
 - [ ] Rung 목록으로 만들 수 있다
