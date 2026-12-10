@@ -10,11 +10,10 @@ import nextstep.ladder.view.OutputView;
 public class LadderApplication {
 
     public static void main(String[] args) {
-        InputView inputView = new InputView();
         OutputView outputView = new OutputView();
 
-        PersonNames names = new PersonNames(inputView.readPersonNames());
-        Height height = new Height(inputView.readHeight());
+        PersonNames names = new PersonNames(InputView.readPersonNames());
+        Height height = new Height(InputView.readHeight());
         Ladder ladder = new Ladder(names, height, new RandomRungStrategy());
 
         outputView.printResultHeader();
