@@ -18,4 +18,13 @@ class LinesTest {
 
         assertThatCode(() -> new Lines(lines)).doesNotThrowAnyException();
     }
+
+    @Test
+    @DisplayName("높이와 Line 공급으로 만들 수 있다")
+    void 높이와_Line_공급으로_만들_수_있다() {
+        Height height = new Height(3);
+
+        assertThatCode(() -> new Lines(height, () -> new Line(List.of(Rung.CONNECTED))))
+                .doesNotThrowAnyException();
+    }
 }
