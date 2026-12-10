@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,15 +96,9 @@ public class Line {
     }
 
     public int move(int position) {
-        validatePosition(position);
+        PositionRange.validate(position, width());
         Point point = points.get(position);
         return point.move(position);
-    }
-
-    private void validatePosition(int position) {
-        if (position < 0 || width() <= position) {
-            throw new RuntimeException("위치는 0 이상 " + width() + " 미만이어야 합니다.");
-        }
     }
 
     public List<Boolean> toBridges() {

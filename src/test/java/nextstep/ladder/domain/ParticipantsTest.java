@@ -1,6 +1,7 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.ParticipantsShape;
+import nextstep.ladder.engine.Line;
+import nextstep.ladder.engine.LineLadder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -36,21 +37,31 @@ public class ParticipantsTest {
         assertThat(participants.size()).isEqualTo(2);
     }
 
-    @DisplayName("위치의 이름과 실행 결과를 알려 준다. (pobi,honux 와 꽝,5000 에서 위치 1 → honux, 5000)")
-    @Test
-    public void test_4() {
-        Participants participants = new Participants("pobi,honux", "꽝,5000");
-
-        assertThat(participants.nameAt(1)).hasToString("honux");
-        assertThat(participants.prizeAt(1)).hasToString("5000");
-    }
-
-    @DisplayName("이름들과 실행 결과들을 출력 자료로 바꾼다. (pobi,honux 와 꽝,5000 → ParticipantsShape([\"pobi\", \"honux\"], [\"꽝\", \"5000\"])) (규칙 7, Q28)")
+    @DisplayName("이름들과 실행 결과들을 문자열 목록으로 바꾼다. (pobi,honux 와 꽝,5000 → [\"pobi\", \"honux\"], [\"꽝\", \"5000\"]) (PR #2446)")
     @Test
     public void test_5() {
         Participants participants = new Participants("pobi,honux", "꽝,5000");
 
-        assertThat(participants.toShape())
-                .isEqualTo(new ParticipantsShape(List.of("pobi", "honux"), List.of("꽝", "5000")));
+        assertThat(participants.toNames()).containsExactly("pobi", "honux");
+        assertThat(participants.toPrizes()).containsExactly("꽝", "5000");
+    }
+
+    @DisplayName("참여자가 사다리를 받아 이름별 실행 결과를 만든다. (pobi,honux,crong,jk 와 꽝,5000,꽝,3000, 요구사항 예시 사다리 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)")
+    @Test
+    public void test_6() {
+        Participants participants = new Participants("pobi,honux,crong,jk", "꽝,5000,꽝,3000");
+        LineLadder ladder = new LineLadder(List.of(
+                new Line(true, false, true),
+                new Line(false, true, false),
+                new Line(true, false, false),
+                new Line(false, true, false),
+                new Line(true, false, true)));
+
+        LadderResult ladderResult = participants.match(ladder);
+
+        assertThat(ladderResult.prizeOf(new Name("pobi"))).hasToString("꽝");
+        assertThat(ladderResult.prizeOf(new Name("honux"))).hasToString("3000");
+        assertThat(ladderResult.prizeOf(new Name("crong"))).hasToString("꽝");
+        assertThat(ladderResult.prizeOf(new Name("jk"))).hasToString("5000");
     }
 }

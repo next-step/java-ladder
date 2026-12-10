@@ -11,9 +11,9 @@ import java.util.stream.Collectors;
 public class ResultView {
 
     private static final String LINE_INDENT = "    ";
-    private static final String FIRST_TEXT_FORMAT = "%" + (LINE_INDENT.length() + 1) + "s";
-    private static final String TEXT_FORMAT = "%6s";
     private static final String BRIDGE = "|-----";
+    private static final String FIRST_TEXT_FORMAT = "%" + (LINE_INDENT.length() + 1) + "s";
+    private static final String TEXT_FORMAT = "%" + BRIDGE.length() + "s";
     private static final String EMPTY = "|     ";
     private static final String PILLAR = "|";
     private static final int FIRST_TEXT = 1;

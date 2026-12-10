@@ -1,20 +1,20 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-public class Ladder {
+public class LineLadder implements Ladder {
 
     private static final int SAME_WIDTH = 1;
 
     private final List<Line> lines;
 
-    public Ladder(int width, Height height, LineStrategy lineStrategy) {
+    public LineLadder(int width, Height height, LineStrategy lineStrategy) {
         this(createLines(width, height, lineStrategy));
     }
 
-    public Ladder(List<Line> lines) {
+    public LineLadder(List<Line> lines) {
         validateNotEmpty(lines);
         validateSameWidth(lines);
         this.lines = List.copyOf(lines);
@@ -42,11 +42,13 @@ public class Ladder {
                 .toList();
     }
 
+    @Override
     public int width() {
         Line firstLine = lines.getFirst();
         return firstLine.width();
     }
 
+    @Override
     public int move(int start) {
         int position = start;
         for (Line line : lines) {
@@ -55,6 +57,7 @@ public class Ladder {
         return position;
     }
 
+    @Override
     public List<List<Boolean>> toBridges() {
         return lines.stream()
                 .map(Line::toBridges)
@@ -66,7 +69,7 @@ public class Ladder {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Ladder otherLadder)) {
+        if (!(other instanceof LineLadder otherLadder)) {
             return false;
         }
         return lines.equals(otherLadder.lines);

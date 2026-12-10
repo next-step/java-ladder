@@ -1,23 +1,21 @@
 package nextstep.ladder.domain;
 
-import nextstep.ladder.dto.LadderShape;
-import nextstep.ladder.dto.LineShape;
+import nextstep.ladder.engine.Ladder;
+import nextstep.ladder.engine.LadderFactory;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class LadderGame {
 
     private final Participants participants;
     private final Ladder ladder;
 
-    public LadderGame(String names, String prizes, int height, LineStrategy lineStrategy) {
-        this(new Participants(names, prizes), new Height(height), lineStrategy);
+    public LadderGame(String names, String prizes, LadderFactory ladderFactory) {
+        this(new Participants(names, prizes), ladderFactory);
     }
 
-    public LadderGame(Participants participants, Height height, LineStrategy lineStrategy) {
-        this(participants, new Ladder(participants.size(), height, lineStrategy));
+    public LadderGame(Participants participants, LadderFactory ladderFactory) {
+        this(participants, ladderFactory.create(participants.size()));
     }
 
     public LadderGame(Participants participants, Ladder ladder) {
@@ -32,23 +30,19 @@ public class LadderGame {
         }
     }
 
-    public LadderShape shape() {
-        return new LadderShape(participants.toShape(), toLineShapes());
+    public List<String> toNames() {
+        return participants.toNames();
+    }
+
+    public List<String> toPrizes() {
+        return participants.toPrizes();
+    }
+
+    public List<List<Boolean>> toBridges() {
+        return ladder.toBridges();
     }
 
     public LadderResult play() {
-        Map<Name, Prize> results = new LinkedHashMap<>();
-        for (int start = 0; start < participants.size(); start++) {
-            int end = ladder.move(start);
-            results.put(participants.nameAt(start), participants.prizeAt(end));
-        }
-        return new LadderResult(results);
-    }
-
-    private List<LineShape> toLineShapes() {
-        return ladder.toBridges()
-                .stream()
-                .map(LineShape::new)
-                .toList();
+        return participants.match(ladder);
     }
 }
