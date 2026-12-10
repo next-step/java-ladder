@@ -12,7 +12,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class LadderTest {
 
     static Stream<Ladder> ladders() {
-        return Stream.of(new LineLadder(requirementExampleLines()));
+        return Stream.of(
+                new LineLadder(requirementExampleLines()),
+                new ArrivalLadder(requirementExampleLines()));
     }
 
     private static List<Line> requirementExampleLines() {
