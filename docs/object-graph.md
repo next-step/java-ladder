@@ -6,24 +6,31 @@ step1(사다리 생성·출력) 설계에 step2(실행 결과 매칭·조회)를
 
 ```mermaid
 graph TD
-    subgraph UI 계층
+    subgraph UI["UI 계층"]
         LadderController --> InputView
         LadderController --> ResultView
     end
 
-    LadderController --> LadderGame
-    LadderGame --> Participants
-    LadderGame --> Ladder
-    LadderGame --> Prizes
-    LadderGame -->|play 결과| GameResult
+    subgraph DOMAIN["도메인 계층"]
+        LadderGame --> Participants
+        LadderGame --> Ladder
+        LadderGame --> Prizes
+        LadderGame -- "play 결과" --> GameResult
 
-    Participants -->|일급 컬렉션| Name
-    Ladder -->|일급 컬렉션| Line
-    Ladder --> Height
-    Line -->|생성 시 사용| LineGenerator
-    Prizes -->|일급 컬렉션| Prize
-    GameResult --> Name
-    GameResult --> Prize
+        Participants -- "일급 컬렉션" --> Name
+        Ladder -- "일급 컬렉션" --> Line
+        Ladder --> Height
+        Ladder -- "endPositions 반환" --> EndPositions
+        Line -- "생성 시 사용" --> LineGenerator
+        Line -- "move" --> Position
+        EndPositions -- "일급 컬렉션" --> Position
+        Prizes -- "일급 컬렉션" --> Prize
+        GameResult -- "부생성자 입력" --> EndPositions
+        GameResult --> Name
+        GameResult --> Prize
+    end
+
+    LadderController --> LadderGame
 ```
 
 - 도메인은 UI 계층에 의존하지 않는다. 의존 방향은 UI → 도메인 단방향.
@@ -57,8 +64,9 @@ graph TD
 
 #### Prizes (일급 컬렉션: List\<Prize\>)
 - 실행 결과 목록을 보관한다. 쉼표로 구분된 입력 문자열을 받는 부생성자를 제공한다.
-- 결과 개수가 참여자 수와 일치하는지 검증한다.
 - `prizeAt(position)`: 위치의 결과를 반환한다.
+- `count()`: 결과 개수를 제공한다. 참여자 수와의 일치 검증은 관계 불변식이므로
+  둘을 모두 아는 LadderGame 조립 시점이 담당한다.
 
 #### Position (원시값 포장: int)
 - 사다리 위의 위치. 생성 시 음수가 아님을 검증한다.
@@ -74,6 +82,7 @@ graph TD
 
 #### LadderGame
 - 게임 한 판의 협력을 조립한다 (Participants, Ladder, Prizes 보관).
+- 주생성자에서 실행 결과 개수와 참여자 수의 일치를 검증한다 (관계 불변식).
 - `play()`: `ladder.endPositions(...)`와 GameResult 부생성자에 위임하는 단순 조립이다.
   - 매핑 로직은 GameResult가, 도착 위치 계산은 Ladder가 담당하므로
     play 자체는 단위 테스트하지 않는다 (test-rule: 단순 위임).
@@ -109,3 +118,8 @@ graph TD
 6. GameResult
 7. LadderGame
 8. InputView / ResultView / LadderController (UI — todo 제외)
+
+구현 후 리팩터링으로 추가된 객체 (테스트 bad smell → 설계 개선, docs/learning 참고):
+
+9. EndPositions — 도착 위치를 일급 값으로 분리 (play 매핑 검증을 사다리 내부 로직과 분리)
+10. Position — 위치 원시값 포장 (음수 불가 + left/right 이동 행위)

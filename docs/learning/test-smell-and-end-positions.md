@@ -3,6 +3,10 @@
 step2 `LadderGame.play()` 테스트에서 발견한 bad smell이, 사실은 테스트가 아니라
 **프로덕션 설계의 결함 신호**였고, 이를 중간 도메인 값(EndPositions) 도입으로 해소한 기록.
 
+> **이후 변경**: 이 문서의 EndPositions 코드는 `List<Integer>` 기준이다. 이후 위치 자체를
+> Position 값 객체(음수 불가 + left/right 행위)로 포장해 현재는 `List<Position>`을 보유한다.
+> 문서의 논지(중간 개념의 일급화, 순열 불변식)는 그대로 유효하다.
+
 ---
 
 ## 1. 발단 — 문제의 테스트 코드
