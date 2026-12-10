@@ -16,4 +16,14 @@ class LadderTest {
 
         assertThatCode(() -> new Ladder(names, lines)).doesNotThrowAnyException();
     }
+
+    @Test
+    @DisplayName("이름 목록, 높이, strategy로 만들 수 있다")
+    void 이름_목록_높이_strategy로_만들_수_있다() {
+        PersonNames names = new PersonNames("pobi,honux,crong");
+        Height height = new Height(3);
+
+        assertThatCode(() -> new Ladder(names, height, new FixedRungStrategy(Rung.DISCONNECTED)))
+                .doesNotThrowAnyException();
+    }
 }
