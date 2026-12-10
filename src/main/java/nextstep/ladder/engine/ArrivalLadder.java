@@ -6,8 +6,8 @@ import java.util.Objects;
 
 public class ArrivalLadder implements Ladder {
 
-    private final LineLadder lineLadder;
     private final List<Integer> arrivals;
+    private final List<List<Boolean>> bridges;
 
     public ArrivalLadder(int width, Height height, LineStrategy lineStrategy) {
         this(new LineLadder(width, height, lineStrategy));
@@ -18,8 +18,8 @@ public class ArrivalLadder implements Ladder {
     }
 
     public ArrivalLadder(LineLadder lineLadder) {
-        this.lineLadder = lineLadder;
         this.arrivals = toArrivals(lineLadder);
+        this.bridges = lineLadder.toBridges();
     }
 
     private static List<Integer> toArrivals(LineLadder lineLadder) {
@@ -32,7 +32,7 @@ public class ArrivalLadder implements Ladder {
 
     @Override
     public int width() {
-        return lineLadder.width();
+        return arrivals.size();
     }
 
     @Override
@@ -43,7 +43,7 @@ public class ArrivalLadder implements Ladder {
 
     @Override
     public List<List<Boolean>> toBridges() {
-        return lineLadder.toBridges();
+        return bridges;
     }
 
     @Override
@@ -54,11 +54,11 @@ public class ArrivalLadder implements Ladder {
         if (!(other instanceof ArrivalLadder otherLadder)) {
             return false;
         }
-        return lineLadder.equals(otherLadder.lineLadder);
+        return bridges.equals(otherLadder.bridges);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(lineLadder);
+        return Objects.hash(bridges);
     }
 }

@@ -52,7 +52,7 @@
 | 객체 | 가진 것 | 이 예시에서 |
 |---|---|---|
 | `LineLadder` (구현 1) | `Line` 목록 | 5개. `move`할 때마다 줄을 따라 내려감 |
-| **`ArrivalLadder`** (구현 2) | 그림용 `LineLadder` + 시작 위치별 도착 위치 목록 (Q36) | `LineLadder` 1개 + `[0, 3, 2, 1]` |
+| **`ArrivalLadder`** (구현 2) | 시작 위치별 도착 위치 목록 + 그림용 가로 라인 여부. `LineLadder`는 만들 때만 씀 (Q43) | `[0, 3, 2, 1]` + `[[true,false,true], …]` |
 
 ## 다이어그램
 
@@ -79,7 +79,7 @@ classDiagram
     LadderFactory ..> Ladder : 만든다
     Ladder <|.. LineLadder
     Ladder <|.. ArrivalLadder
-    ArrivalLadder --> LineLadder
+    ArrivalLadder ..> LineLadder : 만들 때만 씀
     Participants --> Names
     Participants --> Prizes
     Names --> Name
@@ -111,8 +111,8 @@ classDiagram
         +toBridges() List~List~Boolean~~
     }
     class ArrivalLadder {
-        -LineLadder lineLadder
         -List~Integer~ arrivals
+        -List~List~Boolean~~ bridges
         +width() int
         +move(int) int
         +toBridges() List~List~Boolean~~
@@ -196,13 +196,14 @@ classDiagram
 | Q33 | 엔진 구현은 누가 고르고 만드나? | ~~`LadderFactory.create(width, height)`~~ → Q39. 만드는 인터페이스를 주입. `LadderGame`이 폭(참여자 수)으로 만들고, 어떤 구현인지는 Application이 람다로 넣음(`LineStrategy`와 같은 방식) |
 | Q34 | `Height`, `LineStrategy`는 어느 패키지? | 둘 다 `engine`. 사다리 모양을 정하는 값이라 엔진이 가짐. engine은 바깥을 import하지 않음 |
 | Q35 | 이름? | 인터페이스 `Ladder`, 구현 1 `LineLadder`(줄을 따라 내려감, 기존 `Ladder` 이름을 바꿈), 구현 2 `ArrivalLadder`(도착 위치를 가진 사다리), 만드는 인터페이스 `LadderFactory`. 공통 테스트는 `LadderTest`, 기존 `LadderTest`는 `LineLadderTest`로 |
-| Q36 | `ArrivalLadder`의 구조? | `LineLadder`를 감싸고(그림·폭·검증은 맡김) 시작 위치별 도착 위치 목록만 더 가짐. 필드 2개 |
+| Q36 | `ArrivalLadder`의 구조? | `LineLadder`를 감싸고(그림·폭·검증은 맡김) 시작 위치별 도착 위치 목록만 더 가짐. 필드 2개 → Q43 |
 | Q37 | 공통 테스트가 검증할 범위? | `width`, `move`, `toBridges`만 `LadderTest`에서 두 구현으로 검증. 생성 검증(빈 사다리, 줄마다 폭 다름)은 `LineLadderTest`에 둠 |
 | Q38 | 실행(Application)에서 쓸 구현? | `ArrivalLadder`. 테스트는 주로 `LineLadder`를 람다로 넘김 |
 | Q39 | `LadderGame`이 `new LineLadder(...)`(원시값 부 생성자)와 `Height`에 의존 → "엔진 바깥은 인터페이스에만 의존" 위반 | `LadderFactory.create(int width)`. 높이·전략·구현은 Application이 람다로 넣음. `LadderGame`은 `Ladder`, `LadderFactory`만 앎. 원시값 부 생성자는 `(String names, String prizes, LadderFactory)`로 바꿈(Q27 유지) |
 | Q40 | 코드 점검: `LadderGame.play()`가 `participants.size()`, `nameAt()`, `prizeAt()`으로 꺼내서 짝을 지음 (Tell, Don't Ask) | 이름·실행 결과를 가진 `Participants`가 `match(Ladder)`로 `LadderResult`를 만듦. `Participants`는 engine 인터페이스 `Ladder`만 앎(Q39 범위 안). `play()`는 `participants.match(ladder)`. `Participants.nameAt`, `prizeAt`은 없앰 |
 | Q41 | 코드 점검: `LadderResult.toMap()`이 내부 `Map<Name, Prize>`를 그대로 내보냄 (getter) | `toStrings()`가 `Map<String, String>`(참여자 순서)으로 바꿔 줌. 다른 도메인의 `toStrings()`, `toNames()`와 같은 모양. 한 사람 조회 `prizeOf(Name)`은 그대로 |
 | Q42 | 코드 점검: `ArrivalLadder`에 `equals/hashCode`가 없고, 위치 범위 검증 코드·메시지가 `Line`과 중복 | `ArrivalLadder`도 감싼 `LineLadder`로 `equals/hashCode`. 범위 검증은 engine 안의 package-private 클래스 하나로 모아 둘이 같이 씀 |
+| Q43 | `ArrivalLadder`가 만든 뒤에도 `LineLadder`를 통째로 들고 있음. `move`에는 안 쓰고 `width`, `toBridges`에만 씀 | 만들 때만 `LineLadder`로 검증·계산하고, 도착 위치 목록(`arrivals`)과 가로 라인 여부(`bridges`)만 가짐. 두 구현의 차이가 "줄을 가진 사다리" ↔ "결과와 그림만 가진 사다리"로 분명해짐. Q36 대체. `bridges`를 record로 포장하는 건 2단계 리뷰에서 미룬 Bridges 건과 함께 다룸 |
 
 ## 열린 질문
 - 없음
