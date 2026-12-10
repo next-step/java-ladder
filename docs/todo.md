@@ -29,7 +29,7 @@
 - [x] 비연결 다음 Rung은 strategy가 정한다 (`next`)
 
 ## RungStrategy
-- [ ] 고정 strategy는 정해진 Rung을 돌려준다 (테스트용 구현)
+- [x] 고정 strategy는 정해진 Rung을 돌려준다 (테스트용 구현)
 - [ ] 무작위 strategy는 연결 또는 비연결 Rung을 돌려준다
 
 ## Line
