@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 import java.util.Set;
 import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowShape;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -56,6 +57,6 @@ class RungRowTest {
     void render() {
         RungRow rungRow = new RungRow(4, Set.of(0, 2));
 
-        assertThat(rungRow.render()).containsExactly(true, false, true);
+        assertThat(rungRow.render()).isEqualTo(new RowShape(true, false, true));
     }
 }

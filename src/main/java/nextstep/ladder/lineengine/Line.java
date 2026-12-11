@@ -6,6 +6,7 @@ import java.util.Objects;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Position;
 import nextstep.ladder.enginecore.RowRule;
+import nextstep.ladder.enginecore.RowShape;
 
 public class Line {
 
@@ -81,6 +82,12 @@ public class Line {
 
     public List<Point> points() {
         return points;
+    }
+
+    public RowShape render() {
+        return new RowShape(points.stream()
+                .map(Point::isConnected)
+                .toList());
     }
 
     @Override

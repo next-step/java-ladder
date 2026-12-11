@@ -9,13 +9,13 @@ import nextstep.ladder.engine.LadderResult;
 public class EngineResult implements LadderResult {
 
     private final Participants participants;
-    private final List<List<Boolean>> lines;
+    private final LadderShape ladderShape;
     private final Prizes prizes;
     private final GameResult gameResult;
 
-    public EngineResult(Participants participants, List<List<Boolean>> lines, Prizes prizes, GameResult gameResult) {
+    public EngineResult(Participants participants, LadderShape ladderShape, Prizes prizes, GameResult gameResult) {
         this.participants = participants;
-        this.lines = List.copyOf(lines);
+        this.ladderShape = ladderShape;
         this.prizes = prizes;
         this.gameResult = gameResult;
     }
@@ -29,7 +29,9 @@ public class EngineResult implements LadderResult {
 
     @Override
     public List<List<Boolean>> lines() {
-        return lines;
+        return ladderShape.rows().stream()
+                .map(RowShape::connections)
+                .toList();
     }
 
     @Override

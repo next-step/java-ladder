@@ -15,7 +15,7 @@ class RandomRungRowGeneratorTest {
     void guaranteeAtLeastOneRung() {
         RungRow rungRow = generator.generateRow(4);
 
-        assertThat(rungRow.render()).contains(true);
+        assertThat(rungRow.render().connections()).contains(true);
     }
 
     @RepeatedTest(100)

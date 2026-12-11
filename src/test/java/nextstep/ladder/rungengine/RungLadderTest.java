@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.Set;
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
+import nextstep.ladder.enginecore.LadderShape;
 import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowShape;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -44,12 +46,12 @@ class RungLadderTest {
     }
 
     @Test
-    @DisplayName("렌더링용 가로대 배치를 반환한다")
-    void renderRows() {
+    @DisplayName("렌더링용 사다리 모양을 반환한다")
+    void render() {
         RungLadder ladder = new RungLadder(new Height(2), 3, width -> new RungRow(width, Set.of(0)));
 
-        assertThat(ladder.renderRows()).containsExactly(
-                List.of(true, false),
-                List.of(true, false));
+        assertThat(ladder.render()).isEqualTo(new LadderShape(
+                new RowShape(true, false),
+                new RowShape(true, false)));
     }
 }

@@ -8,11 +8,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import nextstep.ladder.lineengine.LineLadderEngine;
+import nextstep.ladder.enginecore.CoreLadderEngine;
+import nextstep.ladder.lineengine.LineLadder;
 import nextstep.ladder.lineengine.Point;
 import nextstep.ladder.lineengine.RandomLineGenerator;
 import nextstep.ladder.rungengine.RandomRungRowGenerator;
-import nextstep.ladder.rungengine.RungLadderEngine;
+import nextstep.ladder.rungengine.RungLadder;
 import nextstep.ladder.rungengine.RungRow;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,21 +25,25 @@ class LadderEngineTest {
     private static final List<String> PRIZES = List.of("꽝", "5000", "꽝", "3000");
 
     static Stream<LadderEngine> equivalentFixedEngines() {
-        // 두 엔진의 generator는 타입이 다르지만, 같은 가로선 배치(|-----|     |-----|)를 내도록 맞춘다.
+        // 두 사다리의 generator는 타입이 다르지만, 같은 가로선 배치(|-----|     |-----|)를 내도록 맞춘다.
         return Stream.of(
-                new LineLadderEngine(() -> Point.CONNECTED),
-                new RungLadderEngine(width -> new RungRow(width, Set.of(0, 2))));
+                new CoreLadderEngine((height, participants) ->
+                        new LineLadder(height, participants, () -> Point.CONNECTED)),
+                new CoreLadderEngine((height, participants) ->
+                        new RungLadder(height, participants.count(), width -> new RungRow(width, Set.of(0, 2)))));
     }
 
     static Stream<LadderEngine> randomEngines() {
         return Stream.of(
-                new LineLadderEngine(new RandomLineGenerator()),
-                new RungLadderEngine(new RandomRungRowGenerator()));
+                new CoreLadderEngine((height, participants) ->
+                        new LineLadder(height, participants, new RandomLineGenerator())),
+                new CoreLadderEngine((height, participants) ->
+                        new RungLadder(height, participants.count(), new RandomRungRowGenerator())));
     }
 
     @ParameterizedTest
     @MethodSource("equivalentFixedEngines")
-    @DisplayName("어떤 엔진 구현체든 같은 입력과 같은 가로선 배치면 같은 결과를 낸다")
+    @DisplayName("어떤 사다리 구현체든 같은 입력과 같은 가로선 배치면 같은 결과를 낸다")
     void enginesProduceSameResult(LadderEngine engine) {
         LadderResult result = engine.run(NAMES, PRIZES, 1);
 

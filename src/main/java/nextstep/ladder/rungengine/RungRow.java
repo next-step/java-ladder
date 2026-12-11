@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.stream.IntStream;
 import nextstep.ladder.enginecore.Position;
 import nextstep.ladder.enginecore.RowRule;
+import nextstep.ladder.enginecore.RowShape;
 
 public class RungRow {
 
@@ -41,10 +42,10 @@ public class RungRow {
         return rungs.contains(column);
     }
 
-    public List<Boolean> render() {
-        return IntStream.range(0, width - 1)
+    public RowShape render() {
+        return new RowShape(IntStream.range(0, width - 1)
                 .mapToObj(rungs::contains)
-                .toList();
+                .toList());
     }
 
     @Override

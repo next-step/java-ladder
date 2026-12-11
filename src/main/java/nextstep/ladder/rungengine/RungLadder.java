@@ -5,9 +5,11 @@ import java.util.Objects;
 import java.util.stream.IntStream;
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
+import nextstep.ladder.enginecore.Ladder;
+import nextstep.ladder.enginecore.LadderShape;
 import nextstep.ladder.enginecore.Position;
 
-public class RungLadder {
+public class RungLadder implements Ladder {
 
     private final int width;
     private final List<RungRow> rungRows;
@@ -23,6 +25,7 @@ public class RungLadder {
         this.rungRows = List.copyOf(rungRows);
     }
 
+    @Override
     public Position climb(Position startPosition) {
         Position position = startPosition;
         for (RungRow rungRow : rungRows) {
@@ -31,6 +34,7 @@ public class RungLadder {
         return position;
     }
 
+    @Override
     public EndPositions endPositions() {
         return new EndPositions(IntStream.range(0, width)
                 .mapToObj(Position::new)
@@ -38,10 +42,11 @@ public class RungLadder {
                 .toList());
     }
 
-    public List<List<Boolean>> renderRows() {
-        return rungRows.stream()
+    @Override
+    public LadderShape render() {
+        return new LadderShape(rungRows.stream()
                 .map(RungRow::render)
-                .toList();
+                .toList());
     }
 
     @Override

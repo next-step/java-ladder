@@ -6,33 +6,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
+import nextstep.ladder.enginecore.LadderShape;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowShape;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-class LadderTest {
+class LineLadderTest {
 
     @Test
     @DisplayName("높이만큼의 Line을 가진 사다리를 생성한다")
     void create() {
         Participants participants = new Participants("pobi,honux,crong,jk");
 
-        Ladder ladder = new Ladder(new Height(3), participants, () -> CONNECTED);
+        LineLadder ladder = new LineLadder(new Height(3), participants, () -> CONNECTED);
 
         Line expectedLine = new Line(CONNECTED, DISCONNECTED, CONNECTED);
-        assertThat(ladder).isEqualTo(new Ladder(expectedLine, expectedLine, expectedLine));
-    }
-
-    @Test
-    @DisplayName("출력을 위해 Line 목록을 제공한다")
-    void lines() {
-        Line line = new Line(CONNECTED, DISCONNECTED);
-        Ladder ladder = new Ladder(line, line);
-
-        assertThat(ladder.lines()).containsExactly(line, line);
+        assertThat(ladder).isEqualTo(new LineLadder(expectedLine, expectedLine, expectedLine));
     }
 
     @ParameterizedTest
@@ -41,7 +34,7 @@ class LadderTest {
     void climb(int startPosition, int expectedPosition) {
         // |-----|     |-----|
         // |     |-----|     |
-        Ladder ladder = new Ladder(
+        LineLadder ladder = new LineLadder(
                 new Line(CONNECTED, DISCONNECTED, CONNECTED),
                 new Line(DISCONNECTED, CONNECTED, DISCONNECTED));
 
@@ -51,10 +44,22 @@ class LadderTest {
     @Test
     @DisplayName("모든 시작 위치의 도착 위치를 EndPositions로 반환한다")
     void endPositions() {
-        Ladder ladder = new Ladder(
+        LineLadder ladder = new LineLadder(
                 new Line(CONNECTED, DISCONNECTED, CONNECTED),
                 new Line(DISCONNECTED, CONNECTED, DISCONNECTED));
 
-        assertThat(ladder.endPositions(4)).isEqualTo(new EndPositions(2, 0, 3, 1));
+        assertThat(ladder.endPositions()).isEqualTo(new EndPositions(2, 0, 3, 1));
+    }
+
+    @Test
+    @DisplayName("렌더링용 사다리 모양을 반환한다")
+    void render() {
+        LineLadder ladder = new LineLadder(
+                new Line(CONNECTED, DISCONNECTED, CONNECTED),
+                new Line(DISCONNECTED, CONNECTED, DISCONNECTED));
+
+        assertThat(ladder.render()).isEqualTo(new LadderShape(
+                new RowShape(true, false, true),
+                new RowShape(false, true, false)));
     }
 }
