@@ -13,6 +13,7 @@ import nextstep.ladder.lineengine.Point;
 import nextstep.ladder.lineengine.RandomLineGenerator;
 import nextstep.ladder.rungengine.RandomRungRowGenerator;
 import nextstep.ladder.rungengine.RungLadderEngine;
+import nextstep.ladder.rungengine.RungRow;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -26,7 +27,7 @@ class LadderEngineTest {
         // 두 엔진의 generator는 타입이 다르지만, 같은 가로선 배치(|-----|     |-----|)를 내도록 맞춘다.
         return Stream.of(
                 new LineLadderEngine(() -> Point.CONNECTED),
-                new RungLadderEngine(width -> Set.of(0, 2)));
+                new RungLadderEngine(width -> new RungRow(width, Set.of(0, 2))));
     }
 
     static Stream<LadderEngine> randomEngines() {

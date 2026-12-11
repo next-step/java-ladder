@@ -2,17 +2,15 @@ package nextstep.ladder.rungengine;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.IntStream;
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
 import nextstep.ladder.enginecore.Position;
-import nextstep.ladder.enginecore.RowRule;
 
 public class RungLadder {
 
     private final int width;
-    private final List<Set<Integer>> rungRows;
+    private final List<RungRow> rungRows;
 
     public RungLadder(Height height, int width, RungRowGenerator rowGenerator) {
         this(width, IntStream.range(0, height.value())
@@ -20,35 +18,17 @@ public class RungLadder {
                 .toList());
     }
 
-    public RungLadder(int width, List<Set<Integer>> rungRows) {
+    public RungLadder(int width, List<RungRow> rungRows) {
         this.width = width;
-        this.rungRows = rungRows.stream()
-                .map(rungRow -> validateRungRow(width, rungRow))
-                .map(Set::copyOf)
-                .toList();
-    }
-
-    private static Set<Integer> validateRungRow(int width, Set<Integer> rungRow) {
-        RowRule.validateNoOverlap(width - 1, rungRow::contains);
-        return rungRow;
+        this.rungRows = List.copyOf(rungRows);
     }
 
     public Position climb(Position startPosition) {
-        int column = startPosition.value();
-        for (Set<Integer> rungRow : rungRows) {
-            column = moveColumn(rungRow, column);
+        Position position = startPosition;
+        for (RungRow rungRow : rungRows) {
+            position = rungRow.move(position);
         }
-        return new Position(column);
-    }
-
-    private int moveColumn(Set<Integer> rungRow, int column) {
-        if (rungRow.contains(column)) {
-            return column + 1;
-        }
-        if (rungRow.contains(column - 1)) {
-            return column - 1;
-        }
-        return column;
+        return position;
     }
 
     public EndPositions endPositions() {
@@ -60,13 +40,7 @@ public class RungLadder {
 
     public List<List<Boolean>> renderRows() {
         return rungRows.stream()
-                .map(this::renderRow)
-                .toList();
-    }
-
-    private List<Boolean> renderRow(Set<Integer> rungRow) {
-        return IntStream.range(0, width - 1)
-                .mapToObj(rungRow::contains)
+                .map(RungRow::render)
                 .toList();
     }
 

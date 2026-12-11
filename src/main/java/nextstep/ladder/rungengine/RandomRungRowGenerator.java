@@ -9,23 +9,23 @@ public class RandomRungRowGenerator implements RungRowGenerator {
     private final Random random = new Random();
 
     @Override
-    public Set<Integer> generateRow(int width) {
-        Set<Integer> rungRow = new LinkedHashSet<>();
+    public RungRow generateRow(int width) {
+        Set<Integer> rungs = new LinkedHashSet<>();
         for (int rung = 0; rung < width - 1; rung++) {
-            addRungIfPossible(rungRow, rung);
+            addRungIfPossible(rungs, rung);
         }
-        if (rungRow.isEmpty()) {
-            rungRow.add(random.nextInt(width - 1));
+        if (rungs.isEmpty()) {
+            rungs.add(random.nextInt(width - 1));
         }
-        return rungRow;
+        return new RungRow(width, rungs);
     }
 
-    private void addRungIfPossible(Set<Integer> rungRow, int rung) {
-        if (rungRow.contains(rung - 1)) {
+    private void addRungIfPossible(Set<Integer> rungs, int rung) {
+        if (rungs.contains(rung - 1)) {
             return;
         }
         if (random.nextBoolean()) {
-            rungRow.add(rung);
+            rungs.add(rung);
         }
     }
 }
