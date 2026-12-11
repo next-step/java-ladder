@@ -3,10 +3,10 @@ package nextstep.ladder.lineengine;
 import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowRule;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.IntStream;
 
 public class Line {
 
@@ -30,11 +30,7 @@ public class Line {
     }
 
     private void validateNoOverlap(List<Boolean> points) {
-        boolean overlapped = IntStream.range(1, points.size())
-                .anyMatch(point -> points.get(point - 1) && points.get(point));
-        if (overlapped) {
-            throw new IllegalArgumentException("가로 라인은 연속으로 겹칠 수 없습니다.");
-        }
+        RowRule.validateNoOverlap(points.size(), points::get);
     }
 
     private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {

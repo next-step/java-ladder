@@ -9,6 +9,7 @@ import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
 import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowRule;
 
 public class RungLadder {
 
@@ -24,16 +25,13 @@ public class RungLadder {
     public RungLadder(int width, List<Set<Integer>> rungRows) {
         this.width = width;
         this.rungRows = rungRows.stream()
-                .map(RungLadder::validateRungRow)
+                .map(rungRow -> validateRungRow(width, rungRow))
                 .map(Set::copyOf)
                 .toList();
     }
 
-    private static Set<Integer> validateRungRow(Set<Integer> rungRow) {
-        boolean overlapped = rungRow.stream().anyMatch(rung -> rungRow.contains(rung - 1));
-        if (overlapped) {
-            throw new IllegalArgumentException("가로 라인은 연속으로 겹칠 수 없습니다.");
-        }
+    private static Set<Integer> validateRungRow(int width, Set<Integer> rungRow) {
+        RowRule.validateNoOverlap(width - 1, rungRow::contains);
         return rungRow;
     }
 
