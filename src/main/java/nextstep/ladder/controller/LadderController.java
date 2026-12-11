@@ -3,7 +3,6 @@ package nextstep.ladder.controller;
 import nextstep.ladder.domain.GameResult;
 import nextstep.ladder.domain.Height;
 import nextstep.ladder.domain.Ladder;
-import nextstep.ladder.domain.LadderGame;
 import nextstep.ladder.domain.LineGenerator;
 import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Participants;
@@ -25,10 +24,9 @@ public class LadderController {
         Participants participants = new Participants(InputView.readParticipantNames());
         Prizes prizes = new Prizes(InputView.readPrizes());
         Height height = new Height(InputView.readMaximumHeight());
-        Ladder ladder = new Ladder(height, participants, lineGenerator);
-        LadderGame ladderGame = new LadderGame(participants, ladder, prizes);
+        Ladder ladder = new Ladder(height, participants.count(), lineGenerator);
         ResultView.printLadder(participants, ladder, prizes);
-        showResults(ladderGame.play());
+        showResults(new GameResult(participants, ladder.play(), prizes));
     }
 
     private void showResults(GameResult gameResult) {

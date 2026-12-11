@@ -1,15 +1,16 @@
 package nextstep.ladder.domain;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
-import java.util.stream.IntStream;
 
 public class Ladder {
 
     private final List<Line> lines;
 
-    public Ladder(Height height, Participants participants, LineGenerator lineGenerator) {
-        this(height.generateLines(() -> new Line(participants, lineGenerator)));
+    public Ladder(Height height, int width, LineGenerator lineGenerator) {
+        this(height.generateLines(() -> new Line(width, lineGenerator)));
     }
 
     public Ladder(Line... lines) {
@@ -28,11 +29,17 @@ public class Ladder {
         return position;
     }
 
-    public EndPositions endPositions(int participantCount) {
-        return new EndPositions(IntStream.range(0, participantCount)
-                .mapToObj(Position::new)
-                .map(this::climb)
-                .toList());
+    public MatchingResult play() {
+        Map<Position, Position> result = new LinkedHashMap<>();
+        for (int start = 0; start < width(); start++) {
+            Position startPosition = new Position(start);
+            result.put(startPosition, climb(startPosition));
+        }
+        return new MatchingResult(result);
+    }
+
+    private int width() {
+        return lines.get(0).width();
     }
 
     public List<Line> lines() {

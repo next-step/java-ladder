@@ -12,9 +12,7 @@ class LadderTest {
     @Test
     @DisplayName("높이만큼의 Line을 가진 사다리를 생성한다")
     void create() {
-        Participants participants = new Participants("pobi,honux,crong,jk");
-
-        Ladder ladder = new Ladder(new Height(3), participants, () -> true);
+        Ladder ladder = new Ladder(new Height(3), 4, () -> true);
 
         Line expectedLine = new Line(true, false, true);
         assertThat(ladder).isEqualTo(new Ladder(expectedLine, expectedLine, expectedLine));
@@ -43,12 +41,20 @@ class LadderTest {
     }
 
     @Test
-    @DisplayName("모든 시작 위치의 도착 위치를 EndPositions로 반환한다")
-    void endPositions() {
+    @DisplayName("모든 시작 위치의 도착 위치를 MatchingResult로 반환한다")
+    void play() {
         Ladder ladder = new Ladder(
                 new Line(true, false, true),
                 new Line(false, true, false));
 
-        assertThat(ladder.endPositions(4)).isEqualTo(new EndPositions(2, 0, 3, 1));
+        assertThat(ladder.play()).isEqualTo(new MatchingResult(2, 0, 3, 1));
+    }
+
+    @Test
+    @DisplayName("무작위 사다리라도 play는 몇 번을 호출해도 같은 결과를 반환한다")
+    void playIsRepeatable() {
+        Ladder ladder = new Ladder(new Height(5), 4, new RandomLineGenerator());
+
+        assertThat(ladder.play()).isEqualTo(ladder.play());
     }
 }
