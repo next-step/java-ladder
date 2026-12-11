@@ -1,16 +1,15 @@
 package nextstep.ladder.lineengine;
 
-import nextstep.ladder.enginecore.LineGenerator;
-import nextstep.ladder.enginecore.Participants;
-import nextstep.ladder.enginecore.Position;
-import nextstep.ladder.enginecore.RowRule;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import nextstep.ladder.enginecore.Participants;
+import nextstep.ladder.enginecore.Position;
+import nextstep.ladder.enginecore.RowRule;
 
 public class Line {
 
-    private final List<Boolean> points;
+    private final List<Point> points;
 
     public Line(Participants participants, LineGenerator lineGenerator) {
         this(participants.count(), lineGenerator);
@@ -20,39 +19,39 @@ public class Line {
         this(generatePoints(participantCount, lineGenerator));
     }
 
-    public Line(Boolean... points) {
+    public Line(Point... points) {
         this(List.of(points));
     }
 
-    public Line(List<Boolean> points) {
+    public Line(List<Point> points) {
         validateNoOverlap(points);
         this.points = List.copyOf(points);
     }
 
-    private void validateNoOverlap(List<Boolean> points) {
-        RowRule.validateNoOverlap(points.size(), points::get);
+    private void validateNoOverlap(List<Point> points) {
+        RowRule.validateNoOverlap(points.size(), point -> points.get(point).isConnected());
     }
 
-    private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {
-        List<Boolean> points = new ArrayList<>();
+    private static List<Point> generatePoints(int participantCount, LineGenerator lineGenerator) {
+        List<Point> points = new ArrayList<>();
         for (int point = 0; point < participantCount - 1; point++) {
             points.add(nextPoint(points, lineGenerator));
         }
         return points;
     }
 
-    private static boolean nextPoint(List<Boolean> points, LineGenerator lineGenerator) {
+    private static Point nextPoint(List<Point> points, LineGenerator lineGenerator) {
         if (lastPointConnected(points)) {
-            return false;
+            return Point.DISCONNECTED;
         }
         return lineGenerator.generate();
     }
 
-    private static boolean lastPointConnected(List<Boolean> points) {
+    private static boolean lastPointConnected(List<Point> points) {
         if (points.isEmpty()) {
             return false;
         }
-        return points.get(points.size() - 1);
+        return points.get(points.size() - 1).isConnected();
     }
 
     public Position move(Position position) {
@@ -77,10 +76,10 @@ public class Line {
         if (point < 0 || point >= points.size()) {
             return false;
         }
-        return points.get(point);
+        return points.get(point).isConnected();
     }
 
-    public List<Boolean> points() {
+    public List<Point> points() {
         return points;
     }
 

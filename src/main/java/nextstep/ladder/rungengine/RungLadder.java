@@ -1,13 +1,11 @@
 package nextstep.ladder.rungengine;
 
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.IntStream;
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
-import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Position;
 import nextstep.ladder.enginecore.RowRule;
 
@@ -16,9 +14,9 @@ public class RungLadder {
     private final int width;
     private final List<Set<Integer>> rungRows;
 
-    public RungLadder(Height height, int width, LineGenerator lineGenerator) {
+    public RungLadder(Height height, int width, RungRowGenerator rowGenerator) {
         this(width, IntStream.range(0, height.value())
-                .mapToObj(row -> generateRungRow(width, lineGenerator))
+                .mapToObj(row -> rowGenerator.generateRow(width))
                 .toList());
     }
 
@@ -33,23 +31,6 @@ public class RungLadder {
     private static Set<Integer> validateRungRow(int width, Set<Integer> rungRow) {
         RowRule.validateNoOverlap(width - 1, rungRow::contains);
         return rungRow;
-    }
-
-    private static Set<Integer> generateRungRow(int width, LineGenerator lineGenerator) {
-        Set<Integer> rungRow = new LinkedHashSet<>();
-        for (int rung = 0; rung < width - 1; rung++) {
-            addRungIfPossible(rungRow, rung, lineGenerator);
-        }
-        return rungRow;
-    }
-
-    private static void addRungIfPossible(Set<Integer> rungRow, int rung, LineGenerator lineGenerator) {
-        if (rungRow.contains(rung - 1)) {
-            return;
-        }
-        if (lineGenerator.generate()) {
-            rungRow.add(rung);
-        }
     }
 
     public Position climb(Position startPosition) {

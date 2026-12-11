@@ -6,7 +6,6 @@ import nextstep.ladder.engine.LadderResult;
 import nextstep.ladder.enginecore.EngineResult;
 import nextstep.ladder.enginecore.GameResult;
 import nextstep.ladder.enginecore.Height;
-import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Name;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Prize;
@@ -14,10 +13,10 @@ import nextstep.ladder.enginecore.Prizes;
 
 public class RungLadderEngine implements LadderEngine {
 
-    private final LineGenerator lineGenerator;
+    private final RungRowGenerator rowGenerator;
 
-    public RungLadderEngine(LineGenerator lineGenerator) {
-        this.lineGenerator = lineGenerator;
+    public RungLadderEngine(RungRowGenerator rowGenerator) {
+        this.rowGenerator = rowGenerator;
     }
 
     @Override
@@ -25,7 +24,7 @@ public class RungLadderEngine implements LadderEngine {
         Participants participants = new Participants(names.stream().map(Name::new).toList());
         Prizes prizeList = new Prizes(prizes.stream().map(Prize::new).toList());
         validateCountMatch(participants, prizeList);
-        RungLadder ladder = new RungLadder(new Height(height), participants.count(), lineGenerator);
+        RungLadder ladder = new RungLadder(new Height(height), participants.count(), rowGenerator);
         GameResult gameResult = new GameResult(participants, ladder.endPositions(), prizeList);
         return new EngineResult(participants, ladder.renderRows(), prizeList, gameResult);
     }

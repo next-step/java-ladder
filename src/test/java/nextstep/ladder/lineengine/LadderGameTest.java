@@ -1,14 +1,13 @@
 package nextstep.ladder.lineengine;
 
-import nextstep.ladder.enginecore.Height;
-import nextstep.ladder.enginecore.Participants;
-import nextstep.ladder.enginecore.Prizes;
-import nextstep.ladder.enginecore.RandomLineGenerator;
-
+import static nextstep.ladder.lineengine.Point.CONNECTED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
+import nextstep.ladder.enginecore.Height;
+import nextstep.ladder.enginecore.Participants;
+import nextstep.ladder.enginecore.Prizes;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +17,7 @@ class LadderGameTest {
     @DisplayName("참여자·사다리·실행 결과로 게임을 생성한다")
     void create() {
         Participants participants = new Participants("pobi,honux");
-        Ladder ladder = new Ladder(new Height(2), participants, () -> true);
+        Ladder ladder = new Ladder(new Height(2), participants, () -> CONNECTED);
         Prizes prizes = new Prizes("꽝,5000");
 
         assertThatCode(() -> new LadderGame(participants, ladder, prizes))
@@ -29,7 +28,7 @@ class LadderGameTest {
     @DisplayName("실행 결과 개수가 참여자 수와 다르면 예외가 발생한다")
     void createWithMismatchedPrizeCount() {
         Participants participants = new Participants("pobi,honux");
-        Ladder ladder = new Ladder(new Height(2), participants, () -> true);
+        Ladder ladder = new Ladder(new Height(2), participants, () -> CONNECTED);
         Prizes prizes = new Prizes("꽝,5000,3000");
 
         assertThatIllegalArgumentException()

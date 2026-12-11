@@ -5,7 +5,6 @@ import nextstep.ladder.engine.LadderEngine;
 import nextstep.ladder.engine.LadderResult;
 import nextstep.ladder.enginecore.EngineResult;
 import nextstep.ladder.enginecore.Height;
-import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Name;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Prize;
@@ -30,7 +29,13 @@ public class LineLadderEngine implements LadderEngine {
 
     private List<List<Boolean>> renderLines(Ladder ladder) {
         return ladder.lines().stream()
-                .map(Line::points)
+                .map(this::renderLine)
+                .toList();
+    }
+
+    private List<Boolean> renderLine(Line line) {
+        return line.points().stream()
+                .map(Point::isConnected)
                 .toList();
     }
 }

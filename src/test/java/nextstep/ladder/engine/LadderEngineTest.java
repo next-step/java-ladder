@@ -5,8 +5,13 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import nextstep.ladder.lineengine.LineLadderEngine;
+import nextstep.ladder.lineengine.Point;
+import nextstep.ladder.lineengine.RandomLineGenerator;
+import nextstep.ladder.rungengine.RandomRungRowGenerator;
 import nextstep.ladder.rungengine.RungLadderEngine;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -17,12 +22,21 @@ class LadderEngineTest {
     private static final List<String> NAMES = List.of("pobi", "honux", "crong", "jk");
     private static final List<String> PRIZES = List.of("꽝", "5000", "꽝", "3000");
 
-    static Stream<LadderEngine> alwaysConnectedEngines() {
-        return Stream.of(new LineLadderEngine(() -> true), new RungLadderEngine(() -> true));
+    static Stream<LadderEngine> equivalentFixedEngines() {
+        // 두 엔진의 generator는 타입이 다르지만, 같은 가로선 배치(|-----|     |-----|)를 내도록 맞춘다.
+        return Stream.of(
+                new LineLadderEngine(() -> Point.CONNECTED),
+                new RungLadderEngine(width -> Set.of(0, 2)));
+    }
+
+    static Stream<LadderEngine> randomEngines() {
+        return Stream.of(
+                new LineLadderEngine(new RandomLineGenerator()),
+                new RungLadderEngine(new RandomRungRowGenerator()));
     }
 
     @ParameterizedTest
-    @MethodSource("alwaysConnectedEngines")
+    @MethodSource("equivalentFixedEngines")
     @DisplayName("어떤 엔진 구현체든 같은 입력과 같은 가로선 배치면 같은 결과를 낸다")
     void enginesProduceSameResult(LadderEngine engine) {
         LadderResult result = engine.run(NAMES, PRIZES, 1);
@@ -38,7 +52,31 @@ class LadderEngineTest {
     }
 
     @ParameterizedTest
-    @MethodSource("alwaysConnectedEngines")
+    @MethodSource("randomEngines")
+    @DisplayName("생성 전략이 달라도 모든 엔진은 결과 계약의 불변식을 지킨다")
+    void enginesKeepResultContract(LadderEngine engine) {
+        LadderResult result = engine.run(NAMES, PRIZES, 5);
+
+        assertThat(result.participantNames()).isEqualTo(NAMES);
+        assertThat(result.prizeNames()).isEqualTo(PRIZES);
+        assertThat(result.lines()).hasSize(5)
+                .allSatisfy(line -> {
+                    assertThat(line).hasSize(NAMES.size() - 1);
+                    assertThat(hasOverlap(line)).isFalse();
+                });
+        assertThat(result.allResults().keySet()).containsExactlyElementsOf(NAMES);
+        assertThat(result.allResults().values()).containsExactlyInAnyOrderElementsOf(PRIZES);
+        NAMES.forEach(name ->
+                assertThat(result.prizeOf(name)).isEqualTo(result.allResults().get(name)));
+    }
+
+    private boolean hasOverlap(List<Boolean> line) {
+        return IntStream.range(1, line.size())
+                .anyMatch(point -> line.get(point - 1) && line.get(point));
+    }
+
+    @ParameterizedTest
+    @MethodSource("equivalentFixedEngines")
     @DisplayName("참여자 이름으로 당첨 결과를 조회할 수 있다")
     void prizeOf(LadderEngine engine) {
         LadderResult result = engine.run(NAMES, PRIZES, 1);
@@ -47,7 +85,7 @@ class LadderEngineTest {
     }
 
     @ParameterizedTest
-    @MethodSource("alwaysConnectedEngines")
+    @MethodSource("equivalentFixedEngines")
     @DisplayName("존재하지 않는 참여자를 조회하면 예외가 발생한다")
     void prizeOfUnknownName(LadderEngine engine) {
         LadderResult result = engine.run(NAMES, PRIZES, 1);
@@ -57,7 +95,7 @@ class LadderEngineTest {
     }
 
     @ParameterizedTest
-    @MethodSource("alwaysConnectedEngines")
+    @MethodSource("equivalentFixedEngines")
     @DisplayName("실행 결과 개수가 참여자 수와 다르면 예외가 발생한다")
     void mismatchedPrizeCount(LadderEngine engine) {
         assertThatIllegalArgumentException()

@@ -41,7 +41,7 @@ class RungLadderTest {
     @Test
     @DisplayName("렌더링용 가로선 배치를 반환한다")
     void renderRows() {
-        RungLadder ladder = new RungLadder(new Height(2), 3, () -> true);
+        RungLadder ladder = new RungLadder(new Height(2), 3, width -> Set.of(0));
 
         assertThat(ladder.renderRows()).containsExactly(
                 List.of(true, false),

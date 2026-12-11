@@ -2,7 +2,6 @@ package nextstep.ladder.lineengine;
 
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
-import nextstep.ladder.enginecore.LineGenerator;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Position;
 import java.util.List;

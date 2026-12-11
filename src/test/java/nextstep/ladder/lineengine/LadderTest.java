@@ -1,12 +1,13 @@
 package nextstep.ladder.lineengine;
 
+import static nextstep.ladder.lineengine.Point.CONNECTED;
+import static nextstep.ladder.lineengine.Point.DISCONNECTED;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import nextstep.ladder.enginecore.EndPositions;
 import nextstep.ladder.enginecore.Height;
 import nextstep.ladder.enginecore.Participants;
 import nextstep.ladder.enginecore.Position;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -19,16 +20,16 @@ class LadderTest {
     void create() {
         Participants participants = new Participants("pobi,honux,crong,jk");
 
-        Ladder ladder = new Ladder(new Height(3), participants, () -> true);
+        Ladder ladder = new Ladder(new Height(3), participants, () -> CONNECTED);
 
-        Line expectedLine = new Line(true, false, true);
+        Line expectedLine = new Line(CONNECTED, DISCONNECTED, CONNECTED);
         assertThat(ladder).isEqualTo(new Ladder(expectedLine, expectedLine, expectedLine));
     }
 
     @Test
     @DisplayName("출력을 위해 Line 목록을 제공한다")
     void lines() {
-        Line line = new Line(true, false);
+        Line line = new Line(CONNECTED, DISCONNECTED);
         Ladder ladder = new Ladder(line, line);
 
         assertThat(ladder.lines()).containsExactly(line, line);
@@ -41,8 +42,8 @@ class LadderTest {
         // |-----|     |-----|
         // |     |-----|     |
         Ladder ladder = new Ladder(
-                new Line(true, false, true),
-                new Line(false, true, false));
+                new Line(CONNECTED, DISCONNECTED, CONNECTED),
+                new Line(DISCONNECTED, CONNECTED, DISCONNECTED));
 
         assertThat(ladder.climb(new Position(startPosition))).isEqualTo(new Position(expectedPosition));
     }
@@ -51,8 +52,8 @@ class LadderTest {
     @DisplayName("모든 시작 위치의 도착 위치를 EndPositions로 반환한다")
     void endPositions() {
         Ladder ladder = new Ladder(
-                new Line(true, false, true),
-                new Line(false, true, false));
+                new Line(CONNECTED, DISCONNECTED, CONNECTED),
+                new Line(DISCONNECTED, CONNECTED, DISCONNECTED));
 
         assertThat(ladder.endPositions(4)).isEqualTo(new EndPositions(2, 0, 3, 1));
     }
