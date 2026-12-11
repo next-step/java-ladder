@@ -16,7 +16,9 @@ public class RungLadder {
     private final List<Set<Integer>> rungRows;
 
     public RungLadder(Height height, int width, LineGenerator lineGenerator) {
-        this(width, height.generateLines(() -> generateRungRow(width, lineGenerator)));
+        this(width, IntStream.range(0, height.value())
+                .mapToObj(row -> generateRungRow(width, lineGenerator))
+                .toList());
     }
 
     public RungLadder(int width, List<Set<Integer>> rungRows) {

@@ -12,11 +12,11 @@ import org.junit.jupiter.params.provider.ValueSource;
 class HeightTest {
 
     @Test
-    @DisplayName("높이만큼 요소를 생성한다")
-    void generateLines() {
+    @DisplayName("높이 값을 반환한다")
+    void value() {
         Height height = new Height(3);
 
-        assertThat(height.generateLines(() -> "line")).containsExactly("line", "line", "line");
+        assertThat(height.value()).isEqualTo(3);
     }
 
     @Test

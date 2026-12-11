@@ -14,7 +14,9 @@ public class Ladder {
     private final List<Line> lines;
 
     public Ladder(Height height, Participants participants, LineGenerator lineGenerator) {
-        this(height.generateLines(() -> new Line(participants, lineGenerator)));
+        this(IntStream.range(0, height.value())
+                .mapToObj(row -> new Line(participants, lineGenerator))
+                .toList());
     }
 
     public Ladder(Line... lines) {

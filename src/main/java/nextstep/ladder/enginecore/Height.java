@@ -1,9 +1,5 @@
 package nextstep.ladder.enginecore;
 
-import java.util.List;
-import java.util.function.Supplier;
-import java.util.stream.Stream;
-
 public class Height {
 
     private static final int MINIMUM_VALUE = 1;
@@ -21,9 +17,7 @@ public class Height {
         }
     }
 
-    public <T> List<T> generateLines(Supplier<T> lineSupplier) {
-        return Stream.generate(lineSupplier)
-                .limit(value)
-                .toList();
+    public int value() {
+        return value;
     }
 }
