@@ -3,8 +3,8 @@
 ## 의존 방향
 
 ```
-view.InputView  ─┐
-view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line ──▶ domain.Direction
+nextstep.ladder.view.InputView  ─┐
+nextstep.ladder.view.ResultView ─┴─▶ nextstep.ladder.domain.Ladder ──▶ domain.Line ──▶ domain.Direction
                      domain.Players ──▶ domain.Name
 ```
 

@@ -44,7 +44,7 @@ Object Graph 를 설계한다.
 2. **GREEN** — 통과시키는 가장 작은 구현. 이 단계에서 앞서가지 않는다.
 3. **REFACTOR** — `docs/domain-rule.md` 위반을 제거한다. 테스트가 green 인지 확인한다.
    이 저장소는 `nextstep/fp`·`nextstep/optional` 학습 테스트 6개가 받아온 그대로 실패한다(미완성 연습 문제).
-   미션 범위가 아니므로 `./gradlew test --tests 'ladder.*'` 로 확인한다.
+   미션 범위가 아니므로 `./gradlew test --tests 'nextstep.ladder.*'` 로 확인한다.
 4. `docs/todo.md` 의 해당 체크박스를 `[x]` 로 바꾼다.
 5. 커밋한다. 메시지는 체크박스 문장을 그대로 쓰되 `feat:` / `refactor:` / `test:` 를 앞에 붙인다.
 

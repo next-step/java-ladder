@@ -1,4 +1,4 @@
-package ladder.domain;
+package nextstep.ladder.domain;
 
 public record Direction(boolean left, boolean right) {
 
