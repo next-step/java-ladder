@@ -13,4 +13,11 @@ public record Direction(boolean left, boolean right) {
     public static Direction first(BooleanSupplier generator) {
         return new Direction(false, generator.getAsBoolean());
     }
+
+    public Direction next(BooleanSupplier generator) {
+        if (right) {
+            return new Direction(true, false);
+        }
+        return new Direction(false, generator.getAsBoolean());
+    }
 }
