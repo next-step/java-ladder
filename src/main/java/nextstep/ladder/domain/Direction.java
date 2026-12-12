@@ -26,10 +26,6 @@ public enum Direction {
         return STRAIGHT;
     }
 
-    public boolean isRight() {
-        return this == RIGHT;
-    }
-
     private static Direction of(BooleanSupplier generator) {
         if (generator.getAsBoolean()) {
             return RIGHT;

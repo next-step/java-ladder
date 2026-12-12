@@ -32,7 +32,8 @@ nextstep.ladder.view.ResultView ─┴─▶ nextstep.ladder.domain.Ladder ─�
 
 한 칸에서 갈 수 있는 방향. `LEFT` / `RIGHT` / `STRAIGHT` 세 상태를 가진 enum.
 
-- 할 수 있는 것: 첫 칸을 만든다 / **직전 칸에서 다음 칸을 유도한다** / 마지막 칸을 만든다 / 오른쪽으로 가는지 알려준다
+- 할 수 있는 것: 첫 칸을 만든다 / **직전 칸에서 다음 칸을 유도한다** / 마지막 칸을 만든다
+- 접근자가 없다. 뷰는 `direction == Direction.RIGHT` 로 직접 비교한다 — enum 상수 비교는 값을 꺼내는 것이 아니다.
 - 의존: 없음 (`BooleanSupplier` 주입)
 
 **직전 칸이 `RIGHT` 면 이번 칸은 반드시 `LEFT`.** 발판 하나를 두 칸이 공유하므로,

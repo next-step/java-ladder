@@ -40,7 +40,7 @@ public class ResultView {
     }
 
     private static String toCell(Direction direction) {
-        if (direction.isRight()) {
+        if (direction == Direction.RIGHT) {
             return RUNG;
         }
         return BLANK;
