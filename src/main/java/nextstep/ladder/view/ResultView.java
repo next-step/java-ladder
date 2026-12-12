@@ -1,6 +1,7 @@
 package nextstep.ladder.view;
 
 import nextstep.ladder.domain.Direction;
+import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Line;
 import nextstep.ladder.domain.Players;
 
@@ -14,8 +15,17 @@ public class ResultView {
     private static final String LEG = "|";
     private static final String RUNG = "-----";
     private static final String BLANK = "     ";
+    private static final String INDENT = "    ";
 
     private ResultView() {
+    }
+
+    public static void printResult(Players players, Ladder ladder) {
+        System.out.println();
+        System.out.println("실행결과");
+        System.out.println();
+        System.out.println(toNameLine(players));
+        ladder.lines().forEach(line -> System.out.println(INDENT + toLine(line)));
     }
 
     static String toNameLine(Players players) {
