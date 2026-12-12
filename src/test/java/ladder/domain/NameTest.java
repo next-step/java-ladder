@@ -16,6 +16,14 @@ class NameTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("이름이 비어 있으면 예외가 발생한다")
+    @ParameterizedTest(name = "\"{0}\"")
+    @ValueSource(strings = {"", " ", "   "})
+    void blankName(String value) {
+        assertThatThrownBy(() -> new Name(value))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @DisplayName("이름은 5글자까지 허용한다")
     @Test
     void maxLengthName() {
