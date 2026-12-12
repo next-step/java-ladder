@@ -1,0 +1,24 @@
+package ladder.domain;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.assertj.core.api.Assertions.*;
+
+class NameTest {
+
+    @DisplayName("이름이 5글자를 넘으면 예외가 발생한다")
+    @Test
+    void tooLongName() {
+        assertThatThrownBy(() -> new Name("abcdef"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("이름은 5글자까지 허용한다")
+    @Test
+    void maxLengthName() {
+        assertThat(new Name("honux").value()).isEqualTo("honux");
+    }
+}

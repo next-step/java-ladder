@@ -1,0 +1,19 @@
+package ladder.domain;
+
+public class Name {
+
+    private static final int MAX_LENGTH = 5;
+
+    private final String value;
+
+    public Name(String value) {
+        if (value.length() > MAX_LENGTH) {
+            throw new IllegalArgumentException("이름은 " + MAX_LENGTH + "글자를 넘을 수 없다: " + value);
+        }
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+}
