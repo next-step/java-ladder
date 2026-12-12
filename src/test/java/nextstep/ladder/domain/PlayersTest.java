@@ -15,12 +15,11 @@ class PlayersTest {
         assertThat(players.names()).containsExactly("pobi", "honux", "crong", "jk");
     }
 
-    @DisplayName("쉼표가 없으면 참여자가 한 명이다")
+    @DisplayName("참여자가 둘보다 적으면 사다리를 탈 수 없다")
     @Test
-    void createsSinglePlayer() {
-        Players players = new Players("pobi");
-
-        assertThat(players.names()).containsExactly("pobi");
+    void tooFewPlayers() {
+        assertThatThrownBy(() -> new Players("pobi"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("참여자 수를 센다")
