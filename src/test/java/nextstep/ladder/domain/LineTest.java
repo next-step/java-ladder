@@ -25,4 +25,24 @@ class LineTest {
         assertThatThrownBy(() -> new Line(count, () -> true))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("첫 칸부터 마지막 칸까지 방향을 이어 만든다")
+    @Test
+    void chainsDirections() {
+        Line line = new Line(4, () -> true);
+
+        assertThat(line.directions()).containsExactly(
+                new Direction(false, true),
+                new Direction(true, false),
+                new Direction(false, true),
+                new Direction(true, false));
+    }
+
+    @DisplayName("난수가 모두 거짓이면 어디로도 가지 않는다")
+    @Test
+    void chainsWithoutRungs() {
+        Line line = new Line(3, () -> false);
+
+        assertThat(line.directions()).containsOnly(new Direction(false, false));
+    }
 }
