@@ -32,10 +32,10 @@ class LineTest {
         Line line = new Line(4, () -> true);
 
         assertThat(line.directions()).containsExactly(
-                new Direction(false, true),
-                new Direction(true, false),
-                new Direction(false, true),
-                new Direction(true, false));
+                Direction.RIGHT,
+                Direction.LEFT,
+                Direction.RIGHT,
+                Direction.LEFT);
     }
 
     @DisplayName("난수가 모두 거짓이면 어디로도 가지 않는다")
@@ -43,7 +43,7 @@ class LineTest {
     void chainsWithoutRungs() {
         Line line = new Line(3, () -> false);
 
-        assertThat(line.directions()).containsOnly(new Direction(false, false));
+        assertThat(line.directions()).containsOnly(Direction.STRAIGHT);
     }
 
     @DisplayName("난수가 참이어도 마지막 칸에는 오른쪽 발판을 놓지 않는다")
@@ -52,8 +52,8 @@ class LineTest {
         Line line = new Line(3, () -> true);
 
         assertThat(line.directions()).containsExactly(
-                new Direction(false, true),
-                new Direction(true, false),
-                new Direction(false, false));
+                Direction.RIGHT,
+                Direction.LEFT,
+                Direction.STRAIGHT);
     }
 }

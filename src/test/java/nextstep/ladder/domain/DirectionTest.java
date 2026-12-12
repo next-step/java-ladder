@@ -9,43 +9,30 @@ import static org.assertj.core.api.Assertions.*;
 
 class DirectionTest {
 
-    @DisplayName("좌우로 동시에 갈 수 없다")
-    @Test
-    void cannotGoBothWays() {
-        assertThatThrownBy(() -> new Direction(true, true))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
     @DisplayName("첫 칸은 왼쪽으로 갈 수 없다")
-    @ParameterizedTest(name = "난수가 {0} 이면 오른쪽은 {1}")
-    @CsvSource({"true, true", "false, false"})
-    void firstCannotGoLeft(boolean generated, boolean right) {
-        assertThat(Direction.first(() -> generated)).isEqualTo(new Direction(false, right));
+    @ParameterizedTest(name = "난수가 {0} 이면 {1}")
+    @CsvSource({"true, RIGHT", "false, STRAIGHT"})
+    void first(boolean generated, Direction expected) {
+        assertThat(Direction.first(() -> generated)).isEqualTo(expected);
     }
 
-    @DisplayName("직전 칸이 오른쪽으로 가면 이번 칸은 왼쪽으로 가고 오른쪽으로는 가지 않는다")
+    @DisplayName("직전 칸이 오른쪽으로 가면 이번 칸은 왼쪽으로 간다")
     @Test
     void nextAfterRight() {
-        Direction previous = new Direction(false, true);
-
-        assertThat(previous.next(() -> true)).isEqualTo(new Direction(true, false));
+        assertThat(Direction.RIGHT.next(() -> true)).isEqualTo(Direction.LEFT);
     }
 
-    @DisplayName("직전 칸이 오른쪽으로 가지 않으면 난수가 오른쪽 여부를 정한다")
-    @ParameterizedTest(name = "직전이 왼쪽 {0}, 난수 {1} 이면 오른쪽은 {2}")
-    @CsvSource({"false, true, true", "false, false, false", "true, true, true", "true, false, false"})
-    void nextAfterNotRight(boolean previousLeft, boolean generated, boolean right) {
-        Direction previous = new Direction(previousLeft, false);
-
-        assertThat(previous.next(() -> generated)).isEqualTo(new Direction(false, right));
+    @DisplayName("직전 칸이 오른쪽으로 가지 않으면 난수가 방향을 정한다")
+    @ParameterizedTest(name = "직전이 {0} 이고 난수가 {1} 이면 {2}")
+    @CsvSource({"LEFT, true, RIGHT", "LEFT, false, STRAIGHT", "STRAIGHT, true, RIGHT", "STRAIGHT, false, STRAIGHT"})
+    void nextAfterNotRight(Direction previous, boolean generated, Direction expected) {
+        assertThat(previous.next(() -> generated)).isEqualTo(expected);
     }
 
     @DisplayName("마지막 칸은 오른쪽으로 갈 수 없다")
-    @ParameterizedTest(name = "직전이 오른쪽 {0} 이면 마지막은 왼쪽 {0}")
-    @CsvSource({"true", "false"})
-    void lastCannotGoRight(boolean previousRight) {
-        Direction previous = new Direction(false, previousRight);
-
-        assertThat(previous.last()).isEqualTo(new Direction(previousRight, false));
+    @ParameterizedTest(name = "직전이 {0} 이면 {1}")
+    @CsvSource({"RIGHT, LEFT", "LEFT, STRAIGHT", "STRAIGHT, STRAIGHT"})
+    void last(Direction previous, Direction expected) {
+        assertThat(previous.last()).isEqualTo(expected);
     }
 }
