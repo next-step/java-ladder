@@ -4,7 +4,7 @@
 
 ```
 view.InputView  ─┐
-view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line
+view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line ──▶ domain.Direction
                      domain.Players ──▶ domain.Name
 ```
 
@@ -28,17 +28,29 @@ view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line
 - 할 수 있는 것: 쉼표로 구분된 문자열에서 만들어진다 / 인원 수를 센다 / 이름을 순서대로 준다
 - 의존: `Name`
 
-### 3. `Line`
+### 3. `Direction`
+
+한 칸에서 갈 수 있는 방향. 값 객체.
+
+- 가진 것: 왼쪽 여부, 오른쪽 여부
+- 할 수 있는 것: 좌우 동시를 거절한다 / 첫 칸을 만든다 / **직전 칸에서 다음 칸을 유도한다** / 마지막 칸을 만든다 / 오른쪽으로 가는지 알려준다
+- 의존: 없음 (`BooleanSupplier` 주입)
+
+**왼쪽을 뽑지 않고 직전 칸의 오른쪽에서 받는다.** 발판 하나를 두 칸이 공유하므로,
+이렇게 하면 겹침은 검사해서 막는 것이 아니라 만들 수 없는 것이 된다.
+요구사항의 "어느 방향으로 이동할지 결정할 수 없다" 를 그대로 이름으로 들고 있다.
+
+이동(`move`)은 2단계에서 더한다. 지금은 부르는 곳이 없다.
+
+### 4. `Line`
 
 사다리 한 줄. 일급 컬렉션.
 
-- 가진 것: 발판 여부 목록 (`List<Boolean>`, 크기 = 인원 수 − 1)
-- 할 수 있는 것: 인원 수와 난수 공급자로 만들어진다 / **직전 발판이 놓였으면 이번 발판은 놓지 않는다** / 발판 상태를 순서대로 준다
-- 의존: 없음 (`BooleanSupplier` 주입)
+- 가진 것: `Direction` 목록 (크기 = 인원 수)
+- 할 수 있는 것: 첫 칸부터 마지막 칸까지 이어 만들어진다 / 방향을 순서대로 준다
+- 의존: `Direction`
 
-겹침 방지가 여기 산다. 생성 시점에 막으므로 겹친 `Line` 은 존재할 수 없다.
-
-### 4. `Ladder`
+### 5. `Ladder`
 
 사다리. 일급 컬렉션.
 
@@ -46,7 +58,7 @@ view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line
 - 할 수 있는 것: 높이·인원 수·난수 공급자로 만들어진다 / 줄을 순서대로 준다
 - 의존: `Line`
 
-### 5. `InputView` / `ResultView`
+### 6. `InputView` / `ResultView`
 
 - `InputView`: 이름 문자열을 읽는다 / 높이를 읽는다. 파싱은 도메인에 맡기고 읽기만 한다.
 - `ResultView`: 이름 줄을 출력한다 / 사다리를 출력한다. **폭 5칸 정렬은 출력 형식이므로 여기 산다.**
@@ -60,9 +72,10 @@ view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line
 
 1. `Name`
 2. `Players`
-3. `Line`
-4. `Ladder`
-5. `InputView` / `ResultView` / `Main`
+3. `Direction`
+4. `Line`
+5. `Ladder`
+6. `InputView` / `ResultView` / `Main`
 
 ## 출력 형식
 
@@ -74,11 +87,10 @@ view.ResultView ─┴─▶ domain.Ladder ──▶ domain.Line
 ```
 
 - 이름 줄: 각 이름을 폭 5로 **우측 정렬**하고 공백 한 칸으로 잇는다. 이름 끝이 다리 위치와 맞는다.
-- 사다리 줄: 공백 4칸 + `|` + 발판마다 (`-----` 또는 공백 5칸) + `|`
+- 사다리 줄: 공백 4칸 + `|` + 칸마다 (`-----` 또는 공백 5칸) + `|`
+- 마지막 칸의 오른쪽은 항상 비어 있으므로 그리지 않는다. 그릴 칸은 인원 수 − 1 개다.
 
 ## 결정하지 않은 것
 
 - **높이를 포장할지.** 요구사항에 높이 제약이 없어서 `int` 로 둔다. 1 미만을 거절해야 한다면 `Height` 를 만든다.
-- **발판을 객체로 올릴지.** 2단계(게임 실행)에서 이동 방향이 필요해지면 `Boolean` 을 `Point` 로 올린다. 1단계는 생성만이라 올리지 않는다.
-- **직전 발판이 놓였을 때 난수 공급자를 부를지.** `!previous && generator.getAsBoolean()` 은 단축 평가라 공급자를 **건너뛴다.**
-  테스트에 고정 수열을 넣을 때 소비되는 개수가 결과에 따라 달라진다. 항상 부르고 결과를 버리는 쪽이 테스트는 읽기 쉽다. `Line` 구현할 때 정한다.
+- **`Direction.move()` 를 언제 더할지.** 2단계(게임 실행)에서. 지금 만들면 부르는 곳이 없다.
