@@ -2,6 +2,8 @@ package nextstep.ladder.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.*;
 
@@ -12,5 +14,12 @@ class DirectionTest {
     void cannotGoBothWays() {
         assertThatThrownBy(() -> new Direction(true, true))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("첫 칸은 왼쪽으로 갈 수 없다")
+    @ParameterizedTest(name = "난수가 {0} 이면 오른쪽은 {1}")
+    @CsvSource({"true, true", "false, false"})
+    void firstCannotGoLeft(boolean generated, boolean right) {
+        assertThat(Direction.first(() -> generated)).isEqualTo(new Direction(false, right));
     }
 }
