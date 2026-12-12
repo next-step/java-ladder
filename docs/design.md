@@ -70,7 +70,14 @@ enum 은 유효한 상태만 존재하므로 가드가 사라진다 — 잘못�
 - 할 수 있는 것: 높이·인원 수·난수 공급자로 만들어진다 / 줄을 순서대로 준다
 - 의존: `Line`
 
-### 7. `InputView` / `ResultView`
+### 7. `RandomRungGenerator`
+
+발판을 놓을지 무작위로 정한다. `BooleanSupplier` 구현.
+
+- 의존: 없음
+- 난수라 단위 테스트하지 않는다 (규칙 14). 도메인은 `BooleanSupplier` 로만 받으므로 테스트에서는 람다를 넣는다.
+
+### 8. `InputView` / `ResultView`
 
 - `InputView`: 이름 문자열을 읽는다 / 높이를 읽는다. 파싱은 도메인에 맡기고 읽기만 한다.
 - `ResultView`: 이름 줄을 출력한다 / 사다리를 출력한다. **폭 5칸 정렬은 출력 형식이므로 여기 산다.**
@@ -88,7 +95,8 @@ enum 은 유효한 상태만 존재하므로 가드가 사라진다 — 잘못�
 4. `Line`
 5. `Height`
 6. `Ladder`
-7. `InputView` / `ResultView` / `LadderApplication`
+7. `RandomRungGenerator`
+8. `InputView` / `ResultView` / `LadderApplication`
 
 ## 출력 형식
 
