@@ -41,16 +41,26 @@ class GameResultTest {
     }
 
     @Test
-    @DisplayName("참여자·도착 위치·실행 결과로 게임 결과를 생성한다")
-    void createFromEndPositions() {
+    @DisplayName("참여자·매칭 결과·실행 결과로 게임 결과를 생성한다")
+    void createFromMatchingResult() {
         GameResult gameResult = new GameResult(
                 new Participants("pobi,honux"),
-                new EndPositions(1, 0),
+                new MatchingResult(1, 0),
                 new Prizes("꽝,5000"));
 
         assertThat(gameResult.all()).containsExactly(
                 entry(new Name("pobi"), new Prize("5000")),
                 entry(new Name("honux"), new Prize("꽝")));
+    }
+
+    @Test
+    @DisplayName("실행 결과 개수가 참여자 수와 다르면 예외가 발생한다")
+    void createWithMismatchedPrizeCount() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> new GameResult(
+                        new Participants("pobi,honux"),
+                        new MatchingResult(1, 0),
+                        new Prizes("꽝,5000,3000")));
     }
 
     @Test

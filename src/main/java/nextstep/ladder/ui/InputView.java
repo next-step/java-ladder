@@ -1,4 +1,4 @@
-package nextstep.ladder.view;
+package nextstep.ladder.ui;
 
 import java.util.Scanner;
 

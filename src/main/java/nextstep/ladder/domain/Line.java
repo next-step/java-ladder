@@ -9,12 +9,8 @@ public class Line {
 
     private final List<Boolean> points;
 
-    public Line(Participants participants, LineGenerator lineGenerator) {
-        this(participants.count(), lineGenerator);
-    }
-
-    public Line(int participantCount, LineGenerator lineGenerator) {
-        this(generatePoints(participantCount, lineGenerator));
+    public Line(int width, LineGenerator lineGenerator) {
+        this(generatePoints(width, lineGenerator));
     }
 
     public Line(Boolean... points) {
@@ -34,9 +30,9 @@ public class Line {
         }
     }
 
-    private static List<Boolean> generatePoints(int participantCount, LineGenerator lineGenerator) {
+    private static List<Boolean> generatePoints(int width, LineGenerator lineGenerator) {
         List<Boolean> points = new ArrayList<>();
-        for (int point = 0; point < participantCount - 1; point++) {
+        for (int point = 0; point < width - 1; point++) {
             points.add(nextPoint(points, lineGenerator));
         }
         return points;
@@ -79,6 +75,10 @@ public class Line {
             return false;
         }
         return points.get(point);
+    }
+
+    public int width() {
+        return points.size() + 1;
     }
 
     public List<Boolean> points() {
