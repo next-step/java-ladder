@@ -24,6 +24,12 @@ class NameTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("이름 앞뒤 공백은 무시한다")
+    @Test
+    void trimsName() {
+        assertThat(new Name("  pobi  ").value()).isEqualTo("pobi");
+    }
+
     @DisplayName("이름은 5글자까지 허용한다")
     @Test
     void maxLengthName() {

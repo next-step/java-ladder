@@ -10,10 +10,11 @@ public class Name {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException("이름은 비어 있을 수 없다");
         }
-        if (value.length() > MAX_LENGTH) {
-            throw new IllegalArgumentException("이름은 " + MAX_LENGTH + "글자를 넘을 수 없다: " + value);
+        String name = value.strip();
+        if (name.length() > MAX_LENGTH) {
+            throw new IllegalArgumentException("이름은 " + MAX_LENGTH + "글자를 넘을 수 없다: " + name);
         }
-        this.value = value;
+        this.value = name;
     }
 
     public String value() {
