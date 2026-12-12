@@ -39,4 +39,13 @@ class DirectionTest {
 
         assertThat(previous.next(() -> generated)).isEqualTo(new Direction(false, right));
     }
+
+    @DisplayName("마지막 칸은 오른쪽으로 갈 수 없다")
+    @ParameterizedTest(name = "직전이 오른쪽 {0} 이면 마지막은 왼쪽 {0}")
+    @CsvSource({"true", "false"})
+    void lastCannotGoRight(boolean previousRight) {
+        Direction previous = new Direction(false, previousRight);
+
+        assertThat(previous.last()).isEqualTo(new Direction(previousRight, false));
+    }
 }

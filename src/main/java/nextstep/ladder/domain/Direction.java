@@ -20,4 +20,8 @@ public record Direction(boolean left, boolean right) {
         }
         return new Direction(false, generator.getAsBoolean());
     }
+
+    public Direction last() {
+        return new Direction(right, false);
+    }
 }
