@@ -13,6 +13,10 @@ public class Players {
         this.names = toNames(names);
     }
 
+    public int count() {
+        return names.size();
+    }
+
     public List<String> names() {
         return names.stream()
                 .map(Name::value)
