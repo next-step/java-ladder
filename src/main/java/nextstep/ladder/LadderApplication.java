@@ -10,6 +10,14 @@ import nextstep.ladder.view.ResultView;
 public class LadderApplication {
 
     public static void main(String[] args) {
+        try {
+            run();
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void run() {
         Players players = new Players(InputView.readPlayerNames());
         Height height = new Height(InputView.readHeight());
 
