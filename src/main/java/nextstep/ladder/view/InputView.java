@@ -26,6 +26,12 @@ public class InputView {
         return readInt();
     }
 
+    public static String readTarget() {
+        System.out.println();
+        System.out.println("결과를 보고 싶은 사람은?");
+        return SCANNER.nextLine().strip();
+    }
+
     private static int readInt() {
         try {
             return Integer.parseInt(SCANNER.nextLine().strip());
