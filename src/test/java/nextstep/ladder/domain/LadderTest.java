@@ -46,4 +46,12 @@ class LadderTest {
 
         assertThat(ladder.ride(start)).isEqualTo(start);
     }
+    @DisplayName("발판이 없는 사다리를 타면 제자리에 도착한다")
+    @ParameterizedTest(name = "{0}번에서 출발하면 {0}번에 도착한다")
+    @ValueSource(ints = {0, 1, 2, 3})
+    void rideWithoutRungs(int start) {
+        Ladder ladder = new Ladder(PLAYERS, new Height(5), () -> false);
+
+        assertThat(ladder.ride(start)).isEqualTo(start);
+    }
 }
