@@ -3,6 +3,7 @@ package nextstep.ladder.view;
 import nextstep.ladder.domain.Direction;
 import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Line;
+import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Players;
 
 import java.util.stream.Collectors;
@@ -28,7 +29,7 @@ public class ResultView {
 
     static String toNameLine(Players players) {
         return players.names().stream()
-                .map(name -> String.format("%" + NAME_WIDTH + "s", name))
+                .map(ResultView::toColumn)
                 .collect(Collectors.joining(" "));
     }
 
@@ -37,6 +38,10 @@ public class ResultView {
                 .limit(line.directions().size() - 1L)
                 .map(ResultView::toCell)
                 .collect(Collectors.joining(LEG, LEG, LEG));
+    }
+
+    private static String toColumn(Name name) {
+        return String.format("%" + NAME_WIDTH + "s", name.value());
     }
 
     private static String toCell(Direction direction) {
