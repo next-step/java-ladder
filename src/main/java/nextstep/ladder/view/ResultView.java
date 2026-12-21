@@ -3,14 +3,13 @@ package nextstep.ladder.view;
 import nextstep.ladder.domain.Direction;
 import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Line;
-import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Players;
 
 import java.util.stream.Collectors;
 
 public class ResultView {
 
-    private static final int NAME_WIDTH = 5;
+    private static final String NAME_FORMAT = "%5s";
     private static final String LEG = "|";
     private static final String RUNG = "-----";
     private static final String BLANK = "     ";
@@ -29,7 +28,7 @@ public class ResultView {
 
     static String toNameLine(Players players) {
         return players.names().stream()
-                .map(ResultView::toColumn)
+                .map(name -> String.format(NAME_FORMAT, name.value()))
                 .collect(Collectors.joining(" "));
     }
 
@@ -38,10 +37,6 @@ public class ResultView {
                 .limit(line.directions().size() - 1L)
                 .map(ResultView::toCell)
                 .collect(Collectors.joining(LEG, LEG, LEG));
-    }
-
-    private static String toColumn(Name name) {
-        return String.format("%" + NAME_WIDTH + "s", name.value());
     }
 
     private static String toCell(Direction direction) {
