@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.line;
 
 import java.util.Arrays;
 import java.util.List;

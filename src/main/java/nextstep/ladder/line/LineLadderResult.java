@@ -1,22 +1,30 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.line;
+
+import nextstep.ladder.engine.LadderResult;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class LadderResult {
+public class LineLadderResult implements LadderResult {
 
     private final Map<Name, Prize> results;
 
-    public LadderResult(Map<Name, Prize> results) {
+    public LineLadderResult(Map<Name, Prize> results) {
         this.results = Collections.unmodifiableMap(new LinkedHashMap<>(results));
     }
 
-    public Prize prizeOf(Name name) {
+    @Override
+    public String prizeOf(String name) {
+        return prizeOf(new Name(name)).toString();
+    }
+
+    private Prize prizeOf(Name name) {
         validateParticipant(name);
         return results.get(name);
     }
 
+    @Override
     public Map<String, String> toStrings() {
         Map<String, String> strings = new LinkedHashMap<>();
         for (Map.Entry<Name, Prize> result : results.entrySet()) {

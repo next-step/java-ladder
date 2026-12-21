@@ -1,4 +1,4 @@
-package nextstep.ladder.engine;
+package nextstep.ladder.line;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

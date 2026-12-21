@@ -1,7 +1,7 @@
 package nextstep.ladder.dto;
 
-import nextstep.ladder.domain.Name;
-import nextstep.ladder.domain.Prize;
+import nextstep.ladder.line.Name;
+import nextstep.ladder.line.Prize;
 
 public record PlayerResult(String name, String prize) {
 

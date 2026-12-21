@@ -1,4 +1,6 @@
-package nextstep.ladder.engine;
+package nextstep.ladder.line;
+
+import nextstep.ladder.engine.BridgeStrategy;
 
 import java.util.ArrayList;
 import java.util.List;

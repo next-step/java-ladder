@@ -37,7 +37,7 @@
 |---|---|---|---|---|---|
 | 1 | `LadderApplication` | 엔진을 넣어 실행해 | `LadderController` | `new LadderController(new LadderEngineFactory().engine()).run()` | 컨트롤러는 `engine.LadderEngine`으로만 받음 |
 | 2 | 이름·실행 결과·높이 문자열 | 게임을 한 번에 만들어 | `engine.LadderEngine` | `engine.create("pobi,honux", "꽝,5000", 5)` → `engine.LadderGame` | 실패하면 세 값을 다시 물음 (Q49) |
-| 3-A | `LineLadderEngine` | 2단계 객체로 검증하고 사다리를 만들어 | `LineLadderGame` | `new LineLadderGame(new Participants(names, prizes), new LineLadder(width, new Height(5), strategy))` | 2단계 검증 그대로 |
+| 3-A | `LineLadderEngine` | 2단계 객체로 검증하고 사다리를 만들어 | `LineLadderGame` | `new LineLadderGame(names, prizes, 5, strategy)` → 부 생성자가 `Participants`, `Height`, `LineLadder`로 바꿔 주 생성자 `(Participants, LineLadder)`로 넘김 | 2단계 검증 그대로 |
 | 3-B | `GridLadderEngine` | 자기 방식으로 검증하고 격자를 만들어 | `GridLadderGame` | `new GridLadderGame(new Entries(new Players(names), new Rewards(prizes)), new GridLadder(width, 5, strategy))` | 같은 규칙을 자체 구현. 같은지는 공통 테스트가 확인 (Q56) |
 | 4 | 두 엔진 | 칸마다 가로 라인을 놓을지 물어 | `engine.BridgeStrategy` | `strategy.canDraw()` | 같은 순서로 물음 → 같은 전략이면 같은 사다리 (Q51) |
 

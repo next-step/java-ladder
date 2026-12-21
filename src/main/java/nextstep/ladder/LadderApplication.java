@@ -1,17 +1,14 @@
 package nextstep.ladder;
 
-import nextstep.ladder.domain.LadderGame;
-import nextstep.ladder.domain.LadderResult;
-import nextstep.ladder.domain.Name;
-import nextstep.ladder.domain.Names;
-import nextstep.ladder.domain.Participants;
-import nextstep.ladder.domain.Prizes;
+import nextstep.ladder.line.LineLadderGame;
+import nextstep.ladder.line.LineLadderResult;
+import nextstep.ladder.line.Name;
+import nextstep.ladder.line.Names;
+import nextstep.ladder.line.Participants;
+import nextstep.ladder.line.Prizes;
 import nextstep.ladder.dto.LadderShape;
 import nextstep.ladder.dto.PlayerResult;
-import nextstep.ladder.engine.ArrivalLadder;
-import nextstep.ladder.engine.Height;
-import nextstep.ladder.engine.LadderFactory;
-import nextstep.ladder.engine.LineLadder;
+import nextstep.ladder.line.Height;
 import nextstep.ladder.engine.RandomLineStrategy;
 import nextstep.ladder.view.InputView;
 import nextstep.ladder.view.ResultView;
@@ -23,13 +20,12 @@ public class LadderApplication {
     public static void main(String[] args) {
         Participants participants = readParticipants(readNames());
         Height height = readHeight();
-        LadderFactory ladderFactory = width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()));
-        LadderGame ladderGame = new LadderGame(participants, ladderFactory);
+        LineLadderGame ladderGame = new LineLadderGame(participants, height, new RandomLineStrategy());
         ResultView.viewLadder(new LadderShape(ladderGame));
         viewResults(ladderGame.play());
     }
 
-    private static void viewResults(LadderResult ladderResult) {
+    private static void viewResults(LineLadderResult ladderResult) {
         Name name = readPlayerName();
         while (!name.isAll()) {
             viewPlayerResult(ladderResult, name);
@@ -38,7 +34,7 @@ public class LadderApplication {
         ResultView.viewResults(toPlayerResults(ladderResult));
     }
 
-    private static List<PlayerResult> toPlayerResults(LadderResult ladderResult) {
+    private static List<PlayerResult> toPlayerResults(LineLadderResult ladderResult) {
         return ladderResult.toStrings()
                 .entrySet()
                 .stream()
@@ -46,9 +42,9 @@ public class LadderApplication {
                 .toList();
     }
 
-    private static void viewPlayerResult(LadderResult ladderResult, Name name) {
+    private static void viewPlayerResult(LineLadderResult ladderResult, Name name) {
         try {
-            ResultView.viewResult(new PlayerResult(name, ladderResult.prizeOf(name)));
+            ResultView.viewResult(new PlayerResult(name.toString(), ladderResult.prizeOf(name.toString())));
         } catch (RuntimeException exception) {
             ResultView.viewError(exception.getMessage());
         }

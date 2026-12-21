@@ -1,10 +1,12 @@
-package nextstep.ladder.engine;
+package nextstep.ladder.line;
+
+import nextstep.ladder.engine.BridgeStrategy;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-public class LineLadder implements Ladder {
+public class LineLadder {
 
     private static final int SAME_WIDTH = 1;
 
@@ -42,13 +44,11 @@ public class LineLadder implements Ladder {
                 .toList();
     }
 
-    @Override
     public int width() {
         Line firstLine = lines.getFirst();
         return firstLine.width();
     }
 
-    @Override
     public int move(int start) {
         int position = start;
         for (Line line : lines) {
@@ -57,7 +57,6 @@ public class LineLadder implements Ladder {
         return position;
     }
 
-    @Override
     public List<List<Boolean>> toBridges() {
         return lines.stream()
                 .map(Line::toBridges)

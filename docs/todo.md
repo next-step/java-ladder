@@ -9,11 +9,11 @@
 
 ## line 엔진
 > 엔진 팀 A. 2단계 객체를 그대로 내부로 가져가 engine 인터페이스를 전부 구현한다 (Q54)
-- [ ] engine의 구현(`LineLadder`, `Line`, `Point`, `Direction`, `Height`, `PositionRange`)과 domain 전체를 테스트와 함께 `nextstep.ladder.line`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
-- [ ] `ArrivalLadder`, `LadderFactory`, 인터페이스 `Ladder`와 그 테스트를 지운다. 게임은 `LineLadder`를 직접 갖는다. (리팩토링, Q46)
-- [ ] `LadderResult`를 `LineLadderResult`로 바꾸고 문자열 이름으로 실행 결과를 알려 준다. ("pobi" → "꽝" / "없는이", "abcdef" → 예외)
-- [ ] `LadderGame`을 `LineLadderGame`으로 바꾸고 `engine.LadderGame`을 구현한다. 기존 게임 테스트가 그대로 통과한다. (리팩토링)
-- [ ] `LineLadderEngine`은 이름·실행 결과·높이로 게임을 만든다. ("pobi,honux", "꽝,5000", 2, 항상 true 전략 → 이름 [pobi, honux], 줄 [[true], [true]])
+- [x] engine의 구현(`LineLadder`, `Line`, `Point`, `Direction`, `Height`, `PositionRange`)과 domain 전체를 테스트와 함께 `nextstep.ladder.line`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
+- [x] `ArrivalLadder`, `LadderFactory`, 인터페이스 `Ladder`와 그 테스트를 지운다. 게임은 `LineLadder`를 직접 갖는다. (리팩토링, Q46)
+- [x] `LadderResult`를 `LineLadderResult`로 바꾸고 문자열 이름으로 실행 결과를 알려 준다. ("pobi" → "꽝" / "없는이", "abcdef" → 예외)
+- [x] `LadderGame`을 `LineLadderGame`으로 바꾸고 `engine.LadderGame`을 구현한다. 기존 게임 테스트가 그대로 통과한다. (리팩토링)
+- [x] `LineLadderEngine`은 이름·실행 결과·높이로 게임을 만든다. ("pobi,honux", "꽝,5000", 2, 항상 true 전략 → 이름 [pobi, honux], 줄 [[true], [true]])
 
 ## LadderEngineTest
 > 두 엔진 팀 사이의 계약 테스트. `@ParameterizedTest`로 엔진 목록을 받는다. 이 묶음에서는 line 엔진 하나로 시작한다 (Q56, Q57)

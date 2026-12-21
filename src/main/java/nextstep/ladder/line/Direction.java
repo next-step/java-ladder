@@ -1,4 +1,4 @@
-package nextstep.ladder.engine;
+package nextstep.ladder.line;
 
 public enum Direction {
 

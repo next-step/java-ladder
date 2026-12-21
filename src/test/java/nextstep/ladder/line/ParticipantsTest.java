@@ -1,7 +1,5 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.line;
 
-import nextstep.ladder.engine.Line;
-import nextstep.ladder.engine.LineLadder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -57,11 +55,11 @@ public class ParticipantsTest {
                 new Line(false, true, false),
                 new Line(true, false, true)));
 
-        LadderResult ladderResult = participants.match(ladder);
+        LineLadderResult ladderResult = participants.match(ladder);
 
-        assertThat(ladderResult.prizeOf(new Name("pobi"))).hasToString("꽝");
-        assertThat(ladderResult.prizeOf(new Name("honux"))).hasToString("3000");
-        assertThat(ladderResult.prizeOf(new Name("crong"))).hasToString("꽝");
-        assertThat(ladderResult.prizeOf(new Name("jk"))).hasToString("5000");
+        assertThat(ladderResult.prizeOf("pobi")).isEqualTo("꽝");
+        assertThat(ladderResult.prizeOf("honux")).isEqualTo("3000");
+        assertThat(ladderResult.prizeOf("crong")).isEqualTo("꽝");
+        assertThat(ladderResult.prizeOf("jk")).isEqualTo("5000");
     }
 }
