@@ -2,7 +2,7 @@ package nextstep.ladder.engine;
 
 import java.util.Random;
 
-public class RandomLineStrategy implements LineStrategy {
+public class RandomLineStrategy implements BridgeStrategy {
 
     private final Random random = new Random();
 

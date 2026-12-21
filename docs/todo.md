@@ -4,8 +4,8 @@
 
 ## engine 인터페이스
 > engine에는 인터페이스만 둔다. UI 팀과 엔진 팀이 같이 보는 계약이다 (Q54)
-- [ ] `LineStrategy`를 `engine.BridgeStrategy`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링, Q50)
-- [ ] engine에 `LadderEngine`(`create(names, prizes, height)`), `LadderGame`(`toNames`, `toPrizes`, `toBridges`, `play`), `LadderResult`(`prizeOf(String)`, `toStrings`) 인터페이스를 만든다. (리팩토링)
+- [x] `LineStrategy`를 `engine.BridgeStrategy`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링, Q50)
+- [x] engine에 `LadderEngine`(`create(names, prizes, height)`), `LadderGame`(`toNames`, `toPrizes`, `toBridges`, `play`), `LadderResult`(`prizeOf(String)`, `toStrings`) 인터페이스를 만든다. (리팩토링)
 
 ## line 엔진
 > 엔진 팀 A. 2단계 객체를 그대로 내부로 가져가 engine 인터페이스를 전부 구현한다 (Q54)

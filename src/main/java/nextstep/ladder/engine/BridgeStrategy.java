@@ -1,7 +1,7 @@
 package nextstep.ladder.engine;
 
 @FunctionalInterface
-public interface LineStrategy {
+public interface BridgeStrategy {
 
     boolean canDraw();
 }

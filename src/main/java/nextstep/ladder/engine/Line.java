@@ -11,8 +11,8 @@ public class Line {
 
     private final List<Point> points;
 
-    public Line(int width, LineStrategy lineStrategy) {
-        this(createPoints(width, lineStrategy));
+    public Line(int width, BridgeStrategy bridgeStrategy) {
+        this(createPoints(width, bridgeStrategy));
     }
 
     public Line(Boolean... bridges) {
@@ -54,21 +54,21 @@ public class Line {
         }
     }
 
-    private static List<Point> createPoints(int width, LineStrategy lineStrategy) {
+    private static List<Point> createPoints(int width, BridgeStrategy bridgeStrategy) {
         List<Point> points = new ArrayList<>();
         for (int index = 0; index < width - LAST_PILLAR; index++) {
-            points.add(nextPoint(points, lineStrategy));
+            points.add(nextPoint(points, bridgeStrategy));
         }
         points.add(lastPoint(points));
         return points;
     }
 
-    private static Point nextPoint(List<Point> points, LineStrategy lineStrategy) {
+    private static Point nextPoint(List<Point> points, BridgeStrategy bridgeStrategy) {
         if (points.isEmpty()) {
-            return new Point(false, lineStrategy.canDraw());
+            return new Point(false, bridgeStrategy.canDraw());
         }
         Point previous = points.getLast();
-        return previous.next(lineStrategy);
+        return previous.next(bridgeStrategy);
     }
 
     private static Point lastPoint(List<Point> points) {

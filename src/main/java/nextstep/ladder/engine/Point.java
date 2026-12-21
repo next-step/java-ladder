@@ -26,15 +26,15 @@ public class Point {
         return hasRight() == next.hasLeft();
     }
 
-    public Point next(LineStrategy lineStrategy) {
-        return new Point(hasRight(), canDrawNext(lineStrategy));
+    public Point next(BridgeStrategy bridgeStrategy) {
+        return new Point(hasRight(), canDrawNext(bridgeStrategy));
     }
 
-    private boolean canDrawNext(LineStrategy lineStrategy) {
+    private boolean canDrawNext(BridgeStrategy bridgeStrategy) {
         if (hasRight()) {
             return false;
         }
-        return lineStrategy.canDraw();
+        return bridgeStrategy.canDraw();
     }
 
     public Point last() {
