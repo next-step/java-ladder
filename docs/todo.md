@@ -58,9 +58,9 @@
 - [x] 전체 결과를 참여자 순서대로 문자열로 알려 준다. (pobi=꽝, honux=3000, crong=꽝, jk=5000)
 
 ## GridLadderGame
-- [ ] 참여자 수와 격자 폭이 다르면 예외 (2명 + 폭 3 격자 → 실패)
-- [ ] 이름·실행 결과·가로 라인 여부를 기본 값으로 알려 주고 사다리를 탄다. (`engine.LadderGame` 구현)
-- [ ] `GridLadderEngine`이 이름·실행 결과·높이로 게임을 만들고, `LadderEngineTest`의 엔진 목록에 더해 모든 검증을 통과한다. (Q56)
+- [x] 참여자 수와 격자 폭이 다르면 예외 (2명 + 폭 3 격자 → 실패)
+- [x] 이름·실행 결과·가로 라인 여부를 기본 값으로 알려 주고 사다리를 탄다. (`engine.LadderGame` 구현)
+- [x] `GridLadderEngine`이 이름·실행 결과·높이로 게임을 만들고, `LadderEngineTest`의 엔진 목록에 더해 모든 검증을 통과한다. (Q56)
 
 ## factory
 > 어떤 엔진을 쓸지 정하는 유일한 곳 (Q48, Q55)

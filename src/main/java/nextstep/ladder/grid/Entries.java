@@ -25,6 +25,18 @@ public class Entries {
         }
     }
 
+    public int size() {
+        return players.size();
+    }
+
+    public List<String> toNames() {
+        return players.toStrings();
+    }
+
+    public List<String> toPrizes() {
+        return rewards.toStrings();
+    }
+
     public GridLadderResult match(GridLadder ladder) {
         List<String> names = players.toStrings();
         Map<String, String> results = new LinkedHashMap<>();

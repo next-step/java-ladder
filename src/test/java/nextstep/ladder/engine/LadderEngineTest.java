@@ -1,5 +1,6 @@
 package nextstep.ladder.engine;
 
+import nextstep.ladder.grid.GridLadderEngine;
 import nextstep.ladder.line.LineLadderEngine;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Named;
@@ -23,7 +24,8 @@ public class LadderEngineTest {
 
     static Stream<Named<Function<BridgeStrategy, LadderEngine>>> engines() {
         return Stream.of(
-                Named.of("line", LineLadderEngine::new));
+                Named.of("line", LineLadderEngine::new),
+                Named.of("grid", GridLadderEngine::new));
     }
 
     @DisplayName("이름과 실행 결과를 입력 순서대로 알려 준다. (\"pobi,honux,crong,jk\", \"꽝,5000,꽝,3000\" → [pobi, honux, crong, jk], [꽝, 5000, 꽝, 3000])")
