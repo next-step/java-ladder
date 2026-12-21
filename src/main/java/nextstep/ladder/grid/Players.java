@@ -67,6 +67,10 @@ public class Players {
         return index;
     }
 
+    public int size() {
+        return names.size();
+    }
+
     public List<String> toStrings() {
         return names;
     }

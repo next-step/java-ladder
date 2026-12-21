@@ -32,6 +32,14 @@ public class Rewards {
                 .toList();
     }
 
+    public String rewardAt(int position) {
+        return rewards.get(position);
+    }
+
+    public int size() {
+        return rewards.size();
+    }
+
     public List<String> toStrings() {
         return rewards;
     }
