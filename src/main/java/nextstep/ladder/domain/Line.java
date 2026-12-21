@@ -21,6 +21,14 @@ public class Line {
         return directions;
     }
 
+    public int size() {
+        return directions.size();
+    }
+
+    public int move(int position) {
+        return directions.get(position).move(position);
+    }
+
     private static List<Direction> toDirections(int countOfPlayers, BooleanSupplier generator) {
         List<Direction> directions = new ArrayList<>();
         Direction current = Direction.first(generator);
