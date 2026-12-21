@@ -1,8 +1,87 @@
 # 사다리 3단계 - 사다리(인터페이스) TODO
 
-> 기능은 2단계와 같고 구조만 바꾸는 리팩터링이다. 매 묶음마다 기존 테스트가 모두 통과해야 한다. 2단계 리뷰 반영은 맨 앞, 1·2단계 TODO는 맨 아래에 접어 두었다.
+> PR #2450 리뷰 뒤 바뀐 요구사항으로 다시 한다. 기능은 2단계와 같고, engine에는 인터페이스만 두고 엔진 팀 두 곳(`line`, `grid`)이 각자 전부 구현한다. 매 묶음마다 기존 테스트가 모두 통과해야 하고, Application은 묶음마다 컴파일되게 맞춘다. 첫 3단계 시도와 1·2단계 TODO는 맨 아래에 접어 두었다.
 
-## 2단계 리뷰 반영 (PR #2446)
+## engine 인터페이스
+> engine에는 인터페이스만 둔다. UI 팀과 엔진 팀이 같이 보는 계약이다 (Q54)
+- [ ] `LineStrategy`를 `engine.BridgeStrategy`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링, Q50)
+- [ ] engine에 `LadderEngine`(`create(names, prizes, height)`), `LadderGame`(`toNames`, `toPrizes`, `toBridges`, `play`), `LadderResult`(`prizeOf(String)`, `toStrings`) 인터페이스를 만든다. (리팩토링)
+
+## line 엔진
+> 엔진 팀 A. 2단계 객체를 그대로 내부로 가져가 engine 인터페이스를 전부 구현한다 (Q54)
+- [ ] engine의 구현(`LineLadder`, `Line`, `Point`, `Direction`, `Height`, `PositionRange`)과 domain 전체를 테스트와 함께 `nextstep.ladder.line`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
+- [ ] `ArrivalLadder`, `LadderFactory`, 인터페이스 `Ladder`와 그 테스트를 지운다. 게임은 `LineLadder`를 직접 갖는다. (리팩토링, Q46)
+- [ ] `LadderResult`를 `LineLadderResult`로 바꾸고 문자열 이름으로 실행 결과를 알려 준다. ("pobi" → "꽝" / "없는이", "abcdef" → 예외)
+- [ ] `LadderGame`을 `LineLadderGame`으로 바꾸고 `engine.LadderGame`을 구현한다. 기존 게임 테스트가 그대로 통과한다. (리팩토링)
+- [ ] `LineLadderEngine`은 이름·실행 결과·높이로 게임을 만든다. ("pobi,honux", "꽝,5000", 2, 항상 true 전략 → 이름 [pobi, honux], 줄 [[true], [true]])
+
+## LadderEngineTest
+> 두 엔진 팀 사이의 계약 테스트. `@ParameterizedTest`로 엔진 목록을 받는다. 이 묶음에서는 line 엔진 하나로 시작한다 (Q56, Q57)
+- [ ] 이름과 실행 결과를 입력 순서대로 알려 준다. ("pobi,honux,crong,jk", "꽝,5000,꽝,3000" → [pobi, honux, crong, jk], [꽝, 5000, 꽝, 3000])
+- [ ] 높이만큼 줄을, 줄마다 (참여자 수 - 1)칸을 만들고 이웃한 칸에 연달아 가로 라인을 놓지 않는다. (4명, 높이 5, 항상 true 전략 → 5줄 모두 [true, false, true])
+- [ ] 같은 순서로 답하는 전략이면 요구사항 예시 사다리를 만든다. (true,true, false,true, true,false, false,true, true,true → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]]) (Q56)
+- [ ] 요구사항 예시 사다리에서 이름으로 실행 결과를 알려 준다. (pobi → 꽝 / honux → 3000 / crong → 꽝 / jk → 5000)
+- [ ] 전체 결과를 참여자 순서대로 알려 준다. (pobi=꽝, honux=3000, crong=꽝, jk=5000)
+- [ ] 이름이 잘못되면 예외 ("pobi,", "pobi,abcdef", "pobi,pobi", "pobi,all", "pobi" → 실패)
+- [ ] 실행 결과 수가 다르거나 결과가 잘못되거나 높이가 1 미만이면 예외 ("꽝" 하나, "꽝,", 높이 0 → 실패)
+- [ ] 참여자가 아닌 이름으로 조회하면 예외 ("없는이" → 실패)
+
+## GridLadder
+> 엔진 팀 B의 사다리. `boolean[높이][폭 - 1]` 격자이고 칸 `[row][column]`은 `column`과 `column + 1` 기둥 사이의 가로 라인이다 (Q46)
+- [ ] 격자로 사다리를 만든다. 이웃한 칸에 연달아 가로 라인이 있거나 행마다 칸 수가 다르면 예외 ({{true,true,false}} → 실패)
+- [ ] 폭·높이·전략으로 격자를 만든다. 위 행·왼쪽 칸부터 묻고 왼쪽 칸에 라인이 있으면 묻지 않는다. (폭 4, 높이 2, 항상 true → [[true,false,true], [true,false,true]]) (Q56)
+- [ ] 폭이 2 미만이거나 높이가 1 미만이면 예외 (폭 1, 높이 0 → 실패)
+- [ ] 시작 위치에서 끝까지 타고 도착 위치를 알려 준다. (요구사항 예시 격자: 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1)
+- [ ] 폭 밖의 위치면 예외 (폭 4: -1, 4 → 실패)
+- [ ] 줄마다 가로 라인 여부를 목록으로 알려 준다. (요구사항 예시 격자 → [[true,false,true], ...])
+
+## Players
+> grid 엔진의 이름 목록. line 엔진과 같은 규칙을 자체 구현한다 (직접 정한 부분: Q1~Q3, Q21)
+- [ ] 쉼표로 나눈 이름을 앞뒤 공백을 지우고 순서대로 갖는다. (" pobi , honux " → [pobi, honux])
+- [ ] 이름이 비었거나 5글자를 넘으면 예외 ("pobi,", "pobi,abcdef" → 실패)
+- [ ] 2명 미만이거나 같은 이름이 있거나 `all`이 있으면 예외 ("pobi", "pobi,pobi", "pobi,all" → 실패)
+- [ ] 이름의 순서를 알려 준다. ("honux" → 1 / "없는이" → 예외)
+
+## Rewards
+> grid 엔진의 실행 결과 목록 (직접 정한 부분: Q22)
+- [ ] 쉼표로 나눈 실행 결과를 앞뒤 공백을 지우고 순서대로 갖는다. (" 꽝 , 5000 " → [꽝, 5000])
+- [ ] 결과가 비었거나 5글자를 넘으면 예외 ("꽝,", "꽝,123456" → 실패)
+
+## Entries
+> 이름과 실행 결과를 짝으로 묶는다. line 엔진의 `Participants`와 같은 역할 (Q58)
+- [ ] 이름 수와 실행 결과 수가 다르면 예외 ("pobi,honux" + "꽝" → 실패)
+- [ ] 격자를 타서 이름별 실행 결과를 만든다. (요구사항 예시 격자 → pobi=꽝, honux=3000, crong=꽝, jk=5000)
+
+## GridLadderResult
+- [ ] 이름으로 실행 결과를 알려 준다. ("honux" → "3000" / "없는이" → 예외)
+- [ ] 전체 결과를 참여자 순서대로 문자열로 알려 준다. (pobi=꽝, honux=3000, crong=꽝, jk=5000)
+
+## GridLadderGame
+- [ ] 참여자 수와 격자 폭이 다르면 예외 (2명 + 폭 3 격자 → 실패)
+- [ ] 이름·실행 결과·가로 라인 여부를 기본 값으로 알려 주고 사다리를 탄다. (`engine.LadderGame` 구현)
+- [ ] `GridLadderEngine`이 이름·실행 결과·높이로 게임을 만들고, `LadderEngineTest`의 엔진 목록에 더해 모든 검증을 통과한다. (Q56)
+
+## factory
+> 어떤 엔진을 쓸지 정하는 유일한 곳 (Q48, Q55)
+- [ ] `RandomLineStrategy`를 `factory.RandomBridgeStrategy`로 옮기고 이름을 바꾼다. (리팩토링, Q50)
+- [ ] `LadderEngineFactory.engine()`은 엔진을 돌려준다. 엔진을 고르는 코드는 한 줄이다. (engine() 으로 "pobi,honux", "꽝,5000", 1 → 이름 [pobi, honux])
+
+## UI / Application
+> controller, view는 engine 타입만 import한다. dto는 없앤다 (Q47, Q55)
+- [ ] `controller.LadderController(LadderEngine)`가 입력 → 게임 → 사다리 출력 → 결과 조회 흐름을 맡는다. (실행 확인)
+- [ ] 이름·실행 결과·높이 중 하나라도 잘못되면 `[ERROR]` 후 세 값을 처음부터 다시 묻는다. (실행 확인) (직접 정한 부분, Q49)
+- [ ] 결과 조회는 `all`까지 반복하고, 참여자가 아닌 이름은 `[ERROR]` 후 다시 묻는다. (실행 확인)
+- [ ] `ResultView`는 `LadderGame`, `LadderResult`가 주는 기본 값으로 그리고 `dto` 패키지를 지운다. (실행 확인)
+- [ ] `LadderApplication`은 팩토리의 엔진을 컨트롤러에 넣고 실행만 한다. (실행 확인)
+- [ ] 팩토리 한 줄을 grid 엔진으로 바꿔도 같은 형식으로 동작한다. (실행 확인)
+- [ ] import를 확인한다. engine은 JDK만, controller·view는 engine만, line과 grid는 서로를 모른다. (리팩토링)
+- [ ] grid 패키지를 잠시 빼도 프로그램이 컴파일되고 동작한다. (실행 확인)
+
+## 3단계 첫 시도 (PR #2450, 바뀐 요구사항으로 대체)
+<details>
+<summary>3단계 첫 시도 TODO 펼치기</summary>
+
+### 2단계 리뷰 반영 (PR #2446)
 > domain이 dto를 import하지 않게 의존 방향을 dto → domain으로 뒤집는다 (Q29). 도메인은 기본 값으로 바꾸는 메시지만 두고, DTO는 도메인 객체를 받는 부 생성자로 만든다
 - [x] coding-rule에 "domain은 dto, view 같은 바깥 패키지에 의존하지 않는다"를 추가한다. (리뷰 반영)
 - [x] Participants·LadderGame은 `toShape()`/`shape()` 대신 이름·실행 결과·가로 라인 여부를 기본 값 목록으로 알려 준다. (리뷰 반영)
@@ -10,47 +89,47 @@
 - [x] 게임으로 출력 자료를 만든다. (`new LadderShape(ladderGame)`) (실행 확인)
 - [x] Application이 DTO를 만들어 View에 넘긴다. (실행 확인)
 
-## Direction (2단계 리뷰 반영, PR #2446)
+### Direction (2단계 리뷰 반영, PR #2446)
 > Point의 move() if문을 없앤다. 기둥은 왼쪽·오른쪽·아래 중 한 방향만 가지므로 boolean 두 개 대신 Direction 하나로 들고, 옮기는 일은 Direction이 한다 (Q30)
 - [x] 왼쪽·오른쪽 가로 라인 여부로 방향을 정한다. (true,false → LEFT / false,true → RIGHT / false,false → DOWN) (PR #2446)
 - [x] 양쪽에 가로 라인이 모두 있으면 예외 (true,true → 실패)
 - [x] 방향대로 위치를 옮긴다. (위치 1에서 LEFT → 0, RIGHT → 2, DOWN → 1)
 - [x] Point는 Direction 하나를 들고 move()를 Direction에 맡긴다. 기존 Point 테스트는 그대로 통과한다. (리팩토링)
 
-## engine 패키지 이동
+### engine 패키지 이동
 > 사다리 핵심 로직(위치만 다루는 부분)을 engine으로 뗀다. 기존 `Ladder` 클래스는 인터페이스 이름에 자리를 내주고 `LineLadder`가 된다 (Q34, Q35)
 - [x] `Ladder`를 `LineLadder`로, `LadderTest`를 `LineLadderTest`로 이름을 바꾸고 기존 테스트가 그대로 통과한다. (리팩토링)
 - [x] `Point`, `Direction`, `Line`, `LineLadder`, `Height`, `LineStrategy`, `RandomLineStrategy`와 그 테스트를 `nextstep.ladder.engine`으로 옮기고 기존 테스트가 그대로 통과한다. (리팩토링)
 - [x] engine 패키지는 바깥 패키지를 import하지 않는다. (engine의 import 검색 → `nextstep.ladder.domain`, `dto`, `view` 없음) (리팩토링)
 
-## Ladder
+### Ladder
 > 엔진 기능을 정한 인터페이스(`width`, `move`, `toBridges`). `LineLadder`가 구현한다. 공통 테스트 `LadderTest`는 `@ParameterizedTest`로 구현 목록을 받아 같은 검증을 돌린다. 이 묶음에서는 `LineLadder` 하나로 시작한다 (Q31, Q37)
 - [x] 사다리 폭(기둥 수)을 알려 준다. (요구사항 예시 사다리 → 4)
 - [x] 시작 위치에서 끝까지 타고 도착 위치를 알려 준다. (요구사항 예시 사다리: 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1)
 - [x] 줄마다 가로 라인 여부를 알려 준다. (요구사항 예시 사다리 → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]])
 
-## ArrivalLadder
+### ArrivalLadder
 > 두 번째 구현. `LineLadder`를 감싸고, 만들 때 시작 위치마다 도착 위치를 계산해 두어 `move`는 꺼내기만 한다. 그림·폭·생성 검증은 감싼 `LineLadder`에 맡긴다 (Q32, Q36)
 - [x] 줄 목록으로 만들고 공통 테스트(`LadderTest`)의 구현 목록에 더해 폭·도착 위치·가로 라인 여부 검증을 모두 통과한다. (요구사항 예시 사다리 → `LineLadder`와 같은 결과)
 - [x] 폭·높이·전략으로 만들 수 있다. (폭 3, 높이 2, 항상 false 전략 → 폭 3, 0 → 0 / 1 → 1 / 2 → 2)
 - [x] 폭 밖의 위치면 예외 (폭 3 사다리: -1, 3 → 실패) (직접 정한 부분, Q26)
 
-## LadderFactory
+### LadderFactory
 > 폭(참여자 수)으로 엔진을 만드는 인터페이스. 높이·전략·어느 구현인지는 람다가 가진다 (Q39)
 - [x] 폭으로 사다리를 만든다. (`width -> new LineLadder(width, new Height(2), () -> false)`, 폭 3 → 폭 3, 줄 2개)
 
-## LadderGame
+### LadderGame
 > 필드 타입을 인터페이스 `Ladder`로 바꾸고, `LadderFactory`로 엔진을 만든다. `LadderGame`은 engine의 `Ladder`, `LadderFactory`만 안다. 테스트는 검증 내용 그대로, 생성 코드만 람다로 바꾼다 (Q27, Q39)
 - [x] 문자열 이름·실행 결과와 `LadderFactory`로 게임을 만든다. 기존 원시값 생성 테스트를 람다로 바꾼다. (`"pobi,jk"`, `"꽝,5000"`, `width -> new LineLadder(width, new Height(2), () -> true)` → 이름 ["pobi", "jk"]) (리팩토링)
 - [x] 사다리 폭은 참여자 수를 따른다. (pobi,honux,jk 와 꽝,5000,3000, 높이 1, 항상 false 전략 → [[false, false]])
 - [x] 어느 구현으로 만들어도 같은 결과가 나온다. (요구사항 예시 사다리를 `ArrivalLadder`로 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000)
 - [x] `LadderGame`은 engine 구현 클래스와 `Height`, `LineStrategy`를 import하지 않는다. (domain의 import 검색 → engine은 `Ladder`, `LadderFactory`만) (리팩토링)
 
-## UI / Application
+### UI / Application
 - [x] 높이를 입력받아 `ArrivalLadder`를 만드는 `LadderFactory` 람다를 `LadderGame`에 넣는다. 실행 결과는 2단계와 같다. (실행 확인) (Q38)
 - [x] 잘못된 이름·실행 결과·높이·조회 입력은 2단계처럼 `[ERROR] 메시지`를 출력하고 다시 묻는다. (실행 확인)
 
-## 3단계 코드 점검 리팩토링
+### 3단계 코드 점검 리팩토링
 > 구현을 끝낸 뒤 coding-rule로 점검해 고친다. 결과 만들기는 이름·실행 결과를 가진 `Participants`에게 맡기고, 결과는 기본 값으로 내보낸다. 기능은 그대로다 (Q40, Q41, Q42)
 - [x] 참여자가 사다리를 받아 이름별 실행 결과를 만든다. (pobi,honux,crong,jk 와 꽝,5000,꽝,3000, 요구사항 예시 사다리 → pobi : 꽝, honux : 3000, crong : 꽝, jk : 5000) (Q40)
 - [x] `LadderGame.play()`는 참여자에게 맡기고, `Participants`는 위치로 이름·실행 결과를 꺼내 주지 않는다. (`nameAt`, `prizeAt` 제거) (리팩토링)
@@ -61,6 +140,8 @@
 - [x] `ArrivalLadder`는 만들 때만 `LineLadder`를 쓰고 도착 위치와 가로 라인 여부만 가진다. 기존 공통 테스트(`LadderTest`)와 `ArrivalLadderTest`가 그대로 통과한다. (리팩토링, Q43)
 - [x] `ArrivalLadder`는 어떤 `Ladder` 구현이든 받아 도착 위치를 미리 계산한다. (요구사항 예시 줄의 `ArrivalLadder`를 다시 `ArrivalLadder`로 → 0 → 0 / 1 → 3 / 2 → 2 / 3 → 1) (Q44)
 - [x] `ArrivalLadder`는 engine의 다른 구현 클래스를 모른다. 부 생성자를 없애고 조립은 Application과 테스트가 한다. (`width -> new ArrivalLadder(new LineLadder(width, height, new RandomLineStrategy()))`) (리팩토링, Q44)
+
+</details>
 
 ## 2단계 (완료)
 <details>
