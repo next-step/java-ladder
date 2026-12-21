@@ -69,14 +69,14 @@
 
 ## UI / Application
 > controller, view는 engine 타입만 import한다. dto는 없앤다 (Q47, Q55)
-- [ ] `controller.LadderController(LadderEngine)`가 입력 → 게임 → 사다리 출력 → 결과 조회 흐름을 맡는다. (실행 확인)
-- [ ] 이름·실행 결과·높이 중 하나라도 잘못되면 `[ERROR]` 후 세 값을 처음부터 다시 묻는다. (실행 확인) (직접 정한 부분, Q49)
-- [ ] 결과 조회는 `all`까지 반복하고, 참여자가 아닌 이름은 `[ERROR]` 후 다시 묻는다. (실행 확인)
-- [ ] `ResultView`는 `LadderGame`, `LadderResult`가 주는 기본 값으로 그리고 `dto` 패키지를 지운다. (실행 확인)
-- [ ] `LadderApplication`은 팩토리의 엔진을 컨트롤러에 넣고 실행만 한다. (실행 확인)
-- [ ] 팩토리 한 줄을 grid 엔진으로 바꿔도 같은 형식으로 동작한다. (실행 확인)
-- [ ] import를 확인한다. engine은 JDK만, controller·view는 engine만, line과 grid는 서로를 모른다. (리팩토링)
-- [ ] grid 패키지를 잠시 빼도 프로그램이 컴파일되고 동작한다. (실행 확인)
+- [x] `controller.LadderController(LadderEngine)`가 입력 → 게임 → 사다리 출력 → 결과 조회 흐름을 맡는다. (실행 확인)
+- [x] 이름·실행 결과·높이 중 하나라도 잘못되면 `[ERROR]` 후 세 값을 처음부터 다시 묻는다. (실행 확인) (직접 정한 부분, Q49)
+- [x] 결과 조회는 `all`까지 반복하고, 참여자가 아닌 이름은 `[ERROR]` 후 다시 묻는다. (실행 확인)
+- [x] `ResultView`는 `LadderGame`, `LadderResult`가 주는 기본 값으로 그리고 `dto` 패키지를 지운다. (실행 확인)
+- [x] `LadderApplication`은 팩토리의 엔진을 컨트롤러에 넣고 실행만 한다. (실행 확인)
+- [x] 팩토리 한 줄을 grid 엔진으로 바꿔도 같은 형식으로 동작한다. (실행 확인)
+- [x] import를 확인한다. engine은 JDK만, controller·view는 engine만, line과 grid는 서로를 모른다. (리팩토링)
+- [x] grid 패키지를 잠시 빼도 프로그램이 컴파일되고 동작한다. (실행 확인)
 
 ## 3단계 첫 시도 (PR #2450, 바뀐 요구사항으로 대체)
 <details>
