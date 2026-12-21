@@ -42,5 +42,19 @@ class GameResultTest {
                 new Name("pobi"), new Name("honux"), new Name("crong"), new Name("jk"));
     }
 
+    @DisplayName("참여자 수와 실행 결과 수가 다르면 예외가 발생한다")
+    @Test
+    void countMismatch() {
+        assertThatThrownBy(() -> GameResult.of(PLAYERS, NO_RUNGS, new Prizes("꽝,5000,꽝")))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
+    @DisplayName("없는 이름으로 찾으면 예외가 발생한다")
+    @Test
+    void unknownName() {
+        GameResult result = GameResult.of(PLAYERS, NO_RUNGS, new Prizes("꽝,5000,꽝,3000"));
+
+        assertThatThrownBy(() -> result.find(new Name("none")))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
