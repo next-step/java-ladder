@@ -17,6 +17,9 @@ public class Prizes {
         return prizes.size();
     }
 
+    public List<Prize> values() {
+        return prizes;
+    }
 
     public Prize prizeAt(int position) {
         return prizes.get(position);

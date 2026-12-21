@@ -3,6 +3,7 @@ package nextstep.ladder;
 import nextstep.ladder.domain.Height;
 import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Players;
+import nextstep.ladder.domain.Prizes;
 import nextstep.ladder.domain.RandomRungGenerator;
 import nextstep.ladder.view.InputView;
 import nextstep.ladder.view.LadderView;
@@ -19,10 +20,11 @@ public class LadderApplication {
 
     private static void run() {
         Players players = new Players(InputView.readPlayerNames());
+        Prizes prizes = new Prizes(InputView.readPrizes());
         Height height = new Height(InputView.readHeight());
 
         Ladder ladder = new Ladder(players, height, new RandomRungGenerator());
 
-        LadderView.printLadder(players, ladder);
+        LadderView.printLadder(players, ladder, prizes);
     }
 }
