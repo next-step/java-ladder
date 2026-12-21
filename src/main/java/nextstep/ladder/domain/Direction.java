@@ -4,9 +4,15 @@ import java.util.function.BooleanSupplier;
 
 public enum Direction {
 
-    LEFT,
-    RIGHT,
-    STRAIGHT;
+    LEFT(-1),
+    RIGHT(1),
+    STRAIGHT(0);
+
+    private final int offset;
+
+    Direction(int offset) {
+        this.offset = offset;
+    }
 
     public static Direction first(BooleanSupplier generator) {
         return of(generator);
@@ -24,6 +30,10 @@ public enum Direction {
             return LEFT;
         }
         return STRAIGHT;
+    }
+
+    public int move(int position) {
+        return position + offset;
     }
 
     private static Direction of(BooleanSupplier generator) {
