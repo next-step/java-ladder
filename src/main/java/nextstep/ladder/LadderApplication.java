@@ -5,7 +5,7 @@ import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Players;
 import nextstep.ladder.domain.RandomRungGenerator;
 import nextstep.ladder.view.InputView;
-import nextstep.ladder.view.ResultView;
+import nextstep.ladder.view.LadderView;
 
 public class LadderApplication {
 
@@ -23,6 +23,6 @@ public class LadderApplication {
 
         Ladder ladder = new Ladder(players, height, new RandomRungGenerator());
 
-        ResultView.printResult(players, ladder);
+        LadderView.printLadder(players, ladder);
     }
 }

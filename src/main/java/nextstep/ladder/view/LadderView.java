@@ -7,7 +7,7 @@ import nextstep.ladder.domain.Players;
 
 import java.util.stream.Collectors;
 
-public class ResultView {
+public class LadderView {
 
     private static final String NAME_FORMAT = "%5s";
     private static final String LEG = "|";
@@ -15,10 +15,10 @@ public class ResultView {
     private static final String BLANK = "     ";
     private static final String INDENT = "    ";
 
-    private ResultView() {
+    private LadderView() {
     }
 
-    public static void printResult(Players players, Ladder ladder) {
+    public static void printLadder(Players players, Ladder ladder) {
         System.out.println();
         System.out.println("실행결과");
         System.out.println();
@@ -35,7 +35,7 @@ public class ResultView {
     static String toLine(Line line) {
         return line.directions().stream()
                 .limit(line.directions().size() - 1L)
-                .map(ResultView::toCell)
+                .map(LadderView::toCell)
                 .collect(Collectors.joining(LEG, LEG, LEG));
     }
 

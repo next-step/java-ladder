@@ -7,12 +7,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.*;
 
-class ResultViewTest {
+class LadderViewTest {
 
     @DisplayName("이름을 폭 5칸에 우측 정렬해 공백 한 칸으로 잇는다")
     @Test
     void toNameLine() {
-        assertThat(ResultView.toNameLine(new Players("pobi,honux,crong,jk")))
+        assertThat(LadderView.toNameLine(new Players("pobi,honux,crong,jk")))
                 .isEqualTo(" pobi honux crong    jk");
     }
 
@@ -21,7 +21,7 @@ class ResultViewTest {
     void toLine() {
         Line line = new Line(4, () -> true);
 
-        assertThat(ResultView.toLine(line)).isEqualTo("|-----|     |-----|");
+        assertThat(LadderView.toLine(line)).isEqualTo("|-----|     |-----|");
     }
 
     @DisplayName("발판이 하나도 없으면 빈 칸만 그린다")
@@ -29,6 +29,6 @@ class ResultViewTest {
     void toLineWithoutRungs() {
         Line line = new Line(4, () -> false);
 
-        assertThat(ResultView.toLine(line)).isEqualTo("|     |     |     |");
+        assertThat(LadderView.toLine(line)).isEqualTo("|     |     |     |");
     }
 }
