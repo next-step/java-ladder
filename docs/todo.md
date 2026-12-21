@@ -17,14 +17,14 @@
 
 ## LadderEngineTest
 > 두 엔진 팀 사이의 계약 테스트. `@ParameterizedTest`로 엔진 목록을 받는다. 이 묶음에서는 line 엔진 하나로 시작한다 (Q56, Q57)
-- [ ] 이름과 실행 결과를 입력 순서대로 알려 준다. ("pobi,honux,crong,jk", "꽝,5000,꽝,3000" → [pobi, honux, crong, jk], [꽝, 5000, 꽝, 3000])
-- [ ] 높이만큼 줄을, 줄마다 (참여자 수 - 1)칸을 만들고 이웃한 칸에 연달아 가로 라인을 놓지 않는다. (4명, 높이 5, 항상 true 전략 → 5줄 모두 [true, false, true])
-- [ ] 같은 순서로 답하는 전략이면 요구사항 예시 사다리를 만든다. (true,true, false,true, true,false, false,true, true,true → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]]) (Q56)
-- [ ] 요구사항 예시 사다리에서 이름으로 실행 결과를 알려 준다. (pobi → 꽝 / honux → 3000 / crong → 꽝 / jk → 5000)
-- [ ] 전체 결과를 참여자 순서대로 알려 준다. (pobi=꽝, honux=3000, crong=꽝, jk=5000)
-- [ ] 이름이 잘못되면 예외 ("pobi,", "pobi,abcdef", "pobi,pobi", "pobi,all", "pobi" → 실패)
-- [ ] 실행 결과 수가 다르거나 결과가 잘못되거나 높이가 1 미만이면 예외 ("꽝" 하나, "꽝,", 높이 0 → 실패)
-- [ ] 참여자가 아닌 이름으로 조회하면 예외 ("없는이" → 실패)
+- [x] 이름과 실행 결과를 입력 순서대로 알려 준다. ("pobi,honux,crong,jk", "꽝,5000,꽝,3000" → [pobi, honux, crong, jk], [꽝, 5000, 꽝, 3000])
+- [x] 높이만큼 줄을, 줄마다 (참여자 수 - 1)칸을 만들고 이웃한 칸에 연달아 가로 라인을 놓지 않는다. (4명, 높이 5, 항상 true 전략 → 5줄 모두 [true, false, true])
+- [x] 같은 순서로 답하는 전략이면 요구사항 예시 사다리를 만든다. (true,true, false,true, true,false, false,true, true,true → [[true,false,true], [false,true,false], [true,false,false], [false,true,false], [true,false,true]]) (Q56)
+- [x] 요구사항 예시 사다리에서 이름으로 실행 결과를 알려 준다. (pobi → 꽝 / honux → 3000 / crong → 꽝 / jk → 5000)
+- [x] 전체 결과를 참여자 순서대로 알려 준다. (pobi=꽝, honux=3000, crong=꽝, jk=5000)
+- [x] 이름이 잘못되면 예외 ("pobi,", "pobi,abcdef", "pobi,pobi", "pobi,all", "pobi" → 실패)
+- [x] 실행 결과 수가 다르거나 결과가 잘못되거나 높이가 1 미만이면 예외 ("꽝" 하나, "꽝,", 높이 0 → 실패)
+- [x] 참여자가 아닌 이름으로 조회하면 예외 ("없는이" → 실패)
 
 ## GridLadder
 > 엔진 팀 B의 사다리. `boolean[높이][폭 - 1]` 격자이고 칸 `[row][column]`은 `column`과 `column + 1` 기둥 사이의 가로 라인이다 (Q46)
