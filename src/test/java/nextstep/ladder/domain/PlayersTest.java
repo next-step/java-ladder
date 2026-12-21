@@ -12,7 +12,8 @@ class PlayersTest {
     void createsPlayers() {
         Players players = new Players("pobi,honux,crong,jk");
 
-        assertThat(players.names()).containsExactly("pobi", "honux", "crong", "jk");
+        assertThat(players.names()).containsExactly(
+                new Name("pobi"), new Name("honux"), new Name("crong"), new Name("jk"));
     }
 
     @DisplayName("참여자가 둘보다 적으면 사다리를 탈 수 없다")
@@ -28,5 +29,11 @@ class PlayersTest {
         Players players = new Players("pobi,honux,crong,jk");
 
         assertThat(players.count()).isEqualTo(4);
+    }
+    @DisplayName("같은 이름이 둘 이상이면 예외가 발생한다")
+    @Test
+    void duplicatedNames() {
+        assertThatThrownBy(() -> new Players("pobi,honux,pobi"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

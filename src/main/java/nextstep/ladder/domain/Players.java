@@ -2,6 +2,7 @@ package nextstep.ladder.domain;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 public class Players {
 
@@ -15,16 +16,17 @@ public class Players {
         if (this.names.size() < MIN_COUNT) {
             throw new IllegalArgumentException("사다리는 " + MIN_COUNT + "명 이상이 참여해야 한다: " + names);
         }
+        if (Set.copyOf(this.names).size() != this.names.size()) {
+            throw new IllegalArgumentException("같은 이름을 두 번 쓸 수 없다: " + names);
+        }
     }
 
     public int count() {
         return names.size();
     }
 
-    public List<String> names() {
-        return names.stream()
-                .map(Name::value)
-                .toList();
+    public List<Name> names() {
+        return names;
     }
 
     private static List<Name> toNames(String names) {

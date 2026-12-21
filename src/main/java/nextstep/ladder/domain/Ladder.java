@@ -16,6 +16,14 @@ public class Ladder {
         return lines;
     }
 
+    public int ride(int start) {
+        int position = start;
+        for (Line line : lines) {
+            position = line.move(position);
+        }
+        return position;
+    }
+
     private static List<Line> toLines(Players players, Height height, BooleanSupplier generator) {
         return IntStream.range(0, height.value())
                 .mapToObj(ignored -> new Line(players.count(), generator))

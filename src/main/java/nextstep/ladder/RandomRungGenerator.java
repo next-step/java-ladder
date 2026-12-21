@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder;
 
 import java.util.Random;
 import java.util.function.BooleanSupplier;

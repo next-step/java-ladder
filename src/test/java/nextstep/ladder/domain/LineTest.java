@@ -3,6 +3,7 @@ package nextstep.ladder.domain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.*;
@@ -55,5 +56,13 @@ class LineTest {
                 Direction.RIGHT,
                 Direction.LEFT,
                 Direction.STRAIGHT);
+    }
+    @DisplayName("한 줄을 지나면 자기 자리의 방향만큼 자리가 옮겨진다")
+    @ParameterizedTest(name = "{0}번 자리에서 {1}번 자리로")
+    @CsvSource({"0, 1", "1, 0", "2, 3", "3, 2"})
+    void move(int position, int expected) {
+        Line line = new Line(4, () -> true);
+
+        assertThat(line.move(position)).isEqualTo(expected);
     }
 }

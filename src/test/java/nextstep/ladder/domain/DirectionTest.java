@@ -35,4 +35,11 @@ class DirectionTest {
     void last(Direction previous, Direction expected) {
         assertThat(previous.last()).isEqualTo(expected);
     }
+
+    @DisplayName("방향은 자리를 옮긴다")
+    @ParameterizedTest(name = "{0} 이면 {1}번 자리에서 {2}번 자리로")
+    @CsvSource({"RIGHT, 0, 1", "LEFT, 1, 0", "STRAIGHT, 2, 2"})
+    void move(Direction direction, int position, int expected) {
+        assertThat(direction.move(position)).isEqualTo(expected);
+    }
 }

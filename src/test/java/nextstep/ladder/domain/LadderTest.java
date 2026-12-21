@@ -3,6 +3,7 @@ package nextstep.ladder.domain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.*;
@@ -27,5 +28,30 @@ class LadderTest {
 
         assertThat(ladder.lines())
                 .allSatisfy(line -> assertThat(line.directions()).hasSize(PLAYERS.count()));
+    }
+    @DisplayName("사다리를 끝까지 타면 출발 자리마다 도착 자리가 나온다")
+    @ParameterizedTest(name = "{0}번에서 출발하면 {1}번에 도착한다")
+    @CsvSource({"0, 1", "1, 0", "2, 3", "3, 2"})
+    void ride(int start, int expected) {
+        Ladder ladder = new Ladder(PLAYERS, new Height(1), () -> true);
+
+        assertThat(ladder.ride(start)).isEqualTo(expected);
+    }
+
+    @DisplayName("같은 줄을 두 번 타면 제자리로 돌아온다")
+    @ParameterizedTest(name = "{0}번에서 출발하면 {0}번에 도착한다")
+    @ValueSource(ints = {0, 1, 2, 3})
+    void rideTwice(int start) {
+        Ladder ladder = new Ladder(PLAYERS, new Height(2), () -> true);
+
+        assertThat(ladder.ride(start)).isEqualTo(start);
+    }
+    @DisplayName("발판이 없는 사다리를 타면 제자리에 도착한다")
+    @ParameterizedTest(name = "{0}번에서 출발하면 {0}번에 도착한다")
+    @ValueSource(ints = {0, 1, 2, 3})
+    void rideWithoutRungs(int start) {
+        Ladder ladder = new Ladder(PLAYERS, new Height(5), () -> false);
+
+        assertThat(ladder.ride(start)).isEqualTo(start);
     }
 }
