@@ -1,8 +1,6 @@
 package nextstep.ladder.view;
 
-import nextstep.ladder.domain.Direction;
 import nextstep.ladder.domain.Ladder;
-import nextstep.ladder.domain.Line;
 import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Players;
 import nextstep.ladder.domain.Prize;
@@ -14,9 +12,6 @@ import java.util.stream.Collectors;
 public class LadderView {
 
     private static final String COLUMN_FORMAT = "%5s";
-    private static final String LEG = "|";
-    private static final String RUNG = "-----";
-    private static final String BLANK = "     ";
     private static final String INDENT = "    ";
 
     private LadderView() {
@@ -27,7 +22,7 @@ public class LadderView {
         System.out.println("사다리 결과");
         System.out.println();
         System.out.println(toNameLine(players));
-        ladder.lines().forEach(line -> System.out.println(INDENT + toLine(line)));
+        ladder.lines().forEach(line -> System.out.println(INDENT + LineView.toLine(line)));
         System.out.println(toPrizeLine(prizes));
     }
 
@@ -45,17 +40,5 @@ public class LadderView {
                 .collect(Collectors.joining(" "));
     }
 
-    static String toLine(Line line) {
-        return line.directions().stream()
-                .limit(line.directions().size() - 1L)
-                .map(LadderView::toCell)
-                .collect(Collectors.joining(LEG, LEG, LEG));
-    }
 
-    private static String toCell(Direction direction) {
-        if (direction == Direction.RIGHT) {
-            return RUNG;
-        }
-        return BLANK;
-    }
 }
