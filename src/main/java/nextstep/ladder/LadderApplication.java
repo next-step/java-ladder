@@ -9,7 +9,7 @@ import nextstep.ladder.line.Prizes;
 import nextstep.ladder.dto.LadderShape;
 import nextstep.ladder.dto.PlayerResult;
 import nextstep.ladder.line.Height;
-import nextstep.ladder.engine.RandomLineStrategy;
+import nextstep.ladder.factory.RandomBridgeStrategy;
 import nextstep.ladder.view.InputView;
 import nextstep.ladder.view.ResultView;
 
@@ -20,7 +20,7 @@ public class LadderApplication {
     public static void main(String[] args) {
         Participants participants = readParticipants(readNames());
         Height height = readHeight();
-        LineLadderGame ladderGame = new LineLadderGame(participants, height, new RandomLineStrategy());
+        LineLadderGame ladderGame = new LineLadderGame(participants, height, new RandomBridgeStrategy());
         ResultView.viewLadder(new LadderShape(ladderGame));
         viewResults(ladderGame.play());
     }

@@ -64,8 +64,8 @@
 
 ## factory
 > 어떤 엔진을 쓸지 정하는 유일한 곳 (Q48, Q55)
-- [ ] `RandomLineStrategy`를 `factory.RandomBridgeStrategy`로 옮기고 이름을 바꾼다. (리팩토링, Q50)
-- [ ] `LadderEngineFactory.engine()`은 엔진을 돌려준다. 엔진을 고르는 코드는 한 줄이다. (engine() 으로 "pobi,honux", "꽝,5000", 1 → 이름 [pobi, honux])
+- [x] `RandomLineStrategy`를 `factory.RandomBridgeStrategy`로 옮기고 이름을 바꾼다. (리팩토링, Q50)
+- [x] `LadderEngineFactory.engine()`은 엔진을 돌려준다. 엔진을 고르는 코드는 한 줄이다. (engine() 으로 "pobi,honux", "꽝,5000", 1 → 이름 [pobi, honux])
 
 ## UI / Application
 > controller, view는 engine 타입만 import한다. dto는 없앤다 (Q47, Q55)

@@ -1,8 +1,10 @@
-package nextstep.ladder.engine;
+package nextstep.ladder.factory;
+
+import nextstep.ladder.engine.BridgeStrategy;
 
 import java.util.Random;
 
-public class RandomLineStrategy implements BridgeStrategy {
+public class RandomBridgeStrategy implements BridgeStrategy {
 
     private final Random random = new Random();
 
