@@ -14,7 +14,7 @@
 | 패키지 | 누구 것 | 클래스 | import 해도 되는 곳 |
 |---|---|---|---|
 | `engine` | 계약 (모두가 봄) | 인터페이스만: `LadderEngine`, `LadderGame`, `LadderResult`, `BridgeStrategy` | 없음 (JDK만) |
-| `line` | 엔진 팀 A | `LineLadderEngine`, `LineLadderGame`, `LineLadderResult` + 2단계 객체 `Participants`, `Names`, `Name`, `Prizes`, `Prize`, `Height`, `LineLadder`, `Line`, `Point`, `Direction` | `engine` |
+| `line` | 엔진 팀 A | `LineLadderEngine`, `LineLadderGame`, `LineLadderResult` + 2단계 객체 `Participants`, `Names`, `Name`, `Prizes`, `Prize`, `Height`, `LineLadder`, `Line`, `Point`, `Direction`, `PositionRange` | `engine` |
 | `grid` | 엔진 팀 B | `GridLadderEngine`, `GridLadderGame`, `GridLadderResult`, `GridLadder`(`boolean[][]`), `Entries`, `Players`, `Rewards` | `engine` |
 | `controller`, `view` | UI 팀 | `LadderController`, `InputView`, `ResultView` | `engine`만 |
 | (루트) | 조립·실행 | `LadderApplication` — 어떤 엔진을 쓸지 정하는 유일한 곳. 엔진을 골라 컨트롤러에 넣고 실행. `RandomBridgeStrategy` (Q60) | `controller`, `engine`, `line` 또는 `grid` 하나 |
@@ -29,7 +29,7 @@
 | 2 | `LadderController` | 사다리를 타서 결과를 만들어 | `engine.LadderGame` | `game.play()` → `engine.LadderResult` | |
 | 3 | `LadderController` | 이 사람 결과는? / 전체 결과는? | `engine.LadderResult` | `result.prizeOf("pobi")` → `String`, `result.toStrings()` → `Map<String, String>` | 문자열로 묻고 받음. 검증은 엔진이 함 |
 | 4-A | `LineLadderGame` | 이름·실행 결과를 짝지어 | `Participants` | `participants.match(lineLadder)` → `LineLadderResult` | 2단계 구조 그대로 (Q40) |
-| 4-B | `GridLadderGame` | 시작 칸마다 도착 칸을 구해 | `GridLadder` | `gridLadder.arrivalOf(start)` → `entries.match(gridLadder)` → `GridLadderResult` | 배열 칸만 보고 내려감 (Q46) |
+| 4-B | `GridLadderGame` | 시작 칸마다 도착 칸을 구해 | `GridLadder` | `gridLadder.move(start)` → `entries.match(gridLadder)` → `GridLadderResult` | 배열 칸만 보고 내려감 (Q46) |
 
 ### In → Out (입력값에서 출발)
 | 순서 | 입력 / 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 지키는 규칙 |
@@ -37,7 +37,7 @@
 | 1 | `LadderApplication` | 엔진을 넣어 실행해 | `LadderController` | `new LadderController(new LineLadderEngine(new RandomBridgeStrategy())).run()` | 컨트롤러는 `engine.LadderEngine`으로만 받음 (Q60) |
 | 2 | 이름·실행 결과 목록, 높이 | 게임을 한 번에 만들어 | `engine.LadderEngine` | `engine.create(List.of("pobi", "honux"), List.of("꽝", "5000"), 5)` → `engine.LadderGame` | 쉼표로 나누고 앞뒤 공백을 지우는 건 `InputView` (Q61). 실패하면 세 값을 다시 물음 (Q49) |
 | 3-A | `LineLadderEngine` | 2단계 객체로 검증하고 사다리를 만들어 | `LineLadderGame` | `new LineLadderGame(names, prizes, 5, strategy)` → 부 생성자가 `Participants`, `Height`, `LineLadder`로 바꿔 주 생성자 `(Participants, LineLadder)`로 넘김 | 2단계 검증 그대로 |
-| 3-B | `GridLadderEngine` | 자기 방식으로 검증하고 격자를 만들어 | `GridLadderGame` | `new GridLadderGame(new Entries(new Players(names), new Rewards(prizes)), new GridLadder(width, 5, strategy))` | 같은 규칙을 자체 구현. 같은지는 공통 테스트가 확인 (Q56) |
+| 3-B | `GridLadderEngine` | 자기 방식으로 검증하고 격자를 만들어 | `GridLadderGame` | `new GridLadderGame(names, prizes, 5, strategy)` → 부 생성자가 `Entries`, `GridLadder(width, 5, strategy)`로 바꿔 주 생성자 `(Entries, GridLadder)`로 넘김 | 같은 규칙을 자체 구현. 같은지는 공통 테스트가 확인 (Q56) |
 | 4 | 두 엔진 | 칸마다 가로 라인을 놓을지 물어 | `engine.BridgeStrategy` | `strategy.canDraw()` | 같은 순서로 물음 → 같은 전략이면 같은 사다리 (Q51) |
 
 ### 두 방향이 만나는 곳
