@@ -1,45 +1,42 @@
 package nextstep.ladder.view;
 
-import nextstep.ladder.dto.LadderShape;
-import nextstep.ladder.dto.LineShape;
-import nextstep.ladder.dto.ParticipantsShape;
-import nextstep.ladder.dto.PlayerResult;
+import nextstep.ladder.engine.LadderGame;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ResultView {
 
     private static final String LINE_INDENT = "    ";
-    private static final String FIRST_TEXT_FORMAT = "%" + (LINE_INDENT.length() + 1) + "s";
-    private static final String TEXT_FORMAT = "%6s";
     private static final String BRIDGE = "|-----";
+    private static final String FIRST_TEXT_FORMAT = "%" + (LINE_INDENT.length() + 1) + "s";
+    private static final String TEXT_FORMAT = "%" + BRIDGE.length() + "s";
     private static final String EMPTY = "|     ";
     private static final String PILLAR = "|";
     private static final int FIRST_TEXT = 1;
     private static final String RESULT_DELIMITER = " : ";
 
-    public static void viewLadder(LadderShape ladderShape) {
-        ParticipantsShape participants = ladderShape.participants();
+    public static void viewLadder(LadderGame ladderGame) {
         System.out.println();
         System.out.println("사다리 결과");
         System.out.println();
-        System.out.println(toTextRow(participants.names()));
-        for (LineShape line : ladderShape.lines()) {
-            System.out.println(toLineRow(line));
+        System.out.println(toTextRow(ladderGame.toNames()));
+        for (List<Boolean> bridges : ladderGame.toBridges()) {
+            System.out.println(toLineRow(bridges));
         }
-        System.out.println(toTextRow(participants.prizes()));
+        System.out.println(toTextRow(ladderGame.toPrizes()));
     }
 
-    public static void viewResult(PlayerResult playerResult) {
+    public static void viewResult(String prize) {
         viewResultTitle();
-        System.out.println(playerResult.prize());
+        System.out.println(prize);
     }
 
-    public static void viewResults(List<PlayerResult> playerResults) {
+    public static void viewResults(Map<String, String> results) {
         viewResultTitle();
-        for (PlayerResult playerResult : playerResults) {
-            System.out.println(playerResult.name() + RESULT_DELIMITER + playerResult.prize());
+        for (Map.Entry<String, String> result : results.entrySet()) {
+            System.out.println(result.getKey() + RESULT_DELIMITER + result.getValue());
         }
     }
 
@@ -61,9 +58,8 @@ public class ResultView {
         return firstText + otherTexts;
     }
 
-    private static String toLineRow(LineShape line) {
-        String bridges = line.bridges()
-                .stream()
+    private static String toLineRow(List<Boolean> line) {
+        String bridges = line.stream()
                 .map(ResultView::toBridge)
                 .collect(Collectors.joining());
         return LINE_INDENT + bridges + PILLAR;
