@@ -1,5 +1,7 @@
 package nextstep.ladder.grid;
 
+import java.util.List;
+
 import nextstep.ladder.engine.BridgeStrategy;
 import nextstep.ladder.engine.LadderEngine;
 import nextstep.ladder.engine.LadderGame;
@@ -13,7 +15,7 @@ public class GridLadderEngine implements LadderEngine {
     }
 
     @Override
-    public LadderGame create(String names, String prizes, int height) {
+    public LadderGame create(List<String> names, List<String> prizes, int height) {
         return new GridLadderGame(names, prizes, height, bridgeStrategy);
     }
 }

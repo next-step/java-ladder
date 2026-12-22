@@ -1,6 +1,8 @@
 package nextstep.ladder.engine;
 
+import java.util.List;
+
 public interface LadderEngine {
 
-    LadderGame create(String names, String prizes, int height);
+    LadderGame create(List<String> names, List<String> prizes, int height);
 }

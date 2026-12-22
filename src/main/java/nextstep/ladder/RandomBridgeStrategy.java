@@ -1,4 +1,4 @@
-package nextstep.ladder.factory;
+package nextstep.ladder;
 
 import nextstep.ladder.engine.BridgeStrategy;
 

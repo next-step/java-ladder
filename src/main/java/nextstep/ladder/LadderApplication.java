@@ -1,12 +1,14 @@
 package nextstep.ladder;
 
 import nextstep.ladder.controller.LadderController;
-import nextstep.ladder.factory.LadderEngineFactory;
+import nextstep.ladder.engine.LadderEngine;
+import nextstep.ladder.line.LineLadderEngine;
 
 public class LadderApplication {
 
     public static void main(String[] args) {
-        LadderController ladderController = new LadderController(new LadderEngineFactory().engine());
+        LadderEngine ladderEngine = new LineLadderEngine(new RandomBridgeStrategy());
+        LadderController ladderController = new LadderController(ladderEngine);
         ladderController.run();
     }
 }

@@ -18,8 +18,8 @@ import static org.assertj.core.api.Assertions.entry;
 
 public class LadderEngineTest {
 
-    private static final String EXAMPLE_NAMES = "pobi,honux,crong,jk";
-    private static final String EXAMPLE_PRIZES = "꽝,5000,꽝,3000";
+    private static final List<String> EXAMPLE_NAMES = List.of("pobi", "honux", "crong", "jk");
+    private static final List<String> EXAMPLE_PRIZES = List.of("꽝", "5000", "꽝", "3000");
     private static final int EXAMPLE_HEIGHT = 5;
 
     static Stream<Named<Function<BridgeStrategy, LadderEngine>>> engines() {
@@ -94,11 +94,11 @@ public class LadderEngineTest {
     public void test_6(Function<BridgeStrategy, LadderEngine> engine) {
         LadderEngine ladderEngine = engine.apply(() -> false);
 
-        assertThatThrownBy(() -> ladderEngine.create("pobi,", "꽝,5000", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi,abcdef", "꽝,5000", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi,pobi", "꽝,5000", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi,all", "꽝,5000", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi", "꽝", 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", ""), List.of("꽝", "5000"), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "abcdef"), List.of("꽝", "5000"), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "pobi"), List.of("꽝", "5000"), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "all"), List.of("꽝", "5000"), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi"), List.of("꽝"), 1)).isInstanceOf(RuntimeException.class);
     }
 
     @DisplayName("실행 결과 수가 다르거나 결과가 잘못되거나 높이가 1 미만이면 예외 (\"꽝\" 하나, \"꽝,\", 높이 0 → 실패) (Q57)")
@@ -107,9 +107,9 @@ public class LadderEngineTest {
     public void test_7(Function<BridgeStrategy, LadderEngine> engine) {
         LadderEngine ladderEngine = engine.apply(() -> false);
 
-        assertThatThrownBy(() -> ladderEngine.create("pobi,honux", "꽝", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi,honux", "꽝,", 1)).isInstanceOf(RuntimeException.class);
-        assertThatThrownBy(() -> ladderEngine.create("pobi,honux", "꽝,5000", 0)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "honux"), List.of("꽝"), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "honux"), List.of("꽝", ""), 1)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> ladderEngine.create(List.of("pobi", "honux"), List.of("꽝", "5000"), 0)).isInstanceOf(RuntimeException.class);
     }
 
     @DisplayName("참여자가 아닌 이름으로 조회하면 예외 (\"없는이\" → 실패)")

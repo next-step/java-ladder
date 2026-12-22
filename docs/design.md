@@ -16,12 +16,11 @@
 | `engine` | 계약 (모두가 봄) | 인터페이스만: `LadderEngine`, `LadderGame`, `LadderResult`, `BridgeStrategy` | 없음 (JDK만) |
 | `line` | 엔진 팀 A | `LineLadderEngine`, `LineLadderGame`, `LineLadderResult` + 2단계 객체 `Participants`, `Names`, `Name`, `Prizes`, `Prize`, `Height`, `LineLadder`, `Line`, `Point`, `Direction` | `engine` |
 | `grid` | 엔진 팀 B | `GridLadderEngine`, `GridLadderGame`, `GridLadderResult`, `GridLadder`(`boolean[][]`), `Entries`, `Players`, `Rewards` | `engine` |
-| `factory` | 조립 | `LadderEngineFactory`, `RandomBridgeStrategy` | `engine`, `line` 또는 `grid` 하나 |
 | `controller`, `view` | UI 팀 | `LadderController`, `InputView`, `ResultView` | `engine`만 |
-| (루트) | 실행 | `LadderApplication` — 팩토리가 준 엔진을 컨트롤러에 넣고 실행 | `controller`, `factory` |
+| (루트) | 조립·실행 | `LadderApplication` — 어떤 엔진을 쓸지 정하는 유일한 곳. 엔진을 골라 컨트롤러에 넣고 실행. `RandomBridgeStrategy` (Q60) | `controller`, `engine`, `line` 또는 `grid` 하나 |
 
-- 엔진 교체: `LadderEngineFactory`의 한 줄 `new LineLadderEngine(...)` ↔ `new GridLadderEngine(...)`.
-- 엔진 패키지 하나 삭제: 팩토리가 남은 엔진을 쓰고 있으면 프로그램은 그대로 컴파일·실행된다. (공통 테스트의 엔진 목록에서는 그 줄을 빼야 한다)
+- 엔진 교체: `LadderApplication`의 한 줄 `new LineLadderEngine(...)` ↔ `new GridLadderEngine(...)`.
+- 엔진 패키지 하나 삭제: Application이 남은 엔진을 쓰고 있으면 프로그램은 그대로 컴파일·실행된다. (공통 테스트의 엔진 목록에서는 그 줄을 빼야 한다)
 
 ### Out → In (출력 화면에서 거꾸로)
 | 순서 | 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 왜 이 객체인가 |
@@ -35,8 +34,8 @@
 ### In → Out (입력값에서 출발)
 | 순서 | 입력 / 보내는 쪽 | 메시지 | 받는 객체 | 코드 모양 | 지키는 규칙 |
 |---|---|---|---|---|---|
-| 1 | `LadderApplication` | 엔진을 넣어 실행해 | `LadderController` | `new LadderController(new LadderEngineFactory().engine()).run()` | 컨트롤러는 `engine.LadderEngine`으로만 받음 |
-| 2 | 이름·실행 결과·높이 문자열 | 게임을 한 번에 만들어 | `engine.LadderEngine` | `engine.create("pobi,honux", "꽝,5000", 5)` → `engine.LadderGame` | 실패하면 세 값을 다시 물음 (Q49) |
+| 1 | `LadderApplication` | 엔진을 넣어 실행해 | `LadderController` | `new LadderController(new LineLadderEngine(new RandomBridgeStrategy())).run()` | 컨트롤러는 `engine.LadderEngine`으로만 받음 (Q60) |
+| 2 | 이름·실행 결과 목록, 높이 | 게임을 한 번에 만들어 | `engine.LadderEngine` | `engine.create(List.of("pobi", "honux"), List.of("꽝", "5000"), 5)` → `engine.LadderGame` | 쉼표로 나누고 앞뒤 공백을 지우는 건 `InputView` (Q61). 실패하면 세 값을 다시 물음 (Q49) |
 | 3-A | `LineLadderEngine` | 2단계 객체로 검증하고 사다리를 만들어 | `LineLadderGame` | `new LineLadderGame(names, prizes, 5, strategy)` → 부 생성자가 `Participants`, `Height`, `LineLadder`로 바꿔 주 생성자 `(Participants, LineLadder)`로 넘김 | 2단계 검증 그대로 |
 | 3-B | `GridLadderEngine` | 자기 방식으로 검증하고 격자를 만들어 | `GridLadderGame` | `new GridLadderGame(new Entries(new Players(names), new Rewards(prizes)), new GridLadder(width, 5, strategy))` | 같은 규칙을 자체 구현. 같은지는 공통 테스트가 확인 (Q56) |
 | 4 | 두 엔진 | 칸마다 가로 라인을 놓을지 물어 | `engine.BridgeStrategy` | `strategy.canDraw()` | 같은 순서로 물음 → 같은 전략이면 같은 사다리 (Q51) |
@@ -50,7 +49,7 @@
 | 입력 세 값으로 게임을 만든다 | `LadderEngine` | `LineLadderEngine` | `GridLadderEngine` | 두 엔진에 같은 전략을 넣어 `LadderEngineTest` 하나로 검증 |
 | 이름·결과·그림을 주고 사다리를 탄다 | `LadderGame` | `LineLadderGame` | `GridLadderGame` | 〃 |
 | 이름별 실행 결과 | `LadderResult` | `LineLadderResult` | `GridLadderResult` | 〃 |
-| 가로 라인을 놓을지 답한다 | `BridgeStrategy` | 받아서 씀 | 받아서 씀 | `() -> true`, 순서대로 답하는 람다. 실행은 `factory.RandomBridgeStrategy` |
+| 가로 라인을 놓을지 답한다 | `BridgeStrategy` | 받아서 씀 | 받아서 씀 | `() -> true`, 순서대로 답하는 람다. 실행은 `RandomBridgeStrategy`(루트) |
 
 **하나의 테스트로 두 구현 검증**: `engine` 테스트 패키지의 `LadderEngineTest`가 `@ParameterizedTest` + `@MethodSource`로 두 엔진에 같은 전략을 넣고 아래를 똑같이 검증한다. 이 테스트가 두 팀 사이의 계약이다.
 - 이름·실행 결과·줄 모양(`toNames`, `toPrizes`, `toBridges`)
@@ -82,7 +81,7 @@ classDiagram
     namespace engine {
         class LadderEngine {
             <<interface>>
-            +create(String names, String prizes, int height) LadderGame
+            +create(List~String~ names, List~String~ prizes, int height) LadderGame
         }
         class LadderGame {
             <<interface>>
@@ -120,7 +119,7 @@ classDiagram
     Entries --> Rewards
     GridLadderGame --> GridLadder
     GridLadderResult ..|> LadderResult
-    LadderEngineFactory ..> LineLadderEngine : 엔진 고르는 한 줄
+    LadderApplication ..> LineLadderEngine : 엔진 고르는 한 줄
     RandomBridgeStrategy ..|> BridgeStrategy
     LadderController --> LadderEngine
     LadderController ..> LadderGame
@@ -146,6 +145,7 @@ classDiagram
 4. grid 엔진 — `GridLadder`(`boolean[][]`), `Players`, `Rewards`, `Entries`, `GridLadderResult`, `GridLadderGame`, `GridLadderEngine`. 끝나면 `LadderEngineTest`의 엔진 목록에 더한다 (engine)
 5. factory — `RandomBridgeStrategy`, `LadderEngineFactory`(엔진 고르는 한 줄) (line 또는 grid)
 6. UI — `controller.LadderController(LadderEngine)`, view가 engine 타입만 받게 바꾸고 `dto` 패키지 삭제. `LadderApplication`은 조립만 (실행 확인)
+7. 리뷰 재점검 — `factory`를 지우고 `LadderApplication`이 엔진을 고른다(Q60). 계약은 `List<String>`을 받고 쉼표 나누기는 `InputView`로 옮긴다(Q61)
 
 ## 설계 결정
 입력·출력 규칙은 `docs/requirement.md`의 "직접 정한 요구사항"에 있고, 여기서는 "(requirement)"로만 가리킨다. 바뀐 결정은 취소선과 `→ Qn`으로 남긴다.
@@ -206,11 +206,13 @@ classDiagram
 | Q52 | domain 클래스 이름이 engine 인터페이스(`LadderGame`, `LadderResult`)와 겹침 | ~~domain 쪽을 `Game`, `GameResult`로 바꿈. 테스트·사용처가 FQN 없이 씀~~ → Q54 |
 | Q53 | controller는? | ~~`controller.LadderController(LadderGameCreator)`가 입출력 흐름을 맡음. `all` 명령 비교는 controller 상수. `Name`의 `all` 이름 금지 검증은 그대로~~ → Q55 |
 | Q54 | 엔진 팀이 engine 인터페이스를 전부 구현하게 할까? (Q45 설계는 `LadderGame` 등을 domain·factory가 구현해 "엔진 팀 두 곳이 구현체를 만든다"는 이야기와 어긋남) | 그렇게 함. engine은 `LadderEngine`, `LadderGame`, `LadderResult`, `BridgeStrategy` 4개. 2단계 domain·`Height`는 `line` 엔진 내부로, `grid` 엔진은 이름·결과 검증을 자체 구현. 공통 domain 층은 두지 않음. Q45·Q50·Q52 대체 |
-| Q55 | 팩토리·컨트롤러 이름과 모양? | `factory.LadderEngineFactory`의 `engine()`이 `engine.LadderEngine`을 돌려줌(엔진 고르는 한 줄). `controller.LadderController(LadderEngine)`. `all` 명령 비교는 controller 상수. Q48·Q53 대체 |
+| Q55 | 팩토리·컨트롤러 이름과 모양? | ~~`factory.LadderEngineFactory`의 `engine()`이 `engine.LadderEngine`을 돌려줌(엔진 고르는 한 줄).~~ → Q60. `controller.LadderController(LadderEngine)`. `all` 명령 비교는 controller 상수. Q48·Q53 대체 |
 | Q56 | 두 엔진의 이름 규칙이 중복되는데 같은 동작은 어떻게 보장? | `LadderEngineTest`(`@ParameterizedTest`)가 사다리 결과와 입력 규칙(빈 이름, 길이, 중복, `all`, 인원, 결과 수, 높이, 없는 이름 조회)을 두 엔진에 똑같이 검증. 두 엔진은 위 행·왼쪽 칸부터 `canDraw()`를 묻고, 왼쪽 칸에 라인이 있으면 묻지 않음. Q51 대체 |
 | Q57 | 공통 테스트가 예외 메시지까지 같게 볼까? | 예외가 나는지만 봄. 메시지는 엔진마다 달라도 됨. 각 엔진의 단위 테스트는 메시지까지 봐도 됨 |
 | Q58 | `GridLadderGame`이 `Players`, `Rewards`, `GridLadder` 3개를 가지면 인스턴스 변수 2개 규칙에 걸림 | `Entries(players, rewards)`로 묶어 `GridLadderGame(entries, gridLadder)`. 개수 검증과 짝짓기는 `Entries`가 함 (line의 `Participants`와 같은 역할) |
 | Q59 | `LadderGame.toBridges()`의 `List<List<Boolean>>`를 계약에서 감쌀까? (engine엔 인터페이스만 둘 수 있어 값 객체는 못 둠) | 감싸지 않음. 두 팀 사이 계약을 JDK 타입으로 작게 유지. 감싸려면 `LadderRow` 인터페이스가 필요해 두 팀이 행 객체를 하나씩 더 구현해야 함 |
+| Q60 | 팩토리 클래스를 따로 둘까? (리뷰 코멘트의 그림은 `Application ← 어떤 구현체를 쓸지 결정하는 유일한 곳(조립/팩토리)`) | 두지 않음. `LadderApplication`이 엔진을 고르는 유일한 곳. `factory` 패키지·`LadderEngineFactory` 삭제. `RandomBridgeStrategy`는 조립에만 쓰여 Application 옆(루트)에 둠. Q55의 팩토리 부분을 대체 |
+| Q61 | 계약이 `"pobi,honux"` 같은 쉼표 문자열을 받으면 두 엔진이 각자 나눔. 쉼표는 입력 형식 | `create(List<String> names, List<String> prizes, int height)`. 쉼표로 나누고(끝의 빈 값 유지) 앞뒤 공백을 지우는 건 `InputView`. 엔진은 목록의 값만 검증 |
 
 ## 열린 질문
 - 없음

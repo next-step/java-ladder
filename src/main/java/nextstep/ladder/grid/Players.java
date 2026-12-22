@@ -1,22 +1,15 @@
 package nextstep.ladder.grid;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class Players {
 
-    private static final String DELIMITER = ",";
-    private static final int KEEP_TRAILING_EMPTY = -1;
     private static final int MIN_COUNT = 2;
     private static final int MAX_LENGTH = 5;
     private static final String ALL = "all";
     private static final int NOT_FOUND = -1;
 
     private final List<String> names;
-
-    public Players(String names) {
-        this(split(names));
-    }
 
     public Players(List<String> names) {
         validateCount(names);
@@ -51,12 +44,6 @@ public class Players {
         if (distinctCount != names.size()) {
             throw new RuntimeException("같은 이름이 있습니다.");
         }
-    }
-
-    private static List<String> split(String names) {
-        return Arrays.stream(names.split(DELIMITER, KEEP_TRAILING_EMPTY))
-                .map(String::trim)
-                .toList();
     }
 
     public int indexOf(String name) {

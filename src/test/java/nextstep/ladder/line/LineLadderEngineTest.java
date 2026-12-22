@@ -15,7 +15,7 @@ public class LineLadderEngineTest {
     public void test_1() {
         LineLadderEngine engine = new LineLadderEngine(() -> true);
 
-        LadderGame game = engine.create("pobi,honux", "꽝,5000", 2);
+        LadderGame game = engine.create(List.of("pobi", "honux"), List.of("꽝", "5000"), 2);
 
         assertThat(game.toNames()).containsExactly("pobi", "honux");
         assertThat(game.toBridges()).containsExactly(List.of(true), List.of(true));

@@ -10,7 +10,7 @@ public class LineLadderGame implements LadderGame {
     private final Participants participants;
     private final LineLadder ladder;
 
-    public LineLadderGame(String names, String prizes, int height, BridgeStrategy bridgeStrategy) {
+    public LineLadderGame(List<String> names, List<String> prizes, int height, BridgeStrategy bridgeStrategy) {
         this(new Participants(names, prizes), new Height(height), bridgeStrategy);
     }
 

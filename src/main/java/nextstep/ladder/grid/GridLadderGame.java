@@ -10,7 +10,7 @@ public class GridLadderGame implements LadderGame {
     private final Entries entries;
     private final GridLadder ladder;
 
-    public GridLadderGame(String names, String prizes, int height, BridgeStrategy bridgeStrategy) {
+    public GridLadderGame(List<String> names, List<String> prizes, int height, BridgeStrategy bridgeStrategy) {
         this(new Entries(names, prizes), height, bridgeStrategy);
     }
 

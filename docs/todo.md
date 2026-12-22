@@ -78,6 +78,12 @@
 - [x] import를 확인한다. engine은 JDK만, controller·view는 engine만, line과 grid는 서로를 모른다. (리팩토링)
 - [x] grid 패키지를 잠시 빼도 프로그램이 컴파일되고 동작한다. (실행 확인)
 
+## 리뷰 재점검 반영
+> 리뷰 코멘트의 그림대로 Application이 조립하고, 쉼표 입력 형식은 UI가 맡는다 (Q60, Q61)
+- [x] `LadderEngine.create`가 이름·실행 결과를 `List<String>`으로 받는다. 쉼표로 나누고 앞뒤 공백을 지우는 건 `InputView`가 한다. (리팩토링, Q61)
+- [x] `factory` 패키지를 지우고 `LadderApplication`이 엔진을 고른다. `RandomBridgeStrategy`는 Application 옆으로 옮긴다. (리팩토링, Q60)
+- [x] Application 한 줄을 grid 엔진으로 바꿔도, grid 패키지를 빼도 동작한다. 공백이 있는 입력(" pobi , honux ")도 두 엔진이 같게 받는다. (실행 확인)
+
 ## 3단계 첫 시도 (PR #2450, 바뀐 요구사항으로 대체)
 <details>
 <summary>3단계 첫 시도 TODO 펼치기</summary>

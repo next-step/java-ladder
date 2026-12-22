@@ -9,7 +9,7 @@ public class Entries {
     private final Players players;
     private final Rewards rewards;
 
-    public Entries(String names, String rewards) {
+    public Entries(List<String> names, List<String> rewards) {
         this(new Players(names), new Rewards(rewards));
     }
 

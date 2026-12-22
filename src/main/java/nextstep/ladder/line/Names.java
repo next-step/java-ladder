@@ -1,26 +1,20 @@
 package nextstep.ladder.line;
 
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
 public class Names {
 
-    private static final String DELIMITER = ",";
-    private static final int KEEP_TRAILING_EMPTY = -1;
     private static final int MIN_COUNT = 2;
 
     private final List<Name> names;
 
-    public Names(String names) {
-        this(toNames(names));
-    }
-
-    public Names(List<Name> names) {
-        validateCount(names);
-        validateDuplicate(names);
-        validateNotAll(names);
-        this.names = List.copyOf(names);
+    public Names(List<String> names) {
+        List<Name> converted = toNames(names);
+        validateCount(converted);
+        validateDuplicate(converted);
+        validateNotAll(converted);
+        this.names = converted;
     }
 
     private void validateCount(List<Name> names) {
@@ -43,8 +37,8 @@ public class Names {
         }
     }
 
-    private static List<Name> toNames(String names) {
-        return Arrays.stream(names.split(DELIMITER, KEEP_TRAILING_EMPTY))
+    private static List<Name> toNames(List<String> names) {
+        return names.stream()
                 .map(Name::new)
                 .toList();
     }
