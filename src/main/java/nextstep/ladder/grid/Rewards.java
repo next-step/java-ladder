@@ -4,22 +4,19 @@ import java.util.List;
 
 public class Rewards {
 
-    private static final int MAX_LENGTH = 5;
-
-    private final List<String> rewards;
+    private final List<Reward> rewards;
 
     public Rewards(List<String> rewards) {
-        rewards.forEach(Rewards::validateLength);
-        this.rewards = List.copyOf(rewards);
+        this.rewards = toRewards(rewards);
     }
 
-    private static void validateLength(String reward) {
-        if (reward.isBlank() || reward.length() > MAX_LENGTH) {
-            throw new RuntimeException("실행 결과는 1~" + MAX_LENGTH + "글자여야 합니다.");
-        }
+    private static List<Reward> toRewards(List<String> rewards) {
+        return rewards.stream()
+                .map(Reward::new)
+                .toList();
     }
 
-    public String rewardAt(int position) {
+    public Reward rewardAt(int position) {
         return rewards.get(position);
     }
 
@@ -28,6 +25,8 @@ public class Rewards {
     }
 
     public List<String> toStrings() {
-        return rewards;
+        return rewards.stream()
+                .map(Reward::toString)
+                .toList();
     }
 }

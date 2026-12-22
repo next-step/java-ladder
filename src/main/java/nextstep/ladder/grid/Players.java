@@ -1,64 +1,59 @@
 package nextstep.ladder.grid;
 
+import java.util.HashSet;
 import java.util.List;
 
 public class Players {
 
     private static final int MIN_COUNT = 2;
-    private static final int MAX_LENGTH = 5;
-    private static final String ALL = "all";
     private static final int NOT_FOUND = -1;
 
-    private final List<String> names;
+    private final List<Player> players;
 
     public Players(List<String> names) {
-        validateCount(names);
-        names.forEach(Players::validateLength);
-        names.forEach(Players::validateNotAll);
-        validateNotDuplicated(names);
-        this.names = List.copyOf(names);
+        List<Player> players = toPlayers(names);
+        validateCount(players);
+        validateNotDuplicated(players);
+        this.players = players;
     }
 
-    private void validateCount(List<String> names) {
-        if (names.size() < MIN_COUNT) {
+    private static List<Player> toPlayers(List<String> names) {
+        return names.stream()
+                .map(Player::new)
+                .toList();
+    }
+
+    private void validateCount(List<Player> players) {
+        if (players.size() < MIN_COUNT) {
             throw new RuntimeException("참여자는 " + MIN_COUNT + "명 이상이어야 합니다.");
         }
     }
 
-    private static void validateLength(String name) {
-        if (name.isBlank() || name.length() > MAX_LENGTH) {
-            throw new RuntimeException("이름은 1~" + MAX_LENGTH + "글자여야 합니다.");
-        }
-    }
-
-    private static void validateNotAll(String name) {
-        if (ALL.equals(name)) {
-            throw new RuntimeException("이름으로 " + ALL + "은(는) 쓸 수 없습니다.");
-        }
-    }
-
-    private void validateNotDuplicated(List<String> names) {
-        long distinctCount = names.stream()
-                .distinct()
-                .count();
-        if (distinctCount != names.size()) {
+    private void validateNotDuplicated(List<Player> players) {
+        if (new HashSet<>(players).size() != players.size()) {
             throw new RuntimeException("같은 이름이 있습니다.");
         }
     }
 
     public int indexOf(String name) {
-        int index = names.indexOf(name);
+        int index = players.indexOf(new Player(name));
         if (index == NOT_FOUND) {
             throw new RuntimeException(name + "은(는) 참여자가 아닙니다.");
         }
         return index;
     }
 
+    public Player playerAt(int position) {
+        return players.get(position);
+    }
+
     public int size() {
-        return names.size();
+        return players.size();
     }
 
     public List<String> toStrings() {
-        return names;
+        return players.stream()
+                .map(Player::toString)
+                .toList();
     }
 }

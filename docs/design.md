@@ -15,7 +15,7 @@
 |---|---|---|---|
 | `engine` | 계약 (모두가 봄) | 인터페이스만: `LadderEngine`, `LadderGame`, `LadderResult`, `BridgeStrategy` | 없음 (JDK만) |
 | `line` | 엔진 팀 A | `LineLadderEngine`, `LineLadderGame`, `LineLadderResult` + 2단계 객체 `Participants`, `Names`, `Name`, `Prizes`, `Prize`, `Height`, `LineLadder`, `Line`, `Point`, `Direction`, `PositionRange` | `engine` |
-| `grid` | 엔진 팀 B | `GridLadderEngine`, `GridLadderGame`, `GridLadderResult`, `GridLadder`(`boolean[][]`), `Entries`, `Players`, `Rewards` | `engine` |
+| `grid` | 엔진 팀 B | `GridLadderEngine`, `GridLadderGame`, `GridLadderResult`, `GridLadder`(`boolean[][]`), `Entries`, `Players`, `Player`, `Rewards`, `Reward` | `engine` |
 | `controller`, `view` | UI 팀 | `LadderController`, `InputView`, `ResultView` | `engine`만 |
 | (루트) | 조립·실행 | `LadderApplication` — 어떤 엔진을 쓸지 정하는 유일한 곳. 엔진을 골라 컨트롤러에 넣고 실행. `RandomBridgeStrategy` (Q60) | `controller`, `engine`, `line` 또는 `grid` 하나 |
 
@@ -60,13 +60,13 @@
 출력은 2단계와 같다(2단계 설계의 자료 모양 참고). 요구사항 예시(4명, 높이 5)를 엔진마다 다르게 담는다.
 
 ```
-pobi  honux crong   jk      line: Names(Name 4개)              grid: Players(List<String> 4개)
+pobi  honux crong   jk      line: Names(Name 4개)              grid: Players(Player 4개)
     |-----|     |-----|     line: Line(Point 4개)              grid: bridges[0] = {true, false, true}
     |     |-----|     |           Line                                bridges[1] = {false, true, false}
     |-----|     |     |           Line                                bridges[2] = {true, false, false}
     |     |-----|     |           Line                                bridges[3] = {false, true, false}
     |-----|     |-----|           Line                                bridges[4] = {true, false, true}
-꽝    5000  꽝    3000          line: Prizes(Prize 4개)            grid: Rewards(List<String> 4개)
+꽝    5000  꽝    3000          line: Prizes(Prize 4개)            grid: Rewards(Reward 4개)
 ```
 
 | 객체 | 가진 것 | 이 예시에서 |
@@ -117,6 +117,8 @@ classDiagram
     GridLadderGame --> Entries
     Entries --> Players
     Entries --> Rewards
+    Players --> Player
+    Rewards --> Reward
     GridLadderGame --> GridLadder
     GridLadderResult ..|> LadderResult
     LadderApplication ..> LineLadderEngine : 엔진 고르는 한 줄
@@ -213,6 +215,7 @@ classDiagram
 | Q59 | `LadderGame.toBridges()`의 `List<List<Boolean>>`를 계약에서 감쌀까? (engine엔 인터페이스만 둘 수 있어 값 객체는 못 둠) | 감싸지 않음. 두 팀 사이 계약을 JDK 타입으로 작게 유지. 감싸려면 `LadderRow` 인터페이스가 필요해 두 팀이 행 객체를 하나씩 더 구현해야 함 |
 | Q60 | 팩토리 클래스를 따로 둘까? (리뷰 코멘트의 그림은 `Application ← 어떤 구현체를 쓸지 결정하는 유일한 곳(조립/팩토리)`) | 두지 않음. `LadderApplication`이 엔진을 고르는 유일한 곳. `factory` 패키지·`LadderEngineFactory` 삭제. `RandomBridgeStrategy`는 조립에만 쓰여 Application 옆(루트)에 둠. Q55의 팩토리 부분을 대체 |
 | Q61 | 계약이 `"pobi,honux"` 같은 쉼표 문자열을 받으면 두 엔진이 각자 나눔. 쉼표는 입력 형식 | `create(List<String> names, List<String> prizes, int height)`. 쉼표로 나누고(끝의 빈 값 유지) 앞뒤 공백을 지우는 건 `InputView`. 엔진은 목록의 값만 검증 |
+| Q62 | grid는 이름·실행 결과를 `String`으로 들고 있어 원시값 포장 규칙에 걸리고, line과 클래스 수 차이가 자료구조가 아닌 포장 여부에서 생김 | grid에 `Player`, `Reward` 값 객체를 둠. 검증(빈 값, 5글자, `all`)은 값 객체가 맡고 `Players`, `Rewards`는 개수·중복만 봄. 두 엔진의 차이는 사다리 자료구조만 남김 |
 
 ## 열린 질문
 - 없음

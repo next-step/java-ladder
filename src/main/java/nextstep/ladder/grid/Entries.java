@@ -38,10 +38,11 @@ public class Entries {
     }
 
     public GridLadderResult match(GridLadder ladder) {
-        List<String> names = players.toStrings();
         Map<String, String> results = new LinkedHashMap<>();
-        for (int start = 0; start < names.size(); start++) {
-            results.put(names.get(start), rewards.rewardAt(ladder.move(start)));
+        for (int start = 0; start < size(); start++) {
+            Player player = players.playerAt(start);
+            Reward reward = rewards.rewardAt(ladder.move(start));
+            results.put(player.toString(), reward.toString());
         }
         return new GridLadderResult(results);
     }

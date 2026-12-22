@@ -84,6 +84,13 @@
 - [x] `factory` 패키지를 지우고 `LadderApplication`이 엔진을 고른다. `RandomBridgeStrategy`는 Application 옆으로 옮긴다. (리팩토링, Q60)
 - [x] Application 한 줄을 grid 엔진으로 바꿔도, grid 패키지를 빼도 동작한다. 공백이 있는 입력(" pobi , honux ")도 두 엔진이 같게 받는다. (실행 확인)
 
+## Player / Reward 포장
+> grid도 규칙이 붙는 문자열을 값 객체로 감싼다. 두 엔진의 차이는 사다리 자료구조(`List<Line>` 대 `boolean[][]`)만 남긴다 (Q62)
+- [x] `Player`는 이름 하나다. 비었거나 5글자를 넘거나 `all`이면 예외 ("" / "abcdef" / "all" → 실패, "pobi" → "pobi")
+- [x] 같은 이름의 `Player`는 같다. ("pobi" == "pobi")
+- [x] `Reward`는 실행 결과 하나다. 비었거나 5글자를 넘으면 예외 ("" / "123456" → 실패, "꽝" → "꽝")
+- [x] `Players`, `Rewards`가 `Player`, `Reward` 목록을 갖고, `Entries.match`가 위치로 `Player`와 `Reward`를 꺼내 짝짓는다. 기존 테스트가 모두 통과한다. (리팩토링)
+
 ## 3단계 첫 시도 (PR #2450, 바뀐 요구사항으로 대체)
 <details>
 <summary>3단계 첫 시도 TODO 펼치기</summary>
