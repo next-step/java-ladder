@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine.chain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +17,9 @@ public class Line {
         this.directions = toDirections(countOfPlayers, generator);
     }
 
-    public List<Direction> directions() {
-        return directions;
+
+    public boolean hasRung(int column) {
+        return directions.get(column) == Direction.RIGHT;
     }
 
     public int size() {

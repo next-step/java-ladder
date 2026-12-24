@@ -1,7 +1,6 @@
 package nextstep.ladder.view;
 
-import nextstep.ladder.domain.GameResult;
-import nextstep.ladder.domain.Prize;
+import java.util.Map;
 
 public class ResultView {
 
@@ -10,15 +9,15 @@ public class ResultView {
     private ResultView() {
     }
 
-    public static void printPrize(Prize prize) {
+    public static void printPrize(String prize) {
         System.out.println();
         System.out.println(HEADER);
-        System.out.println(prize.value());
+        System.out.println(prize);
     }
 
-    public static void printAll(GameResult result) {
+    public static void printAll(Map<String, String> result) {
         System.out.println();
         System.out.println(HEADER);
-        result.all().forEach((name, prize) -> System.out.println(name.value() + " : " + prize.value()));
+        result.forEach((name, prize) -> System.out.println(name + " : " + prize));
     }
 }

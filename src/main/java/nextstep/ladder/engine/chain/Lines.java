@@ -1,4 +1,6 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine.chain;
+
+import nextstep.ladder.domain.Height;
 
 import java.util.List;
 import java.util.function.BooleanSupplier;

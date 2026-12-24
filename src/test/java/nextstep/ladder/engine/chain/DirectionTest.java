@@ -1,4 +1,4 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine.chain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

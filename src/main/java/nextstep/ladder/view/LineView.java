@@ -1,9 +1,7 @@
 package nextstep.ladder.view;
 
-import nextstep.ladder.domain.Direction;
-import nextstep.ladder.domain.Line;
-
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class LineView {
 
@@ -14,15 +12,14 @@ public class LineView {
     private LineView() {
     }
 
-    static String toLine(Line line) {
-        return line.directions().stream()
-                .limit(line.size() - 1L)
-                .map(LineView::toCell)
+    static String toLine(boolean[] rungs) {
+        return IntStream.range(0, rungs.length)
+                .mapToObj(column -> toCell(rungs[column]))
                 .collect(Collectors.joining(LEG, LEG, LEG));
     }
 
-    private static String toCell(Direction direction) {
-        if (direction == Direction.RIGHT) {
+    private static String toCell(boolean hasRung) {
+        if (hasRung) {
             return RUNG;
         }
         return BLANK;

@@ -1,4 +1,11 @@
-package nextstep.ladder.domain;
+package nextstep.ladder.engine.chain;
+
+import nextstep.ladder.domain.GameResult;
+import nextstep.ladder.domain.Height;
+import nextstep.ladder.domain.Name;
+import nextstep.ladder.domain.Players;
+import nextstep.ladder.domain.Prize;
+import nextstep.ladder.domain.Prizes;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
