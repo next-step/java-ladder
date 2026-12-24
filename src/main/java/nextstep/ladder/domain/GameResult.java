@@ -20,6 +20,13 @@ public class GameResult {
         return prize;
     }
 
+    /** 경계 밖으로 넘길 원시값 쌍. 입력 순서를 지킨다. */
+    public Map<String, String> pairs() {
+        Map<String, String> pairs = new LinkedHashMap<>();
+        result.forEach((name, prize) -> pairs.put(name.value(), prize.value()));
+        return pairs;
+    }
+
     public Map<Name, Prize> all() {
         return result;
     }

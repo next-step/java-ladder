@@ -1,12 +1,10 @@
 package nextstep.ladder.engine.chain;
 
-import nextstep.ladder.domain.GameResult;
 import nextstep.ladder.domain.Name;
 import nextstep.ladder.domain.Prize;
 import nextstep.ladder.domain.Prizes;
 import nextstep.ladder.engine.LadderGame;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
@@ -34,20 +32,12 @@ public class ChainLadderGame implements LadderGame {
 
     @Override
     public boolean[][] rungs() {
-        List<Line> lines = ladder.lines();
-        boolean[][] rungs = new boolean[lines.size()][];
-        for (int row = 0; row < lines.size(); row++) {
-            rungs[row] = toRow(lines.get(row));
-        }
-        return rungs;
+        return ladder.lines().stream().map(ChainLadderGame::toRow).toArray(boolean[][]::new);
     }
 
     @Override
     public Map<String, String> play() {
-        GameResult result = ladder.play(prizes);
-        Map<String, String> pairs = new LinkedHashMap<>();
-        result.all().forEach((name, prize) -> pairs.put(name.value(), prize.value()));
-        return pairs;
+        return ladder.play(prizes).pairs();
     }
 
     private static boolean[] toRow(Line line) {
