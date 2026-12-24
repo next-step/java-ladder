@@ -54,4 +54,12 @@ class LadderTest {
 
         assertThat(ladder.ride(start)).isEqualTo(start);
     }
+    @DisplayName("이름 문자열과 높이로도 사다리를 만든다")
+    @Test
+    void createFromNames() {
+        Ladder ladder = new Ladder("pobi,honux,crong,jk", 5, () -> true);
+
+        assertThat(ladder.lines()).hasSize(5);
+        assertThat(ladder.lines()).allSatisfy(line -> assertThat(line.size()).isEqualTo(4));
+    }
 }
