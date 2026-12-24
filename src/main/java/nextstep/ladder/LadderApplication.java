@@ -1,10 +1,8 @@
 package nextstep.ladder;
 
 import nextstep.ladder.domain.GameResult;
-import nextstep.ladder.domain.Height;
 import nextstep.ladder.domain.Ladder;
 import nextstep.ladder.domain.Name;
-import nextstep.ladder.domain.Players;
 import nextstep.ladder.domain.Prizes;
 import nextstep.ladder.view.InputView;
 import nextstep.ladder.view.ResultView;
@@ -23,15 +21,14 @@ public class LadderApplication {
     }
 
     private static void run() {
-        Players players = new Players(InputView.readPlayerNames());
+        String names = InputView.readPlayerNames();
         Prizes prizes = new Prizes(InputView.readPrizes());
-        Height height = new Height(InputView.readHeight());
+        int height = InputView.readHeight();
 
-        Ladder ladder = new Ladder(players, height, new RandomRungGenerator());
+        Ladder ladder = new Ladder(names, height, new RandomRungGenerator());
+        GameResult result = ladder.play(prizes);
 
-        GameResult result = GameResult.of(players, ladder, prizes);
-
-        LadderView.printLadder(players, ladder, prizes);
+        LadderView.printLadder(ladder, prizes);
         show(result);
     }
 

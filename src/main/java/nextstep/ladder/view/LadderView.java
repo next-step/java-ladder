@@ -17,11 +17,11 @@ public class LadderView {
     private LadderView() {
     }
 
-    public static void printLadder(Players players, Ladder ladder, Prizes prizes) {
+    public static void printLadder(Ladder ladder, Prizes prizes) {
         System.out.println();
         System.out.println("사다리 결과");
         System.out.println();
-        System.out.println(toNameLine(players));
+        System.out.println(toNameLine(ladder.players()));
         ladder.lines().forEach(line -> System.out.println(INDENT + LineView.toLine(line)));
         System.out.println(toPrizeLine(prizes));
     }
